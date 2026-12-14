@@ -148,3 +148,101 @@ test('rejects invalid roles and untrusted browser origins', async () => {
   });
   assert.equal(untrustedOriginResponse.status, 403);
 });
+
+test('falls back to OPENAI_* environment variables when AI_* variables are unset', async () => {
+  const captured = [];
+  const openaiEnvServer = createAssistantServer({
+    env: {
+      OPENAI_API_KEY: 'openai-secret',
+      OPENAI_BASE_URL: 'https://openai-fallback.test/v1',
+      OPENAI_MODEL: 'gpt-5.4-mini',
+    },
+    fetchImpl: async (url, options) => {
+      captured.push({ url, options, body: JSON.parse(options.body) });
+      return new Response(JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({ reply: 'Hello from OpenAI fallback!', productIds: [] }),
+          },
+        }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    },
+    serveStatic: false,
+  });
+  openaiEnvServer.listen(0, '127.0.0.1');
+  await once(openaiEnvServer, 'listening');
+
+  try {
+    const url = `http://127.0.0.1:${openaiEnvServer.address().port}`;
+    const status = await fetch(`${url}/api/assistant/status`);
+    const response = await fetch(`${url}/api/assistant/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'Hi' }] }),
+    });
+
+    assert.deepEqual(await status.json(), { configured: true });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).reply, 'Hello from OpenAI fallback!');
+    assert.equal(captured[0].url, 'https://openai-fallback.test/v1/chat/completions');
+    assert.equal(captured[0].options.headers.Authorization, 'Bearer openai-secret');
+    assert.equal(captured[0].body.model, 'gpt-5.4-mini');
+    assert.equal(captured[0].body.max_completion_tokens, 500);
+    assert.equal(captured[0].body.max_tokens, undefined);
+  } finally {
+    openaiEnvServer.close();
+    await once(openaiEnvServer, 'close');
+  }
+});
+
+test('supports GEMINI_API_KEY and falls back when a primary provider fails', async () => {
+  const captured = [];
+  const geminiEnvServer = createAssistantServer({
+    env: {
+      AI_PROVIDER: 'openai',
+      OPENAI_API_KEY: 'bad-openai-key',
+      OPENAI_BASE_URL: 'https://openai-fail.test/v1',
+      OPENAI_MODEL: 'gpt-5.4-mini',
+      GEMINI_API_KEY: 'gemini-secret',
+      GEMINI_BASE_URL: 'https://gemini-fallback.test/v1beta/openai',
+    },
+    fetchImpl: async (url, options) => {
+      captured.push({ url, options, body: JSON.parse(options.body) });
+      if (url.startsWith('https://openai-fail.test')) {
+        return new Response(JSON.stringify({ error: { message: 'Invalid key' } }), { status: 401 });
+      }
+      return new Response(JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({ reply: 'Hello from Gemini!', productIds: [1] }),
+          },
+        }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    },
+    serveStatic: false,
+  });
+  geminiEnvServer.listen(0, '127.0.0.1');
+  await once(geminiEnvServer, 'listening');
+
+  try {
+    const url = `http://127.0.0.1:${geminiEnvServer.address().port}`;
+    const status = await fetch(`${url}/api/assistant/status`);
+    const response = await fetch(`${url}/api/assistant/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'Hi' }] }),
+    });
+
+    assert.deepEqual(await status.json(), { configured: true });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { reply: 'Hello from Gemini!', productIds: [1] });
+    assert.equal(captured.length, 2);
+    assert.equal(captured[1].url, 'https://gemini-fallback.test/v1beta/openai/chat/completions');
+    assert.equal(captured[1].options.headers.Authorization, 'Bearer gemini-secret');
+    assert.equal(captured[1].body.model, 'gemini-3.5-flash-lite');
+    assert.equal(captured[1].body.max_tokens, 500);
+  } finally {
+    geminiEnvServer.close();
+    await once(geminiEnvServer, 'close');
+  }
+});

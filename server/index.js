@@ -199,11 +199,41 @@ function extractModelResponse(content) {
   }
 }
 
+function getProviderConfigs(env) {
+  if (env.AI_API_KEY?.trim()) {
+    return [{
+      apiKey: env.AI_API_KEY.trim(),
+      baseUrl: (env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, ''),
+      model: env.AI_MODEL?.trim() || 'gpt-4o-mini',
+    }];
+  }
+
+  const gemini = env.GEMINI_API_KEY?.trim()
+    ? {
+        apiKey: env.GEMINI_API_KEY.trim(),
+        baseUrl: (env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/+$/, ''),
+        model: env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
+      }
+    : null;
+
+  const openai = env.OPENAI_API_KEY?.trim()
+    ? {
+        apiKey: env.OPENAI_API_KEY.trim(),
+        baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, ''),
+        model: env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
+      }
+    : null;
+
+  const preferred = env.AI_PROVIDER?.trim().toLowerCase();
+  const list = preferred === 'openai' ? [openai, gemini] : [gemini, openai];
+  return list.filter(Boolean);
+}
+
 function getProviderConfig(env) {
-  return {
-    apiKey: env.AI_API_KEY?.trim(),
-    baseUrl: (env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, ''),
-    model: env.AI_MODEL?.trim() || 'gpt-4o-mini',
+  return getProviderConfigs(env)[0] || {
+    apiKey: undefined,
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
   };
 }
 
@@ -220,8 +250,8 @@ function createChatHandler({ env, fetchImpl, rateLimits, now, rateLimitRequests 
       return;
     }
 
-    const { apiKey, baseUrl, model } = getProviderConfig(env);
-    if (!apiKey) {
+    const providers = getProviderConfigs(env);
+    if (providers.length === 0) {
       jsonResponse(response, 503, {
         error: {
           code: 'AI_NOT_CONFIGURED',
@@ -257,53 +287,76 @@ function createChatHandler({ env, fetchImpl, rateLimits, now, rateLimitRequests 
     const contextualProductId = Number.isInteger(payload.contextualProductId)
       ? payload.contextualProductId
       : undefined;
+    const systemPrompt = buildSystemPrompt(contextualProductId);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25_000);
 
     try {
-      const providerResponse = await fetchImpl(`${baseUrl}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
+      let lastFailure = null;
+      for (const { apiKey, baseUrl, model } of providers) {
+        const tokenLimitParam = /^(?:gpt-5|o[1-9])/i.test(model)
+          ? { max_completion_tokens: 500 }
+          : { max_tokens: 500 };
+
+        try {
+          const providerResponse = await fetchImpl(`${baseUrl}/chat/completions`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                ...payload.messages,
+              ],
+              temperature: 0.4,
+              ...tokenLimitParam,
+            }),
+            signal: controller.signal,
+          });
+
+          if (!providerResponse.ok) {
+            lastFailure = {
+              status: 502,
+              code: providerResponse.status === 429 ? 'AI_PROVIDER_BUSY' : 'AI_PROVIDER_ERROR',
+              message: providerResponse.status === 429
+                ? 'The AI service is busy right now. Please try again shortly.'
+                : 'The AI service could not answer right now. Please try again or contact the team.',
+            };
+            continue;
+          }
+
+          const result = await providerResponse.json();
+          const assistantMessage = extractModelResponse(result.choices?.[0]?.message?.content);
+          if (!assistantMessage) {
+            lastFailure = {
+              status: 502,
+              code: 'AI_INVALID_RESPONSE',
+              message: 'The AI service returned an unreadable response. Please try again or contact the team.',
+            };
+            continue;
+          }
+
+          jsonResponse(response, 200, assistantMessage, cors);
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') throw error;
+          lastFailure = {
+            status: 502,
+            code: 'AI_UNAVAILABLE',
+            message: 'The AI service is temporarily unavailable. Please try again or contact the team.',
+          };
+        }
+      }
+
+      jsonResponse(response, lastFailure?.status || 502, {
+        error: {
+          code: lastFailure?.code || 'AI_PROVIDER_ERROR',
+          message: lastFailure?.message || 'The AI service could not answer right now. Please try again or contact the team.',
         },
-        body: JSON.stringify({
-          model,
-          messages: [
-            { role: 'system', content: buildSystemPrompt(contextualProductId) },
-            ...payload.messages,
-          ],
-          temperature: 0.4,
-          max_tokens: 500,
-        }),
-        signal: controller.signal,
-      });
-
-      if (!providerResponse.ok) {
-        jsonResponse(response, 502, {
-          error: {
-            code: providerResponse.status === 429 ? 'AI_PROVIDER_BUSY' : 'AI_PROVIDER_ERROR',
-            message: providerResponse.status === 429
-              ? 'The AI service is busy right now. Please try again shortly.'
-              : 'The AI service could not answer right now. Please try again or contact the team.',
-          },
-        }, cors);
-        return;
-      }
-
-      const result = await providerResponse.json();
-      const assistantMessage = extractModelResponse(result.choices?.[0]?.message?.content);
-      if (!assistantMessage) {
-        jsonResponse(response, 502, {
-          error: {
-            code: 'AI_INVALID_RESPONSE',
-            message: 'The AI service returned an unreadable response. Please try again or contact the team.',
-          },
-        }, cors);
-        return;
-      }
-
-      jsonResponse(response, 200, assistantMessage, cors);
+      }, cors);
     } catch (error) {
       const timedOut = error.name === 'AbortError';
       jsonResponse(response, timedOut ? 504 : 502, {
