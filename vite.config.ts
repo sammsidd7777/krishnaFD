@@ -46,12 +46,18 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   server: {
+    watch: {
+      ignored: ['**/dist/**', '**/.tmp/**'],
+    },
     proxy: {
       '/api': {
         target: `http://127.0.0.1:${process.env.ASSISTANT_API_PORT || '8787'}`,
         changeOrigin: true,
       },
     },
+  },
+  optimizeDeps: {
+    exclude: ['onnxruntime-node', 'sharp'],
   },
   assetsInclude: ['**/*.svg', '**/*.csv', '**/src/assets/home'],
   // Give static hosts the MIME type needed for the extensionless source image.
