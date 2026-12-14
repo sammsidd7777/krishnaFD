@@ -124,7 +124,9 @@ function rateLimit(request, rateLimits, now, limit) {
     }
   }
 
-  const address = request.socket.remoteAddress || 'unknown';
+  const address = request.headers['x-forwarded-for']?.split(',')[0]?.trim()
+    || request.socket?.remoteAddress
+    || 'unknown';
   const current = rateLimits.get(address);
   if (!current || now - current.windowStartedAt >= RATE_LIMIT_WINDOW_MS) {
     rateLimits.set(address, { windowStartedAt: now, count: 1 });
@@ -136,6 +138,21 @@ function rateLimit(request, rateLimits, now, limit) {
 }
 
 async function readJsonBody(request) {
+  if (request.body !== undefined) {
+    if (typeof request.body === 'object' && request.body !== null && !Buffer.isBuffer(request.body)) {
+      return request.body;
+    }
+    if (typeof request.body === 'string') {
+      try {
+        return JSON.parse(request.body);
+      } catch {
+        const error = new Error('Request body must be valid JSON.');
+        error.statusCode = 400;
+        throw error;
+      }
+    }
+  }
+
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
@@ -415,7 +432,7 @@ function serveStaticFile(request, response, pathname) {
   });
 }
 
-export function createAssistantServer({
+export function createAssistantHandler({
   env = process.env,
   fetchImpl = fetch,
   now = Date.now,
@@ -425,7 +442,7 @@ export function createAssistantServer({
   const rateLimits = new Map();
   const handleChat = createChatHandler({ env, fetchImpl, rateLimits, now, rateLimitRequests });
 
-  return createServer(async (request, response) => {
+  return async (request, response) => {
     const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
     if (request.method === 'OPTIONS' && requestUrl.pathname === '/api/assistant/chat') {
@@ -464,7 +481,11 @@ export function createAssistantServer({
     }
 
     serveStaticFile(request, response, requestUrl.pathname);
-  });
+  };
+}
+
+export function createAssistantServer(options = {}) {
+  return createServer(createAssistantHandler(options));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
