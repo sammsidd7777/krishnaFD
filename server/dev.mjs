@@ -1,55 +1,39 @@
-import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer as createViteServer } from 'vite';
+import { createAssistantServer } from './index.js';
 
 const apiPort = Number(process.env.ASSISTANT_API_PORT) || 8787;
-const api = spawn(process.execPath, ['server/index.js'], { stdio: 'inherit' });
-const children = [api];
+const apiServer = createAssistantServer({ serveStatic: false });
+let vite;
 let shuttingDown = false;
 
-function stop(exitCode = 0) {
+async function stop(exitCode = 0) {
   if (shuttingDown) return;
   shuttingDown = true;
-  for (const child of children) {
-    if (child.exitCode === null) child.kill('SIGTERM');
-  }
-  process.exitCode = exitCode;
+  await Promise.allSettled([
+    vite?.close(),
+    apiServer.listening
+      ? new Promise((resolve) => {
+          apiServer.closeAllConnections?.();
+          apiServer.close(() => resolve());
+        })
+      : Promise.resolve(),
+  ]);
+  process.exit(exitCode);
 }
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => stop(signal === 'SIGINT' ? 130 : 143));
-}
+process.on('SIGINT', () => void stop(130));
+process.on('SIGTERM', () => void stop(143));
 
-api.on('error', (error) => {
-  console.error('Could not start the assistant API:', error.message);
-  stop(1);
-});
-api.on('exit', (code) => {
-  if (!shuttingDown) stop(code ?? 1);
-});
+try {
+  apiServer.listen(apiPort, '127.0.0.1');
+  await once(apiServer, 'listening');
+  console.log(`Krishna Enterprises API listening on http://127.0.0.1:${apiPort}`);
 
-let apiReady = false;
-for (let attempt = 0; attempt < 40 && !shuttingDown; attempt += 1) {
-  try {
-    const response = await fetch(`http://127.0.0.1:${apiPort}/api/assistant/status`);
-    if (response.ok) {
-      apiReady = true;
-      break;
-    }
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-}
-
-if (!apiReady) {
-  console.error(`Assistant API did not become ready on port ${apiPort}.`);
-  stop(1);
-} else if (!shuttingDown) {
-  const vite = spawn(process.execPath, ['node_modules/vite/bin/vite.js'], { stdio: 'inherit' });
-  children.push(vite);
-  vite.on('error', (error) => {
-    console.error('Could not start Vite:', error.message);
-    stop(1);
-  });
-  vite.on('exit', (code) => {
-    if (!shuttingDown) stop(code ?? 1);
-  });
+  vite = await createViteServer();
+  await vite.listen();
+  vite.printUrls();
+} catch (error) {
+  console.error('Failed to start development servers:', error instanceof Error ? error.message : error);
+  await stop(1);
 }
