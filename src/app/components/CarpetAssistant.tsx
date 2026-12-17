@@ -18,15 +18,27 @@ import { carpetCatalog, type CarpetItem } from '../../data/carpetCatalog';
 import { businessContact, createWhatsAppLink } from '../../config/businessContact';
 import { AssistantProductCard } from './assistant/AssistantProductCard';
 import { CallbackRequestForm } from './assistant/CallbackRequestForm';
+import {
+  useAskChatbotMutation,
+  useGetChatAvailabilityQuery,
+} from '../../store/api/baseApi';
 
 type AssistantAction = 'find' | 'collections' | 'calculator' | 'visualizer' | 'custom' | 'agent' | 'callback' | 'enquiry';
 type AssistantStatus = 'checking' | 'ready' | 'not-configured' | 'unavailable';
 type ApiMessage = { role: 'user' | 'assistant'; content: string };
+type MatchedApiProduct = {
+  id: string;
+  name: string;
+  slug: string;
+  category?: string;
+  images?: string[];
+};
 type ChatMessage = {
   id: number;
   role: 'assistant' | 'customer';
   text: string;
   products?: CarpetItem[];
+  apiProducts?: MatchedApiProduct[];
   contactRequest?: { name: string; phone: string; need: string };
   contactOptions?: boolean;
   contactPage?: boolean;
@@ -73,7 +85,10 @@ export function CarpetAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([initialMessage]);
   const [input, setInput] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const [assistantStatus, setAssistantStatus] = useState<AssistantStatus>('checking');
+  const [assistantStatus, setAssistantStatus] = useState<AssistantStatus>('ready');
+  const [askChatbot] = useAskChatbotMutation();
+  const { data: availabilityRes } = useGetChatAvailabilityQuery();
+  const agentsAvailable = Boolean(availabilityRes?.data?.agentsAvailable);
   const messageSequence = useRef(1);
   const messageListRef = useRef<HTMLDivElement>(null);
 
@@ -131,7 +146,9 @@ export function CarpetAssistant() {
     setActiveView('chat');
     addMessage({
       role: 'assistant',
-      text: 'Of course. There is no live chat agent connected on this website, but you can reach the Krishna Enterprises team directly using any option below.',
+      text: agentsAvailable
+        ? 'An agent is currently available! You can request a callback or connect via WhatsApp/Phone below.'
+        : 'No agent is currently online. You can leave a callback request or reach the Krishna Enterprises team directly using any option below.',
       contactOptions: true,
     });
   };
@@ -140,60 +157,34 @@ export function CarpetAssistant() {
     const text = rawText.trim();
     if (!text) return;
     setInput('');
-    const conversation: ApiMessage[] = messages.map((message): ApiMessage => ({
-      role: message.role === 'customer' ? 'user' : 'assistant',
-      content: message.text,
-    }));
-    conversation.push({ role: 'user', content: text });
-    conversation.splice(0, Math.max(0, conversation.length - 16));
     addMessage({ role: 'customer', text: displayText });
 
     if (isHumanSupportRequest(text)) {
-      addMessage({
-        role: 'assistant',
-        text: 'Of course. There is no live chat agent connected on this website, but you can reach the Krishna Enterprises team directly using any option below.',
-        contactOptions: true,
-      });
+      beginHumanSupport();
       return;
     }
 
     setIsSending(true);
     try {
-      const response = await fetch(`${assistantApiBase}/api/assistant/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: conversation,
-          contextualProductId: contextualProduct?.id,
-        }),
-      });
-      const result = await response.json() as {
-        reply?: string;
-        productIds?: number[];
-        error?: { code?: string; message?: string };
-      };
+      const res = await askChatbot({
+        message: text,
+        productSlugOrId: contextualProduct ? String(contextualProduct.id) : undefined,
+      }).unwrap();
 
-      if (!response.ok) {
-        throw new AssistantApiError(
-          result.error?.message || 'The assistant could not answer right now.',
-          result.error?.code,
-        );
-      }
+      const replyText = res?.data?.reply;
+      if (!replyText) throw new AssistantApiError('Empty response');
 
-      if (!result.reply?.trim()) throw new AssistantApiError('The assistant returned an empty response.');
-      const productIds = new Set(Array.isArray(result.productIds) ? result.productIds : []);
-      const products = carpetCatalog.filter((product) => productIds.has(product.id));
       addMessage({
         role: 'assistant',
-        text: result.reply.trim(),
-        products: products.length ? products : undefined,
+        text: replyText,
+        apiProducts: Array.isArray(res?.data?.matchedProducts) ? res.data.matchedProducts : undefined,
+        contactOptions: Boolean(res?.data?.offerHumanAgent),
+        contactPage: Boolean(res?.data?.offerHumanAgent),
       });
-    } catch (error) {
+    } catch {
       addMessage({
         role: 'assistant',
-        text: error instanceof AssistantApiError && error.code === 'AI_NOT_CONFIGURED'
-          ? 'The AI service is not configured, so I cannot generate a conversational answer yet. You can still contact the Krishna Enterprises team directly below.'
-          : 'I could not get an AI response just now. No answer was generated; please try again or contact the Krishna Enterprises team below.',
+        text: 'I could not reach the assistant service right now. Please try again or contact our team directly below.',
         contactOptions: true,
       });
     } finally {
@@ -338,6 +329,38 @@ export function CarpetAssistant() {
                             ))}
                           </div>
                         ) : null}
+                        {message.apiProducts && message.apiProducts.length > 0 && (
+                          <div className="mt-2 space-y-2">
+                            {message.apiProducts.slice(0, 3).map((prod) => (
+                              <Link
+                                key={prod.id}
+                                to={`/collections/product/${encodeURIComponent(prod.slug || prod.id)}`}
+                                onClick={() => setIsOpen(false)}
+                                className="flex items-center gap-2.5 rounded-xl border border-[#E4E0D6] bg-white p-2 hover:border-[#B99A52] transition"
+                              >
+                                {prod.images?.[0] && (
+                                  <img
+                                    src={prod.images[0]}
+                                    alt={prod.name}
+                                    loading="lazy"
+                                    className="h-12 w-12 rounded-lg object-cover shrink-0"
+                                  />
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <p className="text-xs font-semibold text-[#24231F] truncate">
+                                    {prod.name}
+                                  </p>
+                                  {prod.category && (
+                                    <p className="text-[11px] text-[#77746D] truncate">
+                                      {prod.category}
+                                    </p>
+                                  )}
+                                </div>
+                                <ArrowUpRight size={14} className="text-[#B99A52] shrink-0" />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                         {(message.contactOptions || message.contactRequest) && (
                           <div className="assistant-contact-card">
                             <span className="assistant-contact-card__label">Human assistance</span>

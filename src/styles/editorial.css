@@ -1173,3 +1173,116 @@ body {
     transform: scaleX(0);
   }
 }
+
+/* ==========================================================================
+   HOMEPAGE EDITORIAL SECTION HEIGHT OPTIMIZATION (~50vh HALF-SCREEN BANDS)
+   ========================================================================== */
+
+.home-editorial-media {
+  position: relative;
+  height: 32vh;
+  min-height: 220px;
+  max-height: 290px;
+  overflow: hidden;
+}
+
+.home-room-card {
+  position: relative;
+  height: 32vh;
+  min-height: 220px;
+  max-height: 280px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-editorial-media {
+    height: 38vh;
+    min-height: 250px;
+    max-height: 350px;
+  }
+
+  .home-room-card {
+    height: 35vh;
+    min-height: 240px;
+    max-height: 310px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-editorial-band,
+  .home-editorial-band--collage,
+  .home-editorial-band--compact {
+    min-height: 45vh;
+  }
+
+  .home-editorial-media {
+    height: 100%;
+    min-height: 45vh;
+    max-height: none;
+  }
+
+  .home-room-card {
+    height: 48vh;
+    min-height: 45vh;
+    max-height: 55vh;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 680px) {
+  .home-editorial-band--collage {
+    height: 52vh;
+    min-height: 45vh;
+    max-height: 55vh;
+  }
+
+  .home-editorial-band {
+    height: 50vh;
+    min-height: 45vh;
+    max-height: 55vh;
+  }
+
+  .home-editorial-band--compact {
+    height: 47vh;
+    min-height: 45vh;
+    max-height: 53vh;
+  }
+}
+
+.editorial-site .home-transformation-band .transformation-gallery {
+  padding: clamp(32px, 4vw, 52px) 0;
+}
+
+.editorial-site .home-transformation-band .transformation-gallery__heading {
+  margin-bottom: 22px;
+}
+
+.editorial-site .home-transformation-band .transformation-gallery__heading h2 {
+  font-size: clamp(28px, 3.6vw, 46px);
+}
+
+.editorial-site .home-transformation-band .transformation-gallery__heading > p:last-child {
+  margin-top: 10px;
+}
+
+.editorial-site .home-transformation-band .transformation-gallery__filters {
+  margin-bottom: 18px;
+}
+
+.editorial-site .home-transformation-band .comparison-slider {
+  min-height: 260px;
+  max-height: 48vh;
+}
+
+.editorial-site .home-transformation-band .gallery-projects {
+  margin-top: 20px;
+}
+
+.editorial-site .home-transformation-band .gallery-project-info {
+  padding-top: 22px;
+}
+
+@media (max-width: 700px) {
+  .editorial-site .home-transformation-band .comparison-slider {
+    max-height: 44vh;
+  }
+}

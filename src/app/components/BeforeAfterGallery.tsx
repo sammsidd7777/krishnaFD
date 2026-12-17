@@ -7,6 +7,7 @@ import {
   type BeforeAfterCategory,
   type BeforeAfterProject,
 } from '../../data/beforeAfterProjects';
+import { useGetPublicBeforeAfterQuery } from '../../store/api/baseApi';
 
 const categories: Array<'All projects' | BeforeAfterCategory> = ['All projects', ...beforeAfterCategories];
 const whatsappNumber = '919319106111';
@@ -28,9 +29,27 @@ function getWhatsAppHref(project: BeforeAfterProject) {
 }
 
 export function BeforeAfterGallery() {
+  const { data: apiBeforeAfterRes } = useGetPublicBeforeAfterQuery();
+  const sourceProjects: BeforeAfterProject[] = useMemo(() => {
+    const apiList = apiBeforeAfterRes?.data;
+    if (Array.isArray(apiList) && apiList.length > 0) {
+      return apiList.map((item: any) => ({
+        id: item._id,
+        title: item.title,
+        categories: (item.categories?.length ? item.categories : ['Residential']) as BeforeAfterCategory[],
+        description: item.description,
+        location: item.location || undefined,
+        carpetType: item.carpetType || undefined,
+        beforeImage: item.beforeImage || null,
+        afterImage: item.afterImage,
+      }));
+    }
+    return beforeAfterProjects;
+  }, [apiBeforeAfterRes]);
+
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>('All projects');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(
-    beforeAfterProjects[0]?.id ?? null,
+    sourceProjects[0]?.id ?? null,
   );
   const [position, setPosition] = useState(50);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -39,9 +58,9 @@ export function BeforeAfterGallery() {
   const filteredProjects = useMemo(
     () =>
       activeCategory === 'All projects'
-        ? beforeAfterProjects
-        : beforeAfterProjects.filter((project) => project.categories.includes(activeCategory)),
-    [activeCategory],
+        ? sourceProjects
+        : sourceProjects.filter((project) => project.categories.includes(activeCategory)),
+    [activeCategory, sourceProjects],
   );
   const activeProject =
     filteredProjects.find((project) => project.id === activeProjectId) ?? filteredProjects[0] ?? null;
@@ -55,8 +74,8 @@ export function BeforeAfterGallery() {
   const chooseCategory = (category: (typeof categories)[number]) => {
     const projects =
       category === 'All projects'
-        ? beforeAfterProjects
-        : beforeAfterProjects.filter((project) => project.categories.includes(category));
+        ? sourceProjects
+        : sourceProjects.filter((project) => project.categories.includes(category));
     setActiveCategory(category);
     setActiveProjectId(projects[0]?.id ?? null);
     setPosition(50);

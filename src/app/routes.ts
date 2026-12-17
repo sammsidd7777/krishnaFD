@@ -3,12 +3,19 @@ import { createBrowserRouter } from "react-router";
 import { RootLayout } from "./layouts/RootLayout";
 import { HomePage } from "./pages/HomePage";
 import { CollectionsPage } from "./pages/CollectionsPage";
+import { CategoryProductsPage } from "./pages/CategoryProductsPage";
+import { ProductDetailsPage } from "./pages/ProductDetailsPage";
+import { SearchPage } from "./pages/SearchPage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { CarpetCalculatorPage } from "./pages/CarpetCalculatorPage";
+import { AdminLoginPage } from "./pages/admin/AdminLoginPage";
+import { AdminRegisterPage } from "./pages/admin/AdminRegisterPage";
+import { AdminResetPasswordPage } from "./pages/admin/AdminResetPasswordPage";
+import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
 
 function VisualizerLoading() {
   return createElement(
@@ -30,6 +37,10 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: HomePage },
       { path: "collections", Component: CollectionsPage },
+      { path: "collections/category/:categorySlug", Component: CategoryProductsPage },
+      { path: "collections/product/:idOrSlug", Component: ProductDetailsPage },
+      { path: "collections/:idOrSlug", Component: ProductDetailsPage },
+      { path: "search", Component: SearchPage },
       { path: "services", Component: ServicesPage },
       { path: "portfolio", Component: PortfolioPage },
       { path: "about", Component: AboutPage },
@@ -40,4 +51,8 @@ export const router = createBrowserRouter([
       { path: "*", Component: NotFoundPage },
     ],
   },
+  { path: "/admin/login", Component: AdminLoginPage },
+  { path: "/admin/register", Component: AdminRegisterPage },
+  { path: "/admin/reset-password", Component: AdminResetPasswordPage },
+  { path: "/admin/dashboard", Component: AdminDashboardPage },
 ]);

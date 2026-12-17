@@ -1,141 +1,188 @@
-import { motion } from 'motion/react';
-import { Send } from 'lucide-react';
-import emailjs from '@emailjs/browser';
-import { useRef } from 'react';
+import { useState, type FormEvent } from 'react';
+import { CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { useSubmitContactMutation } from '../../store/api/baseApi';
+import { EditorialHero } from '../components/design-system/LuxuryUI';
+import { createWhatsAppLink } from '../../config/businessContact';
 
 export function ContactPage() {
-  const form = useRef();
+  const [submitContact, { isLoading }] = useSubmitContactMutation();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const sendEmail = (e) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-
-    emailjs.sendForm(
-      'service_bbgkeof',   // Replace with your service ID
-      'template_sfjkfd8',  // Replace with your template ID
-      form.current,
-      '_yVWJSMCtUz0hj_cw'  // Replace with your public key
-    )
-    .then(() => {
-      alert("✅ Message Sent Successfully!");
-      form.current.reset(); // clear form
-    })
-    .catch(() => {
-      alert("❌ Failed to send message");
-    });
+    setSuccessMsg('');
+    setErrorMsg('');
+    try {
+      const res = await submitContact({ name, email, phone, subject, message }).unwrap();
+      setSuccessMsg(
+        res?.message || 'Thank you for reaching out. Our team will contact you shortly.'
+      );
+      setName('');
+      setEmail('');
+      setPhone('');
+      setSubject('');
+      setMessage('');
+    } catch (err: any) {
+      setErrorMsg(err?.data?.message || 'Unable to send your message. Please try again.');
+    }
   };
 
+  const whatsappHref = createWhatsAppLink(
+    'Hello Krishna Enterprises, I would like to enquire about carpets and flooring.'
+  );
+
   return (
-    <div className="legacy-page pt-20">
+    <div className="bg-[#F7F5EF] text-[#24231F] min-h-screen">
+      <EditorialHero
+        eyebrow="ENQUIRY DESK · NEW DELHI"
+        title="CONTACT US"
+        description="Reach out with your product category, approximate square footage, delivery location, and expected timeline for tailored swatch and quotation support."
+        backgroundImage="/serviceImg/room2.jpeg"
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
+      />
 
-      {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A] to-[#0D0D0D]"></div>
-        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-[#D4AF37]/5 rounded-full blur-[150px]"></div>
-
-        <div className="max-w-[1200px] mx-auto px-6 md:px-20 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-[#D4AF37] text-sm tracking-[0.3em] uppercase mb-6">
-              GET IN TOUCH
-            </p>
-            <h1 className="text-[48px] md:text-[72px] leading-[1.1] mb-6 font-bold text-white">
-              Let's Create Something <br />
-              <span className="text-[#D4AF37]">Extraordinary</span>
-            </h1>
-            <p className="text-[#BFBFBF] text-[16px] md:text-[18px] max-w-[700px] mx-auto leading-relaxed">
-              Whether you're planning a new project or need expert advice, our team is here to help.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section className="py-20 bg-[#0D0D0D]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
-
-            {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-8 text-white">
-              <h2 className="text-3xl font-semibold">Contact Information</h2>
-              <p className="text-[#BFBFBF] flex items-center gap-2">📍 G/F, House No. I Ii-311/8, Sangam Vihar, New Delhi - 110062</p>
-              <p className="text-[#BFBFBF] flex items-center gap-2">📞 +91 9319106111</p>
-              <p className="text-[#BFBFBF] flex items-center gap-2">✉ jhakrishna2711@gmail.com</p>
-              <p className="text-[#BFBFBF] flex items-center gap-2">🕒 Mon - Sat: 9AM - 6PM</p>
- {/* WhatsApp Button */}
-          <button
-            onClick={() =>
-              window.open(
-                "https://wa.me/919319106111?text=My Requirements ...",
-                "_blank"
-              )
-            }
-            className="bg-[#D4AF37] text-[#0D0D0D] px-6 py-2 rounded-lg hover:bg-[#E5C158] hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 font-medium"
-          >
-            Chat on WhatsApp
-          </button>
+      <div className="max-w-[1440px] mx-auto px-2 sm:px-3 py-4 space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5">
+          {/* LEFT 5 cols: #434D5B Slate Contact Details Panel */}
+          <div className="lg:col-span-5 bg-[#434D5B] text-white p-8 sm:p-12 rounded-tr-[48px] md:rounded-tr-[64px] flex flex-col justify-between space-y-8">
+            <div className="space-y-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/75">
+                KRISHNA ENTERPRISES
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
+                SPEAK WITH OUR TEAM
+              </h2>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                Product enquiries, physical sample requests, bulk corporate supply, and project quotations.
+              </p>
             </div>
 
-
-            {/* Contact Form */}
-            <div className="lg:col-span-3">
-              <div className="bg-[#1A1A1A] p-8 md:p-10 rounded-2xl border border-[#D4AF37]/10">
-                <h2 className="text-2xl text-white mb-6">Send Us a Message</h2>
-
-                <form ref={form} onSubmit={sendEmail} className="space-y-6">
-                  <input
-                    type="text"
-                    name="user_name"
-                    placeholder="Your Name"
-                    required
-                    className="w-full p-3 rounded bg-black text-white"
-                  />
-                  <input
-                    type="email"
-                    name="user_email"
-                    placeholder="Your Email"
-                    required
-                    className="w-full p-3 rounded bg-black text-white"
-                  />
-                  <input
-                    type="tel"
-                    name="user_phone"
-                    placeholder="Phone Number"
-                    className="w-full p-3 rounded bg-black text-white"
-                  />
-                  <select
-                    name="subject"
-                    required
-                    className="w-full p-3 rounded bg-black text-white"
-                  >
-                    <option value="">Select Subject</option>
-                    <option value="quote">Request Quote</option>
-                    <option value="installation">Installation</option>
-                    <option value="support">Support</option>
-                  </select>
-                  <textarea
-                    name="message"
-                    placeholder="Your Message"
-                    rows="5"
-                    required
-                    className="w-full p-3 rounded bg-black text-white"
-                  ></textarea>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-[#D4AF37] text-black py-3 rounded flex justify-center items-center gap-2 hover:bg-[#E5C158] transition-all duration-300 font-medium"
-                  >
-                    Send Message <Send size={16} />
-                  </button>
-                </form>
+            <div className="space-y-4 text-xs sm:text-sm border-t border-white/20 pt-6">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white/80" />
+                <span>
+                  G/F, House No. I-311/B, Sangam Vihar, South Delhi, New Delhi – 110062, India
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-4 h-4 shrink-0 text-white/80" />
+                <a href="tel:+919319106111" className="hover:underline">
+                  +91 93191 06111
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 shrink-0 text-white/80" />
+                <a href="mailto:jhakrishna2711@gmail.com" className="hover:underline">
+                  jhakrishna2711@gmail.com
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Clock3 className="w-4 h-4 shrink-0 text-white/80" />
+                <span>Monday – Saturday, 9:00 AM – 6:00 PM</span>
               </div>
             </div>
 
+            {whatsappHref && (
+              <div>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#929082] hover:text-white transition"
+                >
+                  <MessageCircle className="w-4 h-4" /> WHATSAPP OUR TEAM
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT 7 cols: Crisp White Enquiry Form */}
+          <div className="lg:col-span-7 bg-white border border-[#E4E0D6] p-8 sm:p-12 rounded-br-[48px] md:rounded-br-[64px] space-y-6">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#77746D]">
+                SEND AN ENQUIRY
+              </p>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
+                REQUEST A QUOTE OR SAMPLE
+              </h2>
+            </div>
+
+            {successMsg && (
+              <div className="border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{successMsg}</span>
+              </div>
+            )}
+            {errorMsg && (
+              <div className="border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
+                {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  required
+                  placeholder="Full Name *"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                />
+                <input
+                  type="tel"
+                  required
+                  placeholder="Phone / WhatsApp *"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <input
+                  type="email"
+                  required
+                  placeholder="Email Address *"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                />
+                <input
+                  type="text"
+                  placeholder="Product / Category Interest"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                />
+              </div>
+
+              <textarea
+                rows={4}
+                required
+                placeholder="Tell us about your space, approximate area (sq ft), city, and timeline *"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+              />
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="bg-[#434D5B] px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white hover:bg-[#24231F] disabled:opacity-60 transition"
+              >
+                {isLoading ? 'SENDING...' : 'SUBMIT ENQUIRY'}
+              </button>
+            </form>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

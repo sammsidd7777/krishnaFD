@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { useAppDispatch } from '../../store';
+import { openMeasurementModal } from '../../store/slices/uiSlice';
 
 type Unit = 'ft' | 'm';
 type Dimension = 'length' | 'width';
@@ -34,6 +36,7 @@ function convertDimension(value: string, from: Unit, to: Unit) {
 }
 
 export function CarpetAreaCalculator() {
+  const dispatch = useAppDispatch();
   const nextRoomId = useRef(2);
   const [rooms, setRooms] = useState<Room[]>([{ id: 1, length: '', width: '' }]);
   const [unit, setUnit] = useState<Unit>('ft');
@@ -280,6 +283,14 @@ export function CarpetAreaCalculator() {
             disabled={!canCalculate}
           >
             Request an installation estimate <ArrowUpRight size={16} />
+          </button>
+          <button
+            className="button button--dark calculator-request"
+            type="button"
+            style={{ marginTop: '0.6rem', background: 'transparent', border: '1px solid currentColor' }}
+            onClick={() => dispatch(openMeasurementModal())}
+          >
+            Book On-Site Room Measurement <ArrowUpRight size={16} />
           </button>
         </div>
       </div>

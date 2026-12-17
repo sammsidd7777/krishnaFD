@@ -1,217 +1,115 @@
-import { motion } from 'motion/react';
-import { Hammer, Ruler, Sparkles, Users, Clock, Shield, ArrowRight } from 'lucide-react';
-import { HeroSlider } from '../components/HeroSlider';
-import { servicesHeroConfig } from '../../config/heroSliderConfigs';
+import { useAppDispatch } from '../../store';
+import { openLeadPopup, openMeasurementModal } from '../../store/slices/uiSlice';
+import { ConsultationBanner, EditorialHero } from '../components/design-system/LuxuryUI';
 
-export function ServicesPage() {
-const services = [
+const SERVICE_BLOCKS = [
   {
-    icon: Ruler,
-    title: 'Customization & Design Support',
-    description: 'We offer tailored solutions to match every space’s design, functionality, and budget, ensuring the perfect selection for each project.',
-    features: [
-      'Site-based product selection as per interior theme',
-      'Custom sizing, patterns & material recommendations',
-      'Coordination with architects & designers',
-      'Budget-oriented planning without compromising quality'
-    ],
-    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Residential • Commercial • Hospitality • Events'
+    eyebrow: '01 / DESIGN COORDINATION',
+    title: 'CUSTOMIZATION & SWATCH SELECTION',
+    description:
+      'Tailored guidance in selecting carpets, engineered timber, SPC, and vinyl aligned with your architectural drawings, colour palette, acoustic needs, and project budget.',
+    image: '/serviceImg/room1.jpeg',
+    tone: 'olive' as const,
   },
   {
-    icon: Clock,
-    title: 'Site Inspection & Measurement',
-    description: 'Accurate site evaluation and measurements to ensure flawless planning and execution without material wastage or delays.',
-    features: [
-      'On-site inspection & space analysis',
-      'Precise measurements for perfect fitting',
-      'Surface condition assessment',
-      'Technical guidance on material suitability'
-    ],
-    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Residential • Commercial • Hospitality • Events'
+    eyebrow: '02 / LAYOUT & QUANTITIES',
+    title: 'MEASUREMENT & WASTAGE PLANNING',
+    description:
+      'Detailed review of floor plans, surface conditions, and room dimensions to calculate accurate material quantities and minimize roll or plank wastage. On-site measurement availability is confirmed per enquiry.',
+    image: '/serviceImg/company1.jpeg',
+    tone: 'slate' as const,
   },
   {
-    icon: Users,
-    title: 'Supply & Logistics Management',
-    description: 'Efficient handling of material sourcing, transportation, and timely delivery to ensure smooth project execution.',
-    features: [
-      'Reliable sourcing of premium materials',
-      'Safe packaging & transportation',
-      'On-time delivery as per schedule',
-      'Support for bulk & urgent requirements'
-    ],
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Residential • Commercial • Hospitality • Events'
+    eyebrow: '03 / LOGISTICS',
+    title: 'SUPPLY & BULK DELIVERY COORDINATION',
+    description:
+      'Structured coordination with vetted suppliers for material sourcing, protective packaging, dispatch, and scheduled delivery across residential, corporate, and hospitality sites.',
+    image: '/serviceImg/woodenhall2.jpeg',
+    tone: 'olive' as const,
   },
   {
-    icon: Hammer,
-    title: 'Expert Installation & Execution',
-    description: 'Professional installation services ensuring durability, precision, and long-term performance.',
-    features: [
-      'Skilled labor for precise installation',
-      'Advanced tools & modern techniques',
-      'Surface preparation & finishing work',
-      'Timely completion with quality assurance'
-    ],
-    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Residential • Commercial • Hospitality • Events'
-  }
+    eyebrow: '04 / EXECUTION SCOPE',
+    title: 'SPECIALIST INSTALLATION COORDINATION',
+    description:
+      'Where a project requires installation, execution scope, specialist service providers, location coverage, and commercial terms are coordinated and agreed clearly prior to commitment.',
+    image: '/productImg/Axminister Carpet 2.jpeg',
+    tone: 'slate' as const,
+  },
 ];
 
-  const process = [
-    { step: '01', title: 'Client Inquiry & Consultation', description: 'We initiate via WhatsApp to understand your needs and schedule precise site measurements' },
-    { step: '02', title: 'Design & Sample Approval', description: 'Detailed designs and samples are created for your review and approval before production begins.' },
-    { step: '03', title: 'Production & Remote Delivery', description: 'High-quality materials are sourced, manufactured, and delivered securely at actual transport cost.' },
-    { step: '04', title: 'On-Site Installation', description: 'Our service team handles complete installation, final checks, and handover.' }
-  ];
+export function ServicesPage() {
+  const dispatch = useAppDispatch();
 
   return (
-    <div className="legacy-page">
-      <HeroSlider config={servicesHeroConfig} />
+    <div className="bg-[#F7F5EF] text-[#24231F] min-h-screen">
+      <EditorialHero
+        eyebrow="END-TO-END PROJECT SUPPORT"
+        title="SERVICES & COORDINATION"
+        description="From material specification and physical swatches to layout sizing, supply planning, and installation coordination."
+        backgroundImage="/serviceImg/company.jpeg"
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
+      />
 
-      {/* Services Grid */}
-      <section className="py-16 md:py-20 bg-[#0D0D0D]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 lg:px-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
-            {services.map((service, index) => (
-              <motion.div key={index} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.1 }} viewport={{ once: true }}
-                className="bg-[#1A1A1A] rounded-2xl overflow-hidden group hover:shadow-[0_20px_60px_rgba(212,175,55,0.1)] transition-all duration-500 border border-transparent hover:border-[#D4AF37]/20">
-
-                <div className="relative h-52 sm:h-64 overflow-hidden">
-                  <img src={service.image} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] to-transparent"></div>
-
-                  <div className="absolute top-4 sm:top-6 right-4 sm:right-6 bg-[#D4AF37]/10 backdrop-blur-sm p-3 sm:p-4 rounded-xl border border-[#D4AF37]/20">
-                    <service.icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37]" />
-                  </div>
-                </div>
-
-                <div className="p-5 sm:p-6 md:p-8">
-                  <h3 className="text-[22px] sm:text-[26px] md:text-[32px] mb-3 sm:mb-4"
-                    style={{ fontFamily: 'Playfair Display, serif', color: '#FFFFFF', fontWeight: 600 }}>
-                    {service.title}
-                  </h3>
-
-                  <p className="text-[#BFBFBF] text-[14px] sm:text-[15px] leading-relaxed mb-4 sm:mb-6">
-                    {service.description}
-                  </p>
-
-                  <ul className="space-y-2 mb-4 sm:mb-6">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-[#BFBFBF] text-[13px] sm:text-[14px]">
-                        <div className="w-1 h-1 bg-[#D4AF37] rounded-full"></div>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={`https://wa.me/919319106111?text=${encodeURIComponent(`Hi, I'm interested in ${service.title}. Please share more details.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#D4AF37] text-sm font-medium inline-flex items-center gap-2 group-hover:gap-3 transition-all duration-300"
-                  >
-                    Learn More
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-20 md:py-24 bg-[#1A1A1A] relative overflow-hidden">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 lg:px-20">
-          <motion.div className="text-center mb-12 md:mb-16">
-            <p className="text-[#D4AF37] text-sm tracking-[0.3em] uppercase mb-4">OUR PROCESS</p>
-
-            <h2 className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[56px]"
-              style={{ fontFamily: 'Playfair Display, serif', color: '#FFFFFF', fontWeight: 600 }}>
-              How We Work
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((item, index) => (
-              <div key={index} className="text-center">
-                <span className="text-[40px] sm:text-[56px] md:text-[72px] text-[#D4AF37]/20">
-                  {item.step}
-                </span>
-                <h3 className="text-white text-lg mt-3">{item.title}</h3>
-                <p className="text-[#BFBFBF] text-sm">{item.description}</p>
+      <div className="max-w-[1440px] mx-auto px-2 sm:px-3 py-3 space-y-3">
+        {SERVICE_BLOCKS.map((srv, idx) => {
+          const reverse = idx % 2 === 1;
+          const panelBg = srv.tone === 'olive' ? 'bg-[#929082]' : 'bg-[#434D5B]';
+          return (
+            <section key={srv.title} className="grid grid-cols-1 lg:grid-cols-12 gap-1.5">
+              <div
+                className={`lg:col-span-7 min-h-[320px] lg:min-h-[420px] overflow-hidden bg-[#2E3338] ${
+                  reverse ? 'lg:order-2' : ''
+                }`}
+              >
+                <img
+                  src={srv.image}
+                  alt={srv.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Benefits */}
-     <section className="py-16 md:py-20 bg-[#0D0D0D]">
-  <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 lg:px-20">
+              <div
+                className={`lg:col-span-5 ${panelBg} text-white p-8 sm:p-12 flex flex-col justify-between space-y-6 ${
+                  reverse ? 'lg:order-1 rounded-bl-[56px]' : 'rounded-br-[56px]'
+                }`}
+              >
+                <div className="space-y-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/75">
+                    {srv.eyebrow}
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em]">
+                    {srv.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                    {srv.description}
+                  </p>
+                </div>
 
-    {/* Heading */}
-    <div className="text-center mb-12">
-      <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-3">
-        WHY CHOOSE US
-      </p>
-
-      <h2
-        className="text-[30px] sm:text-[40px] md:text-[48px] text-white font-semibold"
-        style={{ fontFamily: 'Playfair Display, serif' }}
-      >
-        Built on Trust & Quality
-      </h2>
-    </div>
-
-    {/* Cards */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-
-      {/* 1 */}
-      <div className="text-center group">
-        <div className="w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 group-hover:bg-[#D4AF37]/20 transition">
-          <Shield className="text-[#D4AF37]" size={28} />
-        </div>
-
-        <h3 className="text-white text-lg mb-2">Premium Quality</h3>
-
-        <p className="text-[#BFBFBF] text-sm max-w-xs mx-auto">
-          We use only high-grade materials ensuring durability, performance, and long-lasting elegance.
-        </p>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      idx === 1
+                        ? dispatch(openMeasurementModal())
+                        : dispatch(openLeadPopup({ sourcePage: '/services' }))
+                    }
+                    className="bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#24231F] hover:text-white transition"
+                  >
+                    {idx === 1 ? 'REQUEST MEASUREMENT' : 'DISCUSS YOUR PROJECT'}
+                  </button>
+                </div>
+              </div>
+            </section>
+          );
+        })}
       </div>
 
-      {/* 2 */}
-      <div className="text-center group">
-        <div className="w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 group-hover:bg-[#D4AF37]/20 transition">
-          <Users className="text-[#D4AF37]" size={28} />
-        </div>
-
-        <h3 className="text-white text-lg mb-2">Expert Craftsmanship</h3>
-
-        <p className="text-[#BFBFBF] text-sm max-w-xs mx-auto">
-          Our experienced professionals ensure precise installation with attention to every detail.
-        </p>
+      <div className="bg-[#929082] py-4 mt-3">
+        <ConsultationBanner
+          onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/services' }))}
+        />
       </div>
-
-      {/* 3 */}
-      <div className="text-center group">
-        <div className="w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 group-hover:bg-[#D4AF37]/20 transition">
-          <Clock className="text-[#D4AF37]" size={28} />
-        </div>
-
-        <h3 className="text-white text-lg mb-2">On-Time Delivery</h3>
-
-        <p className="text-[#BFBFBF] text-sm max-w-xs mx-auto">
-          We value your time and ensure every project is completed within the promised schedule.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
     </div>
   );
 }

@@ -1,12 +1,16 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Scandinavian luxury palette */
+  /* Krishna Carpet Luxury Architectural Palette */
   --primary-bg: #F7F5EF;
-  --secondary-bg: #E8DFD1;
-  --gold-accent: #8C806F;
-  --text-primary: #302E29;
-  --text-secondary: #6D675E;
+  --secondary-bg: #EEECE5;
+  --dark-bg: #171714;
+  --gold-accent: #B99A52;
+  --gold-light: #D8C58F;
+  --text-primary: #24231F;
+  --text-secondary: #77746D;
+  --surface-white: #FFFFFF;
+  --border-subtle: #E4E0D6;
   
   /* Font Families */
   --font-heading: 'Playfair Display', serif;
@@ -14,22 +18,22 @@
   
   --font-size: 16px;
   --background: #F7F5EF;
-  --foreground: #302E29;
-  --card: #FBFAF7;
-  --card-foreground: #302E29;
-  --popover: #FBFAF7;
-  --popover-foreground: #302E29;
-  --primary: #8C806F;
-  --primary-foreground: #F7F5EF;
-  --secondary: #E8DFD1;
-  --secondary-foreground: #302E29;
-  --muted: #E8DFD1;
-  --muted-foreground: #6D675E;
-  --accent: #C5B49C;
-  --accent-foreground: #302E29;
+  --foreground: #24231F;
+  --card: #FFFFFF;
+  --card-foreground: #24231F;
+  --popover: #FFFFFF;
+  --popover-foreground: #24231F;
+  --primary: #B99A52;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEECE5;
+  --secondary-foreground: #24231F;
+  --muted: #EEECE5;
+  --muted-foreground: #77746D;
+  --accent: #D8C58F;
+  --accent-foreground: #24231F;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: rgba(48, 46, 41, 0.14);
+  --border: #E4E0D6;
   --input: transparent;
   --input-background: #FBFAF7;
   --switch-background: #cbced4;
