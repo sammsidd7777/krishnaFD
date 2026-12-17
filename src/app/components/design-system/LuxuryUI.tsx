@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
+import { businessContact } from '../../../config/businessContact';
 
 export const COCOON_TOKENS = {
   ivory: '#F7F5EF',
@@ -208,7 +209,9 @@ export function ConsultationBanner({ onOpenQuote }: { onOpenQuote: () => void })
         <div className="flex flex-wrap items-center gap-4">
           <div className="text-right hidden sm:block">
             <p className="text-xs font-semibold">Krishna Carpet Advisory</p>
-            <p className="text-[11px] text-white/70">New Delhi · +91 93191 06111</p>
+            <p className="text-[11px] text-white/70">
+              {businessContact.cityLabel} · {businessContact.phoneDisplay}
+            </p>
           </div>
           <div className="h-11 w-11 rounded-full border-2 border-white/70 bg-[#929082] flex items-center justify-center text-xs font-bold uppercase">
             KC

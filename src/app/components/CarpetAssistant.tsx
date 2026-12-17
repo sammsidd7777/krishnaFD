@@ -16,6 +16,7 @@ import {
 import { Link, useLocation } from 'react-router';
 import { carpetCatalog, type CarpetItem } from '../../data/carpetCatalog';
 import { businessContact, createWhatsAppLink } from '../../config/businessContact';
+import { API_BASE_URL } from '../../config/apiConfig';
 import { AssistantProductCard } from './assistant/AssistantProductCard';
 import { CallbackRequestForm } from './assistant/CallbackRequestForm';
 import {
@@ -56,8 +57,6 @@ const initialMessage: ChatMessage = {
   role: 'assistant',
   text: 'Welcome to Krishna Enterprises! Tell me about your space and I can help you explore our carpet collection. Human support is available whenever you need it.',
 };
-
-const assistantApiBase = import.meta.env.VITE_ASSISTANT_API_URL?.replace(/\/+$/, '') ?? '';
 
 const quickActions: { id: AssistantAction; label: string; icon: typeof Bot }[] = [
   { id: 'find', label: 'Find My Perfect Carpet', icon: Bot },
@@ -105,13 +104,15 @@ export function CarpetAssistant() {
 
   useEffect(() => {
     let isCurrent = true;
-    fetch(`${assistantApiBase}/api/assistant/status`)
+    fetch(`${API_BASE_URL}/health`)
       .then((response) => {
-        if (!response.ok) throw new Error('Assistant status is unavailable.');
-        return response.json() as Promise<{ configured?: boolean }>;
+        if (!response.ok) throw new Error('Assistant backend is unavailable.');
+        return response.json() as Promise<{ success?: boolean; configured?: boolean }>;
       })
       .then((status) => {
-        if (isCurrent) setAssistantStatus(status.configured ? 'ready' : 'not-configured');
+        if (isCurrent) {
+          setAssistantStatus(status.success || status.configured ? 'ready' : 'not-configured');
+        }
       })
       .catch(() => {
         if (isCurrent) setAssistantStatus('unavailable');

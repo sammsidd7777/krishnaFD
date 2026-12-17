@@ -14,6 +14,7 @@ import {
 } from '../../store/api/baseApi';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup } from '../../store/slices/uiSlice';
+import { businessContact, createPhoneHref } from '../../config/businessContact';
 import { FullscreenNavigationOverlay } from './FullscreenNavigationOverlay';
 
 export function Navbar() {
@@ -168,9 +169,9 @@ export function Navbar() {
             </button>
 
             <a
-              href="tel:+919319106111"
+              href={createPhoneHref()}
               aria-label="Call Krishna Enterprises"
-              title="+91 93191 06111"
+              title={businessContact.phoneDisplay}
               className={`hidden sm:inline-flex p-1.5 transition ${
                 transparentMode
                   ? 'text-white hover:text-[#D8C58F]'

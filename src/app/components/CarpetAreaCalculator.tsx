@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { useAppDispatch } from '../../store';
 import { openMeasurementModal } from '../../store/slices/uiSlice';
+import { createWhatsAppLink } from '../../config/businessContact';
 
 type Unit = 'ft' | 'm';
 type Dimension = 'length' | 'width';
@@ -128,7 +129,7 @@ export function CarpetAreaCalculator() {
     ].join('\n');
 
     window.open(
-      `https://wa.me/919319106111?text=${encodeURIComponent(message)}`,
+      createWhatsAppLink(message),
       '_blank',
       'noopener,noreferrer',
     );

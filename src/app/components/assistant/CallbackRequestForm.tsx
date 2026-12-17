@@ -1,6 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, Mail, MessageCircle, Phone } from 'lucide-react';
-import { businessContact, createWhatsAppLink } from '../../../config/businessContact';
+import {
+  businessContact,
+  createMailtoHref,
+  createPhoneHref,
+  createWhatsAppLink,
+} from '../../../config/businessContact';
+import { useCreateLeadMutation } from '../../../store/api/baseApi';
 
 interface CallbackDraft {
   name: string;
@@ -24,65 +30,111 @@ const initialDraft: CallbackDraft = {
 };
 
 export function CallbackRequestForm({ onBack, productContext }: CallbackRequestFormProps) {
+  const [createLead, { isLoading }] = useCreateLeadMutation();
   const [draft, setDraft] = useState(initialDraft);
-  const [preparedDraft, setPreparedDraft] = useState<CallbackDraft | null>(null);
+  const [submittedDraft, setSubmittedDraft] = useState<CallbackDraft | null>(null);
+  const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState('');
-  const whatsappLink = preparedDraft
-    ? createWhatsAppLink([
-        'Hello Krishna Enterprises,',
-        'I would like to request a callback.',
-        `Name: ${preparedDraft.name}`,
-        `Phone: ${preparedDraft.phone}`,
-        preparedDraft.email ? `Email: ${preparedDraft.email}` : '',
-        `Enquiry type: ${preparedDraft.enquiryType}`,
-        `Message: ${preparedDraft.message}`,
-      ].filter(Boolean).join('\n'), productContext)
+  const [submitWarning, setSubmitWarning] = useState('');
+
+  const whatsappLink = submittedDraft
+    ? createWhatsAppLink(
+        [
+          'Hello Krishna Enterprises,',
+          'I would like to request a callback.',
+          submittedLeadId ? `Reference ID: ${submittedLeadId}` : '',
+          `Name: ${submittedDraft.name}`,
+          `Phone: ${submittedDraft.phone}`,
+          submittedDraft.email ? `Email: ${submittedDraft.email}` : '',
+          `Enquiry type: ${submittedDraft.enquiryType}`,
+          `Message: ${submittedDraft.message}`,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+        productContext
+      )
     : undefined;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
 
     if (!form.reportValidity()) return;
 
-    if (!/^[0-9+() -]+$/.test(draft.phone) || draft.phone.replace(/\D/g, '').length < 7) {
-      setPhoneError('Enter a valid contact number with at least 7 digits.');
+    const cleanDigits = draft.phone.replace(/\D/g, '');
+    if (!/^[0-9+() -]+$/.test(draft.phone) || cleanDigits.length < 8) {
+      setPhoneError('Enter a valid contact number with at least 8 digits.');
       return;
     }
 
     setPhoneError('');
-    setPreparedDraft(draft);
+    setSubmitWarning('');
+
+    try {
+      const response = await createLead({
+        customerName: draft.name.trim(),
+        mobile: cleanDigits.slice(-15),
+        email: draft.email.trim(),
+        interestedProductName: productContext?.name || '',
+        propertyType: 'Residential',
+        requirementDescription: `[Callback Request · ${draft.enquiryType}] ${draft.message.trim()}`,
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/assistant',
+      }).unwrap();
+
+      setSubmittedLeadId(response?.data?.leadId || 'RECEIVED');
+      setSubmittedDraft(draft);
+    } catch {
+      setSubmitWarning(
+        'Direct submission is temporarily unavailable. You can still reach our team immediately below.'
+      );
+      setSubmittedDraft(draft);
+    }
   };
 
-  if (preparedDraft) {
+  if (submittedDraft) {
     return (
       <section className="assistant-callback-confirmation" aria-live="polite">
-        <span className="assistant-callback-confirmation__icon"><Check size={18} /></span>
-        <p className="assistant-panel__eyebrow">Request prepared, not submitted</p>
-        <h3>Your details are still on this device.</h3>
+        <span className="assistant-callback-confirmation__icon">
+          <Check size={18} />
+        </span>
+        <p className="assistant-panel__eyebrow">
+          {submittedLeadId ? 'Callback request received' : 'Direct contact options'}
+        </p>
+        <h3>
+          {submittedLeadId
+            ? 'Our team has received your callback request.'
+            : 'Reach our team directly below.'}
+        </h3>
         <p>
-          This website has no callback service configured, so your request was not sent or saved.
-          Contact the team directly using one of these options.
+          {submittedLeadId
+            ? `Reference ID: ${submittedLeadId}. You can also connect immediately on WhatsApp, phone, or email.`
+            : submitWarning}
         </p>
         <div className="assistant-contact-actions">
           {whatsappLink && (
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="assistant-contact-action assistant-contact-action--primary">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="assistant-contact-action assistant-contact-action--primary"
+            >
               <MessageCircle size={16} /> Send on WhatsApp
             </a>
           )}
-          {businessContact.phone && (
-            <a href={`tel:${businessContact.phone}`} className="assistant-contact-action">
-              <Phone size={16} /> Call {businessContact.phone}
-            </a>
-          )}
-          {businessContact.email && (
-            <a
-              href={`mailto:${businessContact.email}?subject=${encodeURIComponent(`Callback request: ${preparedDraft.enquiryType}`)}&body=${encodeURIComponent(`Name: ${preparedDraft.name}\nPhone: ${preparedDraft.phone}\n${preparedDraft.email ? `Email: ${preparedDraft.email}\n` : ''}Enquiry: ${preparedDraft.enquiryType}\nMessage: ${preparedDraft.message}`)}`}
-              className="assistant-contact-action"
-            >
-              <Mail size={16} /> Email the team
-            </a>
-          )}
+          <a href={createPhoneHref()} className="assistant-contact-action">
+            <Phone size={16} /> Call {businessContact.phoneDisplay}
+          </a>
+          <a
+            href={createMailtoHref(
+              `Callback request: ${submittedDraft.enquiryType}`,
+              `Name: ${submittedDraft.name}\nPhone: ${submittedDraft.phone}\n${
+                submittedDraft.email ? `Email: ${submittedDraft.email}\n` : ''
+              }Enquiry: ${submittedDraft.enquiryType}\nMessage: ${submittedDraft.message}`
+            )}
+            className="assistant-contact-action"
+          >
+            <Mail size={16} /> Email the team
+          </a>
         </div>
         <button type="button" className="assistant-back-button" onClick={onBack}>
           <ArrowLeft size={15} /> Back to assistant
@@ -99,8 +151,7 @@ export function CallbackRequestForm({ onBack, productContext }: CallbackRequestF
       <p className="assistant-panel__eyebrow">Human support · Callback request</p>
       <h3>Tell us how we can help.</h3>
       <p className="assistant-callback__notice">
-        Your details are used only to prepare a message here. Without a configured enquiry service,
-        this form cannot send or store a callback request.
+        Share your contact details and our flooring advisory team will follow up with you shortly.
       </p>
       <form className="assistant-callback__form" onSubmit={handleSubmit}>
         <label>
@@ -169,8 +220,8 @@ export function CallbackRequestForm({ onBack, productContext }: CallbackRequestF
             value={draft.message}
           />
         </label>
-        <button type="submit" className="assistant-submit-button">
-          Prepare callback request <ArrowUpRight size={16} />
+        <button type="submit" disabled={isLoading} className="assistant-submit-button">
+          {isLoading ? 'Submitting…' : 'Request callback'} <ArrowUpRight size={16} />
         </button>
       </form>
     </section>

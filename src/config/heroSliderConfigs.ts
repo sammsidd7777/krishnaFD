@@ -3,6 +3,11 @@ import homeRoomTwo from '../assets/home2.jpeg';
 import homeRoomThree from '../assets/home3.jpeg';
 import homeRoomFour from '../assets/home4.jpg';
 import type { NavbarHeroTone } from '../app/components/HeroSliderContext';
+import { createWhatsAppLink } from './businessContact';
+
+const consultationWhatsAppHref = createWhatsAppLink(
+  "Hello, I'd like to book a consultation."
+);
 
 export type HeroAction = {
   label: string;
@@ -75,7 +80,7 @@ slides: [
       { label: 'Explore Collections', href: '/collections', variant: 'outline-light' },
       {
         label: 'Book a Consultation',
-        href: 'https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20book%20a%20consultation.',
+        href: consultationWhatsAppHref,
         variant: 'outline-light',
         external: true,
       },
@@ -96,7 +101,7 @@ slides: [
       { label: 'Browse Commercial Carpets', href: '/collections#collection-1', variant: 'outline-light' },
       {
         label: 'Book a Consultation',
-        href: 'https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20book%20a%20consultation.',
+        href: consultationWhatsAppHref,
         variant: 'outline-light',
         external: true,
       },
@@ -117,7 +122,7 @@ slides: [
       { label: 'Discover Hospitality Carpets', href: '/collections#collection-6', variant: 'outline-light' },
       {
         label: 'Book a Consultation',
-        href: 'https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20book%20a%20consultation.',
+        href: consultationWhatsAppHref,
         variant: 'outline-light',
         external: true,
       },
@@ -138,7 +143,7 @@ slides: [
       { label: 'Explore All Flooring', href: '/collections', variant: 'outline-light' },
       {
         label: 'Book a Consultation',
-        href: 'https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20book%20a%20consultation.',
+        href: consultationWhatsAppHref,
         variant: 'outline-light',
         external: true,
       },

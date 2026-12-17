@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import { API_BASE_URL } from '../../../../config/apiConfig';
 import {
   useGetAgentsQuery,
   useGetContactsQuery,
@@ -54,7 +55,7 @@ export function AdminCrmSection({
   const agents = agentsRes?.data || [];
 
   const handleExportCsv = async () => {
-    const res = await fetch('/api/leads/export/csv', {
+    const res = await fetch(`${API_BASE_URL}/leads/export/csv`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       credentials: 'include',
     });

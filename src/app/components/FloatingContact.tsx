@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MessageCircle, Phone, X } from 'lucide-react';
+import { createPhoneHref, createWhatsAppLink } from '../../config/businessContact';
 
-const phoneNumber = '+919625852201';
-const whatsappUrl =
-  "https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20carpets%20and%20flooring.";
+const whatsappUrl = createWhatsAppLink(
+  "Hello, I'd like to enquire about carpets and flooring."
+);
 
 export function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
@@ -66,7 +67,7 @@ export function FloatingContact() {
               </button>
             </header>
             <nav className="floating-contact__options" aria-label="Contact options">
-              <a className="floating-contact__option" href={`tel:${phoneNumber}`}>
+              <a className="floating-contact__option" href={createPhoneHref()}>
                 <Phone size={15} aria-hidden="true" />
                 <span>Direct Call</span>
               </a>

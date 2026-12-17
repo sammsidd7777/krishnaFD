@@ -8,9 +8,9 @@ import {
   type BeforeAfterProject,
 } from '../../data/beforeAfterProjects';
 import { useGetPublicBeforeAfterQuery } from '../../store/api/baseApi';
+import { createWhatsAppLink } from '../../config/businessContact';
 
 const categories: Array<'All projects' | BeforeAfterCategory> = ['All projects', ...beforeAfterCategories];
-const whatsappNumber = '919319106111';
 
 function getWhatsAppHref(project: BeforeAfterProject) {
   const message = [
@@ -25,7 +25,7 @@ function getWhatsAppHref(project: BeforeAfterProject) {
     .filter(Boolean)
     .join(' ');
 
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return createWhatsAppLink(message);
 }
 
 export function BeforeAfterGallery() {
@@ -283,7 +283,9 @@ export function BeforeAfterGallery() {
             </p>
             <a
               className="text-link"
-              href="https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20your%20carpet%20installation%20projects."
+              href={createWhatsAppLink(
+                "Hello, I'd like to ask about your carpet installation projects."
+              )}
               target="_blank"
               rel="noopener noreferrer"
             >

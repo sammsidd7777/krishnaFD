@@ -9,6 +9,7 @@ import {
 } from '../../store/api/baseApi';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup, openMeasurementModal } from '../../store/slices/uiSlice';
+import { businessContact, createPhoneHref } from '../../config/businessContact';
 
 /**
  * Uniform 8-value elliptical CSS border-radius template (`px`) and 4-value `inset(%)`
@@ -262,7 +263,7 @@ export function FullscreenNavigationOverlay({
         label: 'Contact Us',
         to: '/contact',
         image: normalizeImageUrl('/serviceImg/room.jpeg'),
-        caption: 'Sangam Vihar, New Delhi · +91 93191 06111',
+        caption: `${businessContact.shortAddress} · ${businessContact.phoneDisplay}`,
         // Inverted asymmetric corner composition
         shape: {
           desktopRadius: '52px 250px 58px 235px / 60px 215px 66px 195px',
@@ -394,7 +395,7 @@ export function FullscreenNavigationOverlay({
                 <Mail className="w-4 h-4 stroke-[1.7]" />
               </button>
               <a
-                href="tel:+919319106111"
+                href={createPhoneHref()}
                 aria-label="Call Krishna Carpet"
                 className="hidden sm:inline-flex p-1.5 text-white/85 hover:text-white transition"
               >

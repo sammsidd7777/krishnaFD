@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Download, MessageCircle, ShieldCheck } from '
 import { Link } from 'react-router';
 import type { CarpetItem } from '../../../data/carpetCatalog';
 import type { CarpetRenderParams } from '../../../utils/perspectiveEngine';
+import { createWhatsAppLink } from '../../../config/businessContact';
 
 interface SaveEnquireBarProps {
   hasRoom: boolean;
@@ -11,8 +12,6 @@ interface SaveEnquireBarProps {
   onDownloadPreview: () => void;
   isDownloading: boolean;
 }
-
-const WHATSAPP_NUMBER = '919319106111';
 
 export function SaveEnquireBar({
   hasRoom,
@@ -37,7 +36,7 @@ export function SaveEnquireBar({
         : 'Please share pricing, sample availability, and installation details.',
     ].filter(Boolean);
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    return createWhatsAppLink(lines.join('\n'));
   };
 
   return (

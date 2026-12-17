@@ -2,7 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSubmitContactMutation } from '../../store/api/baseApi';
 import { EditorialHero } from '../components/design-system/LuxuryUI';
-import { createWhatsAppLink } from '../../config/businessContact';
+import {
+  businessContact,
+  createMailtoHref,
+  createPhoneHref,
+  createWhatsAppLink,
+} from '../../config/businessContact';
 
 export function ContactPage() {
   const [submitContact, { isLoading }] = useSubmitContactMutation();
@@ -66,25 +71,23 @@ export function ContactPage() {
             <div className="space-y-4 text-xs sm:text-sm border-t border-white/20 pt-6">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white/80" />
-                <span>
-                  G/F, House No. I-311/B, Sangam Vihar, South Delhi, New Delhi – 110062, India
-                </span>
+                <span>{businessContact.fullAddress}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 shrink-0 text-white/80" />
-                <a href="tel:+919319106111" className="hover:underline">
-                  +91 93191 06111
+                <a href={createPhoneHref()} className="hover:underline">
+                  {businessContact.phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 shrink-0 text-white/80" />
-                <a href="mailto:jhakrishna2711@gmail.com" className="hover:underline">
-                  jhakrishna2711@gmail.com
+                <a href={createMailtoHref()} className="hover:underline">
+                  {businessContact.email}
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Clock3 className="w-4 h-4 shrink-0 text-white/80" />
-                <span>Monday – Saturday, 9:00 AM – 6:00 PM</span>
+                <span>{businessContact.workingHours}</span>
               </div>
             </div>
 

@@ -91,17 +91,25 @@ function jsonResponse(response, status, body, extraHeaders = {}) {
   response.end(JSON.stringify(body));
 }
 
+function getDefaultDevOrigins(env) {
+  if (env.NODE_ENV === 'production') return [];
+  const devPort = Number(env.DEV_CLIENT_PORT) || 5173;
+  return [`http://localhost:${devPort}`, `http://127.0.0.1:${devPort}`];
+}
+
 function isAllowedOrigin(request, env) {
   const origin = request.headers.origin;
   if (!origin) return true;
 
-  const allowList = (env.ALLOWED_ORIGINS
-    || 'http://localhost:5173,http://127.0.0.1:5173')
+  const configured = (env.ALLOWED_ORIGINS || '')
     .split(',')
-    .map((item) => item.trim())
+    .map((item) => item.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
-  if (allowList.includes(origin)) return true;
+  const allowList = configured.length > 0 ? configured : getDefaultDevOrigins(env);
+  const normalizedOrigin = origin.trim().replace(/\/+$/, '');
+
+  if (allowList.includes(normalizedOrigin)) return true;
 
   try {
     return new URL(origin).host === request.headers.host;
@@ -490,7 +498,7 @@ export function createAssistantServer(options = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const server = createAssistantServer();
-  const port = Number(process.env.PORT || process.env.ASSISTANT_API_PORT) || 8787;
+  const port = Number(process.env.PORT || process.env.ASSISTANT_API_PORT) || 3001;
   server.listen(port, '0.0.0.0', () => {
     console.log(`Krishna Enterprises server listening on port ${port}`);
   });

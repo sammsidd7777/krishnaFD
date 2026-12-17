@@ -9,6 +9,7 @@ import {
 } from '../../store/api/baseApi';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup } from '../../store/slices/uiSlice';
+import { businessContact } from '../../config/businessContact';
 import { BeforeAfterGallery } from '../components/BeforeAfterGallery';
 
 const HERO_SLIDES = [
@@ -630,7 +631,9 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-semibold">Krishna Carpet Advisory</p>
-                <p className="text-[11px] text-white/70">New Delhi · +91 93191 06111</p>
+                <p className="text-[11px] text-white/70">
+                  {businessContact.cityLabel} · {businessContact.phoneDisplay}
+                </p>
               </div>
               <div className="h-11 w-11 rounded-full border-2 border-white/70 bg-[#929082] flex items-center justify-center text-xs font-bold uppercase">
                 KC

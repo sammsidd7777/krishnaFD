@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import { Trash2, Send } from 'lucide-react';
+import { SOCKET_ORIGIN } from '../../../../config/apiConfig';
 import {
   useCloseChatConversationMutation,
   useCreateAgentMutation,
@@ -86,7 +87,10 @@ export function AdminOperationsSection({
 
   useEffect(() => {
     if (tab !== 'chats' || !token) return;
-    const socket = io({ auth: { token, conversationId: selectedConvId } });
+    const socket = io(SOCKET_ORIGIN, {
+      auth: { token, conversationId: selectedConvId },
+      withCredentials: true,
+    });
     socketRef.current = socket;
 
     socket.on('chat:new_message', () => {

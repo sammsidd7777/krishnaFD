@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { Link } from 'react-router';
+import { createWhatsAppLink } from '../../config/businessContact';
 
 const steps = [
   {
@@ -40,7 +41,9 @@ export function Services() {
           </Link>
           <a
             className="installation-intro__whatsapp"
-            href="https://wa.me/919319106111?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20carpet%20installation."
+            href={createWhatsAppLink(
+              "Hello, I'd like to enquire about carpet installation."
+            )}
             target="_blank"
             rel="noopener noreferrer"
           >

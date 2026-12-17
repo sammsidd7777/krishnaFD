@@ -1,7 +1,10 @@
 import { spawn } from 'node:child_process';
 
-const apiPort = Number(process.env.ASSISTANT_API_PORT) || 8787;
-const api = spawn(process.execPath, ['server/index.js'], { stdio: 'inherit' });
+const apiPort = Number(process.env.ASSISTANT_API_PORT) || 3001;
+const api = spawn(process.execPath, ['server/index.js'], {
+  stdio: 'inherit',
+  env: { ...process.env, PORT: String(apiPort) },
+});
 const children = [api];
 let shuttingDown = false;
 

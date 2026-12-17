@@ -40,7 +40,7 @@ before(async () => {
       AI_API_KEY: 'test-secret',
       AI_BASE_URL: 'https://provider.test/v1',
       AI_MODEL: 'test-conversation-model',
-      ALLOWED_ORIGINS: 'http://localhost:5173',
+      ALLOWED_ORIGINS: 'https://shop.example.test',
     },
     fetchImpl: async (url, options) => {
       const request = JSON.parse(options.body);

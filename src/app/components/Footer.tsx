@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router';
+import { businessContact, createMailtoHref, createPhoneHref } from '../../config/businessContact';
 
 const POPULAR_SEARCHES = [
   { label: 'Carpet Tiles', to: '/collections/category/carpet-tiles' },
@@ -99,7 +100,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://showroom.indiamart.com/D0073_2448_krishnaenterprises-193393399/"
+                  href={businessContact.indiamartUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-white transition"
@@ -123,24 +124,24 @@ export function Footer() {
             <ul className="space-y-2.5 text-white/85">
               <li className="flex items-center gap-2.5">
                 <Phone className="w-3.5 h-3.5 shrink-0 text-white/75" />
-                <a href="tel:+919319106111" className="hover:text-white transition">
-                  +91 93191 06111
+                <a href={createPhoneHref()} className="hover:text-white transition">
+                  {businessContact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-3.5 h-3.5 shrink-0 text-white/75" />
                 <a
-                  href="mailto:jhakrishna2711@gmail.com"
+                  href={createMailtoHref()}
                   className="hover:text-white break-all transition"
                 >
-                  jhakrishna2711@gmail.com
+                  {businessContact.email}
                 </a>
               </li>
               <li className="text-[11px] text-white/75 pt-1">
-                Mon – Sat, 9:00 AM – 6:00 PM
+                {businessContact.workingHoursShort}
               </li>
               <li className="text-[11px] tracking-[0.04em] text-white/75">
-                GSTIN: 07CMEPT6862R1ZY
+                GSTIN: {businessContact.gstin}
               </li>
             </ul>
           </div>
@@ -151,13 +152,13 @@ export function Footer() {
               NEW DELHI OFFICE
             </h3>
             <a
-              href="https://maps.google.com/?q=Sangam+Vihar+New+Delhi+110062"
+              href={businessContact.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-2.5 text-white/85 hover:text-white leading-relaxed transition"
             >
               <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5 text-white/75" />
-              <span>G/F, House No. I-311/B, Sangam Vihar, South Delhi, New Delhi – 110062</span>
+              <span>{businessContact.address}</span>
             </a>
           </div>
         </div>
