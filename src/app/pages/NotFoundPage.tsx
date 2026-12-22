@@ -1,82 +1,48 @@
 import { motion } from 'motion/react';
-import { Home, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 import { Link } from 'react-router';
+import { LUXURY_EASE } from '../components/motion/LuxuryMotion';
 
 export function NotFoundPage() {
   return (
-    <div className="legacy-page min-h-screen flex items-center justify-center bg-[#0D0D0D] relative overflow-hidden">
-      {/* Decorative background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37]/5 rounded-full blur-[150px]"></div>
-      
-      <div className="max-w-[800px] mx-auto px-20 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+    <main className="min-h-[82vh] flex items-center justify-center bg-[#F7F0E5] text-[#35251C] px-6 py-28">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: LUXURY_EASE }}
+        className="max-w-xl w-full text-center space-y-6 border border-[#D8C5A5] bg-[#FAF5EC] px-8 py-16 sm:p-20"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D6AD62]">
+          Error 404
+        </p>
+        <h1
+          className="text-7xl sm:text-8xl font-normal text-[#D8C5A5] leading-none"
+          style={{ fontFamily: 'var(--serif)' }}
         >
-          {/* 404 Number */}
-          <motion.h1 
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-[180px] leading-none mb-6 text-[#D4AF37]/20"
-            style={{ fontFamily: 'Playfair Display, serif', fontWeight: 700 }}
+          404
+        </h1>
+        <h2
+          className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-[#35251C]"
+          style={{ fontFamily: 'var(--serif)' }}
+        >
+          Room Not Found
+        </h2>
+        <p className="text-xs sm:text-sm text-[#635043] leading-[1.8] font-light max-w-md mx-auto">
+          The page you requested may have moved or is no longer part of our digital showroom.
+        </p>
+        <div className="pt-4 flex flex-wrap justify-center gap-3">
+          <Link to="/" className="luxury-btn-primary">
+            <Home className="w-3.5 h-3.5" /> Return Home
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="luxury-btn-outline-dark"
           >
-            404
-          </motion.h1>
-
-          {/* Title */}
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-[48px] leading-[1.1] mb-6"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#FFFFFF', fontWeight: 600 }}
-          >
-            Page Not Found
-          </motion.h2>
-
-          {/* Description */}
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-[#BFBFBF] text-[18px] mb-12 leading-relaxed"
-          >
-            We couldn't find the page you're looking for. It may have been moved or no longer exists.
-          </motion.p>
-
-          {/* Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex gap-4 justify-center"
-          >
-            <Link 
-              to="/"
-              className="bg-[#D4AF37] text-[#0D0D0D] px-10 py-4 rounded-lg hover:bg-[#E5C158] hover:shadow-[0_10px_40px_rgba(212,175,55,0.4)] transition-all duration-300 font-medium inline-flex items-center gap-2 group"
-            >
-              <Home className="w-5 h-5" />
-              Back to Home
-            </Link>
-            <button 
-              onClick={() => window.history.back()}
-              className="bg-transparent border-2 border-[#D4AF37] text-[#D4AF37] px-10 py-4 rounded-lg hover:bg-[#D4AF37] hover:text-[#0D0D0D] hover:shadow-[0_10px_40px_rgba(212,175,55,0.3)] transition-all duration-300 font-medium inline-flex items-center gap-2"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Go Back
-            </button>
-          </motion.div>
-
-          {/* Decorative lines */}
-          <div className="mt-16 flex items-center justify-center gap-4">
-            <div className="w-20 h-px bg-gradient-to-r from-transparent to-[#D4AF37]/30"></div>
-            <div className="w-2 h-2 bg-[#D4AF37] rounded-full"></div>
-            <div className="w-20 h-px bg-gradient-to-l from-transparent to-[#D4AF37]/30"></div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+            <ArrowLeft className="w-3.5 h-3.5" /> Go Back
+          </button>
+        </div>
+      </motion.div>
+    </main>
   );
 }

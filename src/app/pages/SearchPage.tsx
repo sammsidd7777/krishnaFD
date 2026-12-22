@@ -5,6 +5,8 @@ import {
   useGetPublicCategoriesQuery,
   useGetPublicProductsQuery,
 } from '../../store/api/baseApi';
+import { FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from '../../data/fallbackCatalog';
+import { DEMO_ASSETS } from '../../data/demoAssets';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup } from '../../store/slices/uiSlice';
 import {
@@ -20,17 +22,18 @@ export function SearchPage() {
   const [query, setQuery] = useState(initialQuery);
   const dispatch = useAppDispatch();
 
-  const { data: prodRes, isLoading: prodLoading } = useGetPublicProductsQuery({ limit: 100 });
+  const { data: prodRes } = useGetPublicProductsQuery({ limit: 100 });
   const { data: catRes } = useGetPublicCategoriesQuery();
 
-  const products: any[] = useMemo(
-    () => (Array.isArray(prodRes?.data) ? prodRes.data : []),
-    [prodRes]
-  );
-  const categories: any[] = useMemo(
-    () => (Array.isArray(catRes?.data) ? catRes.data : []),
-    [catRes]
-  );
+  const products: any[] = useMemo(() => {
+    const api = Array.isArray(prodRes?.data) ? prodRes.data : [];
+    return api.length > 0 ? api : FALLBACK_PRODUCTS;
+  }, [prodRes]);
+
+  const categories: any[] = useMemo(() => {
+    const api = Array.isArray(catRes?.data) ? catRes.data : [];
+    return api.length > 0 ? api : FALLBACK_CATEGORIES;
+  }, [catRes]);
 
   const normalized = query.trim().toLowerCase();
 
@@ -57,20 +60,19 @@ export function SearchPage() {
   }, [categories, normalized]);
 
   return (
-    <div className="bg-[#F7F5EF] text-[#24231F] min-h-screen">
+    <main className="bg-[#F7F0E5] text-[#35251C] min-h-screen">
       <EditorialHero
-        eyebrow="CATALOGUE SEARCH"
-        title={normalized ? `RESULTS FOR "${query}"` : 'SEARCH COLLECTIONS'}
-        description="Search carpets, modular tiles, wooden flooring, SPC, vinyl, materials, or product SKUs."
-        backgroundImage="/serviceImg/company1.jpeg"
+        eyebrow="Catalogue Search"
+        title={normalized ? `Results for “${query}”` : 'Search the Showroom'}
+        description="Find carpets, modular tiles, European oak, SPC, vinyl, bamboo, or specification SKUs."
+        backgroundImage={DEMO_ASSETS.hotelBanquetHall.src}
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Search' }]}
       />
 
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 py-6 space-y-8">
-        {/* Search Input Bar */}
-        <div className="bg-white border border-[#E4E0D6] p-5">
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-14 space-y-14">
+        <div className="border border-[#D8C5A5] bg-[#FAF5EC] p-6">
           <div className="relative max-w-2xl">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#77746D]" />
+            <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D6AD62]" />
             <input
               type="text"
               value={query}
@@ -78,54 +80,46 @@ export function SearchPage() {
                 setQuery(e.target.value);
                 setSearchParams(e.target.value ? { q: e.target.value } : {});
               }}
-              placeholder="Type carpet tiles, oak, SPC, beige, KC-CT-001..."
-              className="w-full border border-[#D4D1C7] bg-[#F7F5EF] pl-10 pr-4 py-3 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#434D5B] focus:outline-none"
+              placeholder="Search Axminster, oak, SPC, bamboo, carpet tile..."
+              className="w-full border-b border-[#D8C5A5] bg-transparent pl-8 pr-4 py-2.5 text-lg text-[#35251C] placeholder:text-[#635043]/65 focus:border-[#D6AD62] focus:outline-none"
+              style={{ fontFamily: 'var(--serif)' }}
             />
           </div>
         </div>
 
-        {/* Matching Categories */}
         {matchingCategories.length > 0 && (
-          <div className="space-y-3">
-            <p className="px-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#77746D]">
-              RELEVANT COLLECTIONS ({matchingCategories.length})
+          <div className="space-y-6">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#5E604C]">
+              Relevant Collections ({matchingCategories.length})
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
-              {matchingCategories.slice(0, 3).map((cat) => (
-                <CategoryCard key={cat._id || cat.slug} category={cat} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {matchingCategories.slice(0, 3).map((cat, idx) => (
+                <CategoryCard key={cat._id || cat.slug} category={cat} index={idx} />
               ))}
             </div>
           </div>
         )}
 
-        {/* Matching Products */}
-        <div className="space-y-3">
-          <p className="px-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#77746D]">
-            {normalized ? `MATCHING PRODUCTS (${matchingProducts.length})` : 'FEATURED PRODUCTS'}
+        <div className="space-y-6">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#5E604C]">
+            {normalized ? `Matching Specifications (${matchingProducts.length})` : 'Curated Specifications'}
           </p>
 
-          {prodLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-80 bg-[#E4E0D6]/60 animate-pulse" />
-              ))}
-            </div>
-          ) : matchingProducts.length === 0 ? (
-            <div className="border border-[#E4E0D6] bg-white p-14 text-center space-y-3">
-              <Layers className="w-8 h-8 text-[#929082] mx-auto" />
-              <h2 className="text-base font-bold uppercase tracking-wider">No Products Found</h2>
-              <p className="text-xs text-[#77746D]">
-                We couldn&rsquo;t find any products matching &ldquo;{query}&rdquo;.
+          {matchingProducts.length === 0 ? (
+            <div className="border border-[#D8C5A5] bg-[#FAF5EC] p-16 text-center space-y-4">
+              <Layers className="w-7 h-7 text-[#D6AD62] mx-auto" />
+              <h2 className="text-2xl font-normal" style={{ fontFamily: 'var(--serif)' }}>
+                No Specifications Found
+              </h2>
+              <p className="text-xs text-[#635043]">
+                No matches for &ldquo;{query}&rdquo;. Explore our complete material catalogue.
               </p>
-              <Link
-                to="/collections"
-                className="inline-block bg-[#434D5B] px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white"
-              >
-                Browse All Collections
+              <Link to="/collections" className="luxury-btn-primary">
+                Browse Collections
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-9">
               {matchingProducts.map((p) => (
                 <ProductCard
                   key={p._id}
@@ -147,11 +141,9 @@ export function SearchPage() {
         </div>
       </section>
 
-      <div className="bg-[#929082] py-4">
-        <ConsultationBanner
-          onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/search' }))}
-        />
-      </div>
-    </div>
+      <ConsultationBanner
+        onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/search' }))}
+      />
+    </main>
   );
 }

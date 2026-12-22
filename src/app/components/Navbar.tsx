@@ -1,21 +1,37 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  Menu,
-  MessageSquare,
-  Phone,
-  Search,
-  X,
-} from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import brandLogo from '../../assets/krishna-logo.png';
-import {
-  useGetPublicProductsQuery,
-} from '../../store/api/baseApi';
+import { useGetPublicProductsQuery } from '../../store/api/baseApi';
+import { FALLBACK_PRODUCTS } from '../../data/fallbackCatalog';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup } from '../../store/slices/uiSlice';
-import { businessContact, createPhoneHref } from '../../config/businessContact';
 import { FullscreenNavigationOverlay } from './FullscreenNavigationOverlay';
+import { LUXURY_EASE } from './motion/LuxuryMotion';
+
+const PRIMARY_NAV = [
+  { label: 'Collections', to: '/collections' },
+  { label: 'Services', to: '/services' },
+  { label: 'Projects', to: '/portfolio' },
+  { label: 'Visualizer', to: '/visualize' },
+  { label: 'Carpet Calculator', to: '/carpet-calculator' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const HERO_TRANSPARENT_ROUTES = new Set([
+  '/',
+  '/collections',
+  '/services',
+  '/portfolio',
+  '/about',
+  '/contact',
+  '/visualize',
+  '/visualizer',
+  '/carpet-calculator',
+  '/search',
+]);
 
 export function Navbar() {
   const location = useLocation();
@@ -24,12 +40,15 @@ export function Navbar() {
 
   const { data: prodRes } = useGetPublicProductsQuery({ limit: 100 });
 
-  const allProducts: any[] = useMemo(
-    () => (Array.isArray(prodRes?.data) ? prodRes.data : []),
-    [prodRes]
-  );
+  const allProducts: any[] = useMemo(() => {
+    const apiList = Array.isArray(prodRes?.data) ? prodRes.data : [];
+    return apiList.length > 0 ? apiList : FALLBACK_PRODUCTS;
+  }, [prodRes]);
 
-  const isHome = location.pathname === '/';
+  const hasDarkHero =
+    HERO_TRANSPARENT_ROUTES.has(location.pathname) ||
+    location.pathname.startsWith('/collections/');
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -41,7 +60,7 @@ export function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 36);
+    const onScroll = () => setIsScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -73,129 +92,258 @@ export function Navbar() {
       .slice(0, 6);
   }, [allProducts, searchQuery]);
 
-  const transparentMode = isHome && !isScrolled && !searchOpen;
+  const isActivePath = (to: string) => {
+    if (to === '/visualize') {
+      return location.pathname === '/visualize' || location.pathname === '/visualizer';
+    }
+    if (to === '/collections') {
+      return location.pathname.startsWith('/collections');
+    }
+    return location.pathname === to || location.pathname.startsWith(`${to}/`);
+  };
+
+  const transparentMode = hasDarkHero && !isScrolled && !searchOpen;
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           transparentMode
-            ? 'bg-gradient-to-b from-black/55 via-black/25 to-transparent text-white'
-            : 'bg-[#F7F5EF]/96 backdrop-blur-md text-[#24231F] border-b border-[#E4E0D6] shadow-xs'
+            ? 'bg-gradient-to-b from-[#17130F]/65 via-[#17130F]/25 to-transparent text-[#F7F0E5] border-b border-transparent'
+            : 'bg-[#F7F0E5]/94 backdrop-blur-lg text-[#35251C] border-b border-[#35251C]/10 shadow-[0_8px_32px_-20px_rgba(23, 19, 15,0.18)]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 md:h-[72px] grid grid-cols-3 items-center">
-          {/* LEFT: Small Hamburger Menu + Minimal Desktop Quick Links */}
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className={`inline-flex items-center gap-2 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition ${
-                transparentMode
-                  ? 'text-white hover:text-[#D8C58F]'
-                  : 'text-[#24231F] hover:text-[#929082]'
-              }`}
-            >
-              <Menu className="w-5 h-5 stroke-[1.6]" />
-              <span className="hidden sm:inline">Menu</span>
-            </button>
-            <Link
-              to="/collections"
-              className={`hidden lg:inline-block text-[11px] font-medium uppercase tracking-[0.18em] transition ${
-                transparentMode
-                  ? 'text-white/90 hover:text-white'
-                  : 'text-[#5C5952] hover:text-[#24231F]'
-              }`}
-            >
-              Collections
-            </Link>
-            <Link
-              to="/portfolio"
-              className={`hidden xl:inline-block text-[11px] font-medium uppercase tracking-[0.18em] transition ${
-                transparentMode
-                  ? 'text-white/90 hover:text-white'
-                  : 'text-[#5C5952] hover:text-[#24231F]'
-              }`}
-            >
-              Projects
-            </Link>
-          </div>
+        <div className="relative max-w-[1480px] mx-auto px-3 sm:px-8 lg:px-12 h-16 md:h-[70px] lg:h-[78px] flex items-center justify-between gap-3 md:gap-4">
+          {/* MOBILE LEFT: Search Trigger (44x44 tap target) */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen((s) => !s)}
+            aria-label="Search showroom"
+            className={`md:hidden inline-flex h-11 w-11 items-center justify-center shrink-0 transition-colors cursor-pointer ${
+              transparentMode
+                ? 'text-[#F7F0E5]/90 active:text-[#D6AD62]'
+                : 'text-[#35251C]/85 active:text-[#5E604C]'
+            }`}
+          >
+            {searchOpen ? <X className="w-[19px] h-[19px] stroke-[1.6]" /> : <Search className="w-[19px] h-[19px] stroke-[1.6]" />}
+          </button>
 
-          {/* CENTER: Centered Krishna Carpet Logo */}
-          <div className="flex justify-center">
-            <Link
-              to="/"
-              aria-label="Krishna Carpet Home"
-              className="inline-flex items-center gap-2.5 group"
+          {/* MOBILE CENTER: Animated Brand Logo */}
+          <Link
+            to="/"
+            aria-label="Krishna Enterprises Home"
+            className="md:hidden absolute left-1/2 -translate-x-1/2 inline-flex flex-col items-center justify-center pointer-events-auto"
+          >
+            <motion.span
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: LUXURY_EASE }}
+              className="inline-flex items-center gap-2"
             >
               <img
                 src={brandLogo}
-                alt="Krishna Carpet"
-                className={`h-8 sm:h-9 w-auto object-contain transition ${
+                alt="Krishna Enterprises"
+                className={`h-6 w-auto object-contain transition-all duration-300 ${
                   transparentMode ? 'brightness-0 invert' : ''
                 }`}
               />
+              <span
+                className="text-[14.5px] tracking-[0.06em] font-normal whitespace-nowrap"
+                style={{ fontFamily: 'var(--serif)' }}
+              >
+                Krishna
+              </span>
+            </motion.span>
+            <span
+              className={`mt-0.5 text-[6.5px] uppercase tracking-[0.3em] leading-none transition-colors ${
+                transparentMode ? 'text-[#D6AD62]' : 'text-[#5E604C]'
+              }`}
+            >
+              Flooring Showroom
+            </span>
+          </Link>
+
+          {/* TABLET & DESKTOP LEFT: Brand Mark */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <Link
+              to="/"
+              aria-label="Krishna Enterprises Home"
+              className="inline-flex items-center gap-3 group"
+            >
+              <img
+                src={brandLogo}
+                alt="Krishna Enterprises"
+                className={`h-8 w-auto object-contain transition-all duration-300 ${
+                  transparentMode ? 'brightness-0 invert' : ''
+                }`}
+              />
+              <span className="flex flex-col leading-none">
+                <span
+                  className="text-[15px] tracking-[0.06em] font-normal"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  Krishna Enterprises
+                </span>
+                <span
+                  className={`mt-1 text-[7.5px] uppercase tracking-[0.28em] transition-colors ${
+                    transparentMode ? 'text-[#D6AD62]' : 'text-[#5E604C]'
+                  }`}
+                >
+                  Digital Showroom
+                </span>
+              </span>
             </Link>
           </div>
 
-          {/* RIGHT: Search, Enquiry, Phone Icons */}
-          <div className="flex items-center justify-end gap-3 sm:gap-4">
+          {/* TABLET ADAPTIVE LINKS (md..lg) */}
+          <nav
+            aria-label="Tablet navigation"
+            className="hidden md:flex lg:hidden items-center gap-5"
+          >
+            {[PRIMARY_NAV[0], PRIMARY_NAV[3], PRIMARY_NAV[2]].map((item) => {
+              const active = isActivePath(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`relative py-2 text-[9px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    transparentMode
+                      ? active
+                        ? 'text-[#F7F0E5]'
+                        : 'text-[#F7F0E5]/78 hover:text-[#F7F0E5]'
+                      : active
+                        ? 'text-[#35251C]'
+                        : 'text-[#635043] hover:text-[#35251C]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-[#D6AD62]" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* CENTER: Luxury Navigation Links (Desktop xl+) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden xl:flex items-center gap-7"
+          >
+            {PRIMARY_NAV.map((item) => {
+              const active = isActivePath(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`relative py-2 text-[9.5px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+                    transparentMode
+                      ? active
+                        ? 'text-[#F7F0E5]'
+                        : 'text-[#F7F0E5]/76 hover:text-[#F7F0E5]'
+                      : active
+                        ? 'text-[#35251C]'
+                        : 'text-[#635043] hover:text-[#35251C]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-px bg-[#D6AD62]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Compact Desktop Links (lg..xl) */}
+          <nav
+            aria-label="Primary compact navigation"
+            className="hidden lg:flex xl:hidden items-center gap-5"
+          >
+            {PRIMARY_NAV.slice(0, 5).map((item) => {
+              const active = isActivePath(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`relative py-2 text-[9px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    transparentMode
+                      ? active
+                        ? 'text-[#F7F0E5]'
+                        : 'text-[#F7F0E5]/76 hover:text-[#F7F0E5]'
+                      : active
+                        ? 'text-[#35251C]'
+                        : 'text-[#635043] hover:text-[#35251C]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-[#D6AD62]" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* RIGHT: Search (md+), Quote CTA (md+), Menu Trigger */}
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen((s) => !s)}
-              aria-label="Search products"
-              className={`p-1.5 transition ${
+              aria-label="Search showroom"
+              className={`hidden md:inline-flex h-10 w-10 items-center justify-center transition-colors cursor-pointer ${
                 transparentMode
-                  ? 'text-white hover:text-[#D8C58F]'
-                  : 'text-[#24231F] hover:text-[#929082]'
+                  ? 'text-[#F7F0E5]/85 hover:text-[#D6AD62]'
+                  : 'text-[#35251C]/80 hover:text-[#5E604C]'
               }`}
             >
-              {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4 stroke-[1.7]" />}
+              {searchOpen ? <X className="w-4 h-4 stroke-[1.6]" /> : <Search className="w-4 h-4 stroke-[1.6]" />}
             </button>
 
             <button
               type="button"
               onClick={() => dispatch(openLeadPopup({ sourcePage: location.pathname }))}
-              aria-label="Request a quote"
-              title="Request a Quote"
-              className={`p-1.5 transition ${
+              className={`hidden md:inline-flex items-center justify-center h-9 px-4 border text-[9px] font-semibold uppercase tracking-[0.22em] transition-all duration-300 cursor-pointer ${
                 transparentMode
-                  ? 'text-white hover:text-[#D8C58F]'
-                  : 'text-[#24231F] hover:text-[#929082]'
+                  ? 'border-[#D6AD62]/80 text-[#F7F0E5] bg-[#17130F]/25 hover:bg-[#D6AD62] hover:text-[#17130F]'
+                  : 'border-[#35251C] text-[#F7F0E5] bg-[#35251C] hover:bg-[#D6AD62] hover:border-[#D6AD62] hover:text-[#17130F]'
               }`}
             >
-              <MessageSquare className="w-4 h-4 stroke-[1.7]" />
+              Request Quote
             </button>
 
-            <a
-              href={createPhoneHref()}
-              aria-label="Call Krishna Enterprises"
-              title={businessContact.phoneDisplay}
-              className={`hidden sm:inline-flex p-1.5 transition ${
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open menu"
+              className={`inline-flex h-11 w-11 md:h-10 md:w-10 items-center justify-center transition-colors cursor-pointer ${
                 transparentMode
-                  ? 'text-white hover:text-[#D8C58F]'
-                  : 'text-[#24231F] hover:text-[#929082]'
+                  ? 'text-[#F7F0E5] hover:text-[#D6AD62]'
+                  : 'text-[#35251C] hover:text-[#5E604C]'
               }`}
             >
-              <Phone className="w-4 h-4 stroke-[1.7]" />
-            </a>
+              <Menu className="w-5 h-5 stroke-[1.5]" />
+            </button>
           </div>
         </div>
 
-        {/* Search Bar Overlay */}
+        {/* Search Dropdown Overlay */}
         <AnimatePresence>
           {searchOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="bg-[#F7F5EF] border-t border-[#E4E0D6] shadow-lg text-[#24231F]"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: LUXURY_EASE }}
+              className="bg-[#FAF5EC] border-t border-[#D8C5A5] shadow-[0_24px_60px_-24px_rgba(23, 19, 15,0.22)] text-[#35251C]"
             >
-              <div className="max-w-[920px] mx-auto px-6 py-5 space-y-4">
+              <div className="max-w-[960px] mx-auto px-6 py-7 space-y-5">
                 <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#77746D]" />
+                  <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5E604C]" />
                   <input
                     type="text"
                     autoFocus
@@ -207,14 +355,16 @@ export function Navbar() {
                         navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
                       }
                     }}
-                    placeholder="Search carpets, carpet tiles, wooden flooring, SPC, or SKU..."
-                    className="w-full border border-[#D4D1C7] bg-white pl-10 pr-10 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#434D5B] focus:outline-none"
+                    placeholder="Search Axminster, carpet tiles, engineered oak, SPC, bamboo..."
+                    className="w-full border-b border-[#35251C]/25 bg-transparent pl-8 pr-8 py-3 text-base text-[#35251C] placeholder:text-[#635043]/70 focus:border-[#D6AD62] focus:outline-none"
+                    style={{ fontFamily: 'var(--serif)' }}
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77746D]"
+                      aria-label="Clear search"
+                      className="absolute right-0 top-1/2 -translate-y-1/2 text-[#635043] hover:text-[#35251C]"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -224,8 +374,8 @@ export function Navbar() {
                 {searchQuery.trim() && (
                   <div>
                     {searchResults.length === 0 ? (
-                      <p className="text-xs text-[#77746D]">
-                        No matching products found for &ldquo;{searchQuery}&rdquo;.
+                      <p className="text-xs text-[#635043]">
+                        No specifications found for &ldquo;{searchQuery}&rdquo;.
                       </p>
                     ) : (
                       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -238,18 +388,25 @@ export function Navbar() {
                               setSearchQuery('');
                               navigate(`/collections/product/${encodeURIComponent(p.slug || p._id)}`);
                             }}
-                            className="flex items-center gap-3 border border-[#E4E0D6] bg-white p-2 text-left hover:border-[#434D5B] transition"
+                            className="flex items-center gap-3.5 border border-[#D8C5A5]/70 bg-[#F7F0E5]/50 p-2.5 text-left hover:border-[#D6AD62] hover:bg-[#F7F0E5] transition cursor-pointer"
                           >
                             {p.images?.[0] && (
                               <img
                                 src={p.images[0]}
                                 alt={p.name}
-                                className="h-12 w-12 object-cover shrink-0"
+                                className="h-14 w-14 object-cover shrink-0 bg-[#D8C5A5]/40"
                               />
                             )}
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-[#24231F] truncate">{p.name}</p>
-                              <p className="text-[11px] text-[#77746D] truncate">{p.category?.name}</p>
+                              <p
+                                className="text-base leading-tight text-[#35251C] truncate"
+                                style={{ fontFamily: 'var(--serif)' }}
+                              >
+                                {p.name}
+                              </p>
+                              <p className="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-[#5E604C] truncate">
+                                {p.category?.name}
+                              </p>
                             </div>
                           </button>
                         ))}
@@ -263,10 +420,8 @@ export function Navbar() {
         </AnimatePresence>
       </header>
 
-      {/* Spacer for non-home pages so fixed header doesn't overlap top content */}
-      {!isHome && <div className="h-16 md:h-[72px]" />}
+      {!hasDarkHero && <div className="h-16 lg:h-[78px]" />}
 
-      {/* Full-Screen Cocoon-Style Interactive Navigation Overlay */}
       <FullscreenNavigationOverlay
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}

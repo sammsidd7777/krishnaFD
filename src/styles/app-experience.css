@@ -1,0 +1,369 @@
+/* ==========================================================================
+   KRISHNA ENTERPRISES — MOBILE & TABLET APP-LIKE EXPERIENCE
+   Dedicated ergonomics for 360px, 375px, 390px, 430px, 768px, 820px, 1024px+
+   ========================================================================== */
+
+:root {
+  --ke-bottom-nav-h: 64px;
+  --ke-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ke-safe-top: env(safe-area-inset-top, 0px);
+  --ke-mobile-chrome-offset: calc(var(--ke-bottom-nav-h) + var(--ke-safe-bottom));
+}
+
+/* Global overflow safety & native touch polish */
+html,
+body,
+#root,
+.app-shell {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth momentum swipe rails with scroll-snap */
+.luxury-swipe-rail {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.luxury-swipe-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.luxury-swipe-rail > * {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  flex-shrink: 0;
+}
+
+/* Native app bottom navigation bar (mobile < 768px only) */
+.ke-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 105;
+  height: calc(var(--ke-bottom-nav-h) + var(--ke-safe-bottom));
+  padding-bottom: var(--ke-safe-bottom);
+  background: rgba(23, 19, 15, 0.94);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid rgba(214, 173, 98, 0.28);
+  box-shadow: 0 -10px 36px -12px rgba(0, 0, 0, 0.42);
+}
+
+@media (min-width: 768px) {
+  .ke-bottom-nav,
+  .ke-sticky-enquiry {
+    display: none !important;
+  }
+}
+
+/* Sticky mobile enquiry bar docked cleanly above bottom nav */
+.ke-sticky-enquiry {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--ke-mobile-chrome-offset) + 10px);
+  z-index: 104;
+  background: rgba(250, 245, 236, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(214, 173, 98, 0.55);
+  box-shadow: 0 14px 36px -12px rgba(23, 19, 15, 0.34);
+  padding: 8px 10px;
+}
+
+/* Native-feeling bottom sheet on mobile, crisp architectural modal on tablet/desktop */
+.ke-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(23, 19, 15, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+}
+
+.ke-sheet-panel {
+  position: relative;
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding-bottom: calc(24px + var(--ke-safe-bottom));
+  overscroll-behavior-y: contain;
+}
+
+.ke-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(214, 173, 98, 0.58);
+  margin: 0 auto 14px;
+}
+
+@media (min-width: 768px) {
+  .ke-sheet-backdrop {
+    align-items: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .ke-sheet-panel {
+    border-radius: 0;
+    max-height: min(90dvh, 880px);
+    padding-bottom: 36px;
+  }
+
+  .ke-sheet-handle {
+    display: none;
+  }
+}
+
+/* Mobile-specific chrome clearance & compact FAB stack */
+@media (max-width: 767px) {
+  .app-shell footer#footer {
+    padding-bottom: calc(var(--ke-mobile-chrome-offset) + 76px);
+  }
+
+  /* Compact circular floating actions sitting neatly above bottom nav */
+  .carpet-assistant {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(var(--ke-mobile-chrome-offset) + 74px) !important;
+  }
+
+  .assistant-launcher:not(.is-open) {
+    width: 46px !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+  }
+
+  .assistant-launcher:not(.is-open) span {
+    display: none !important;
+  }
+
+  .floating-location {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(var(--ke-mobile-chrome-offset) + 130px) !important;
+  }
+
+  .floating-contact {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(var(--ke-mobile-chrome-offset) + 184px) !important;
+  }
+
+  .floating-location__trigger,
+  .floating-contact__trigger {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Visualizer mobile ergonomics: horizontal scrollable mode bar, comfy sliders */
+  .viz-studio-shell {
+    width: calc(100% - 24px) !important;
+  }
+
+  .viz-mode-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 10px 12px !important;
+  }
+
+  .viz-mode-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .viz-mode-btn {
+    flex: 0 0 auto;
+    min-height: 40px !important;
+    white-space: nowrap;
+  }
+
+  .viz-stage-header {
+    flex-wrap: wrap;
+    padding: 12px !important;
+  }
+
+  .viz-room-preview-chip strong {
+    max-width: 190px;
+  }
+
+  .viz-sample-rooms__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .viz-carpet-list {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    max-height: none !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .viz-carpet-card {
+    scroll-snap-align: start;
+    flex: 0 0 min(82vw, 310px) !important;
+  }
+
+  .viz-sliders-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Keep cinematic showcase bottom bar clear of bottom tab bar */
+  .cine-stage:not(.cine-stage--portal) .cine-content {
+    padding-bottom: calc(var(--ke-mobile-chrome-offset) + 28px);
+  }
+
+  .cine-stage--portal .cine-content {
+    padding-bottom: calc(20px + var(--ke-safe-bottom));
+  }
+
+  .cine-thumbs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cine-thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cine-thumb {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  /* Mobile typography tightening for 360px-430px */
+  .editorial-site .luxury-btn-primary,
+  .editorial-site .luxury-btn-light,
+  .editorial-site .luxury-btn-outline-light,
+  .editorial-site .luxury-btn-outline-dark {
+    min-height: 46px;
+    padding-inline: 20px;
+  }
+}
+
+/* Narrow phone safety (360px - 390px) */
+@media (max-width: 400px) {
+  .viz-save-bar__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .viz-save-bar__actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .floating-location__popup,
+  .floating-contact__popup {
+    width: min(296px, calc(100vw - 24px));
+  }
+}
+
+/* Dedicated Tablet Split-Screen Visualizer & Spacious Layouts (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .viz-studio-shell {
+    width: calc(100% - 40px) !important;
+  }
+
+  .viz-workspace-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.88fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+
+  .viz-right-column {
+    position: sticky !important;
+    top: 86px !important;
+  }
+
+  .viz-carpet-list {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100dvh - 220px) !important;
+    overflow-y: auto !important;
+  }
+
+  .viz-carpet-card {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+  }
+
+  .viz-carpet-card__main {
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    min-height: 82px !important;
+    padding: 9px !important;
+  }
+
+  .viz-carpet-card__thumb {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .viz-sample-rooms__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .viz-sliders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 16px !important;
+  }
+}
+
+/* Touch device minimum tap target discipline */
+@media (pointer: coarse) {
+  .viz-corner-handle {
+    width: 52px;
+    height: 52px;
+  }
+
+  .viz-slider-field input[type='range']::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+  }
+
+  .viz-filter-pill,
+  .cine-orbit-chip,
+  .cine-pill-btn {
+    min-height: 40px;
+  }
+}
+
+/* Performance: soften continuous decorative animations on mobile & respect reduced motion */
+@media (max-width: 767px) {
+  .cine-light-beam {
+    opacity: 0.28;
+    animation-duration: 18s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ke-bottom-nav *,
+  .ke-sticky-enquiry *,
+  .ke-sheet-panel * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

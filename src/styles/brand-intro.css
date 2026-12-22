@@ -5,8 +5,8 @@
   display: grid;
   overflow: hidden;
   place-items: center;
-  color: var(--ink);
-  background: #f7f5ef;
+  color: #F7F0E5;
+  background: #17130F;
   isolation: isolate;
 }
 
@@ -14,28 +14,28 @@
   position: absolute;
   z-index: -1;
   inset: -10%;
-  opacity: 0.18;
+  opacity: 0.14;
   background-image:
-    linear-gradient(45deg, transparent 48.8%, rgba(140, 128, 111, 0.3) 49.5%, rgba(140, 128, 111, 0.3) 50.5%, transparent 51.2%),
-    linear-gradient(-45deg, transparent 48.8%, rgba(140, 128, 111, 0.3) 49.5%, rgba(140, 128, 111, 0.3) 50.5%, transparent 51.2%);
+    linear-gradient(45deg, transparent 49.2%, rgba(214, 173, 98, 0.35) 49.7%, rgba(214, 173, 98, 0.35) 50.3%, transparent 50.8%),
+    linear-gradient(-45deg, transparent 49.2%, rgba(214, 173, 98, 0.35) 49.7%, rgba(214, 173, 98, 0.35) 50.3%, transparent 50.8%);
   background-position: center;
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
   transform: translate3d(0, 0, 0);
 }
 
 .brand-intro__frame {
   position: absolute;
-  inset: 28px;
-  border: 1px solid rgba(140, 128, 111, 0.16);
+  inset: 32px;
+  border: 1px solid rgba(214, 173, 98, 0.18);
   pointer-events: none;
 }
 
 .brand-intro__frame span {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: rgba(140, 128, 111, 0.46);
+  width: 22px;
+  height: 22px;
+  border-color: rgba(214, 173, 98, 0.65);
   border-style: solid;
 }
 
@@ -65,44 +65,71 @@
 
 .brand-intro__content {
   display: flex;
-  width: min(390px, calc(100vw - 56px));
+  width: min(460px, calc(100vw - 64px));
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
+.brand-intro__monogram {
+  position: relative;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 24px;
+  place-items: center;
+  border: 1px solid rgba(214, 173, 98, 0.6);
+  color: #D6AD62;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
 .brand-intro__logo {
-  width: clamp(190px, 24vw, 258px);
+  width: clamp(190px, 24vw, 260px);
   height: auto;
   object-fit: contain;
+  filter: brightness(0) invert(1) opacity(0.95);
 }
 
 .brand-intro__tagline {
   margin: 22px 0 0;
-  color: var(--mushroom);
+  color: #D6AD62;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.6;
-  text-indent: 0.2em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.brand-intro__subtitle {
+  margin: 8px 0 0;
+  color: rgba(247, 240, 229, 0.55);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.04em;
 }
 
 .brand-intro__loading {
   display: grid;
-  width: min(250px, 72vw);
+  width: min(290px, 76vw);
   grid-template-columns: 1fr auto;
   align-items: center;
-  column-gap: 14px;
-  margin-top: 42px;
+  column-gap: 16px;
+  margin-top: 46px;
   text-align: left;
 }
 
 .brand-intro__loading-label {
   grid-column: 1 / -1;
   margin-bottom: 12px;
-  color: rgba(48, 46, 41, 0.64);
-  font-size: 10px;
-  letter-spacing: 0.025em;
+  color: rgba(247, 240, 229, 0.55);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
 .brand-intro__progress {
@@ -110,22 +137,23 @@
   display: block;
   height: 1px;
   overflow: hidden;
-  background: rgba(140, 128, 111, 0.23);
+  background: rgba(247, 240, 229, 0.16);
 }
 
 .brand-intro__progress-fill {
   position: absolute;
   inset: 0 auto 0 0;
   display: block;
-  background: var(--mushroom);
+  background: #D6AD62;
 }
 
 .brand-intro__percentage {
-  min-width: 31px;
-  color: var(--mushroom);
-  font-size: 9px;
+  min-width: 38px;
+  color: #D6AD62;
+  font-family: var(--serif);
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-align: right;
 }
 
@@ -134,7 +162,7 @@
 }
 
 .brand-intro--returning .brand-intro__loading {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 @media (max-width: 600px) {
@@ -143,17 +171,17 @@
   }
 
   .brand-intro__logo {
-    width: clamp(180px, 54vw, 230px);
+    width: clamp(170px, 52vw, 220px);
   }
 
   .brand-intro__tagline {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 9px;
-    letter-spacing: 0.15em !important;
+    letter-spacing: 0.18em !important;
   }
 
   .brand-intro__loading {
-    margin-top: 34px;
+    margin-top: 32px;
   }
 }
 

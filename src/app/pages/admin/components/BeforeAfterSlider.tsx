@@ -44,7 +44,7 @@ export function BeforeAfterSlider({
       onPointerCancel={() => {
         draggingRef.current = false;
       }}
-      className={`relative ${heightClass} w-full overflow-hidden rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] select-none touch-none cursor-ew-resize group`}
+      className={`relative ${heightClass} w-full overflow-hidden rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] select-none touch-none cursor-ew-resize group`}
       role="slider"
       aria-label={`Before and after comparison for ${title}`}
       aria-valuemin={0}
@@ -66,7 +66,7 @@ export function BeforeAfterSlider({
           className="absolute inset-0 h-full w-full object-cover pointer-events-none"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center text-xs text-[#777777]">
+        <div className="absolute inset-0 flex items-center justify-center text-xs text-[#635043]">
           After image unavailable
         </div>
       )}
@@ -85,17 +85,17 @@ export function BeforeAfterSlider({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[#E9E9E5] text-xs text-[#777777]">
+          <div className="flex h-full w-full items-center justify-center bg-[#EFE6D7] text-xs text-[#635043]">
             Before image unavailable
           </div>
         )}
       </div>
 
       {/* Labels */}
-      <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#242424] shadow-sm pointer-events-none">
+      <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#35251C] shadow-sm pointer-events-none">
         Before
       </span>
-      <span className="absolute top-2.5 right-2.5 rounded-full bg-[#F8D65C] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#242424] shadow-sm pointer-events-none">
+      <span className="absolute top-2.5 right-2.5 rounded-full bg-[#D6AD62] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#35251C] shadow-sm pointer-events-none">
         After
       </span>
 
@@ -104,7 +104,7 @@ export function BeforeAfterSlider({
         className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.35)] pointer-events-none"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E6DF] bg-white text-[#242424] shadow-md group-hover:scale-110 transition-transform">
+        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D8C5A5] bg-white text-[#35251C] shadow-md group-hover:scale-110 transition-transform">
           <MoveHorizontal className="h-4 w-4" />
         </div>
       </div>

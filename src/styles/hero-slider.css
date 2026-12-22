@@ -17,7 +17,7 @@
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .brand-lockup {
-  color: #302e29;
+  color: #35251C;
 }
 
 .editorial-site .site-header.is-transparent .brand-lockup__logo {
@@ -28,13 +28,13 @@
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__link {
-  color: rgba(48, 46, 41, 0.84);
+  color: rgba(53, 37, 28, 0.84);
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__link-content svg,
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__link::after {
-  color: #302e29;
-  background: #302e29;
+  color: #35251C;
+  background: #35251C;
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__link:hover,
@@ -43,22 +43,22 @@
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__contact {
-  border-color: #302e29;
-  color: #f7f5ef;
-  background: #302e29;
+  border-color: #35251C;
+  color: #F7F0E5;
+  background: #35251C;
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__contact:hover,
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__contact.is-active {
-  border-color: #8c806f;
-  color: #f7f5ef;
-  background: #8c806f;
+  border-color: #92947A;
+  color: #F7F0E5;
+  background: #92947A;
 }
 
 .editorial-site .site-header.is-transparent.is-hero-dark .site-nav__toggle {
-  border-color: rgba(48, 46, 41, 0.44);
-  color: #302e29;
-  background: rgba(247, 245, 239, 0.5);
+  border-color: rgba(53, 37, 28, 0.44);
+  color: #35251C;
+  background: rgba(247, 240, 229, 0.5);
 }
 
 .editorial-site .hero-slider {
@@ -122,7 +122,7 @@
 
 .editorial-site .hero-slider .hero__indicator:focus-visible,
 .editorial-site .hero-slider .hero__control:focus-visible {
-  outline: 2px solid #e8dfd1;
+  outline: 2px solid #D8C5A5;
   outline-offset: 3px;
 }
 

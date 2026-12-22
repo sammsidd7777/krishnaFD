@@ -167,15 +167,15 @@ export function AdminOperationsSection({
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="rounded-lg border border-[#D4AF37]/40 bg-[#F8D65C]/25 p-3 text-xs text-[#242424]">
+        <div className="rounded-lg border border-[#D6AD62]/40 bg-[#D6AD62]/25 p-3 text-xs text-[#35251C]">
           {feedback}
         </div>
       )}
 
       {tab === 'agents' && (
         <>
-          <form onSubmit={handleCreateAgent} className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3">
-            <h3 className="text-base font-semibold text-[#242424]">Add Agent</h3>
+          <form onSubmit={handleCreateAgent} className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3">
+            <h3 className="text-base font-semibold text-[#35251C]">Add Agent</h3>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <input
                 type="text"
@@ -183,7 +183,7 @@ export function AdminOperationsSection({
                 placeholder="Name *"
                 value={agentForm.name}
                 onChange={(e) => setAgentForm({ ...agentForm, name: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="email"
@@ -191,7 +191,7 @@ export function AdminOperationsSection({
                 placeholder="Email *"
                 value={agentForm.email}
                 onChange={(e) => setAgentForm({ ...agentForm, email: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="tel"
@@ -199,7 +199,7 @@ export function AdminOperationsSection({
                 placeholder="Mobile *"
                 value={agentForm.mobile}
                 onChange={(e) => setAgentForm({ ...agentForm, mobile: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="password"
@@ -208,20 +208,20 @@ export function AdminOperationsSection({
                 placeholder="Password *"
                 value={agentForm.password}
                 onChange={(e) => setAgentForm({ ...agentForm, password: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
-            <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]">
+            <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]">
               Create Agent
             </button>
           </form>
 
           <div className="space-y-3">
             {agents.map((a: any) => (
-              <div key={a._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 flex flex-wrap justify-between items-center gap-3">
+              <div key={a._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 flex flex-wrap justify-between items-center gap-3">
                 <div>
-                  <h4 className="font-semibold text-[#242424]">{a.name}</h4>
-                  <p className="text-xs text-[#777777]">
+                  <h4 className="font-semibold text-[#35251C]">{a.name}</h4>
+                  <p className="text-xs text-[#635043]">
                     {a.email} • {a.mobile} • Assigned Leads: {a.stats?.assignedLeads || 0} • Converted: {a.stats?.completedLeads || 0}
                   </p>
                 </div>
@@ -242,10 +242,10 @@ export function AdminOperationsSection({
 
       {tab === 'chats' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-[520px]">
-          <div className="rounded-xl border border-[#E8E6DF] bg-white p-3 overflow-y-auto space-y-2">
-            <h3 className="text-sm font-semibold text-[#242424] px-2">Conversations</h3>
+          <div className="rounded-xl border border-[#D8C5A5] bg-white p-3 overflow-y-auto space-y-2">
+            <h3 className="text-sm font-semibold text-[#35251C] px-2">Conversations</h3>
             {conversations.length === 0 ? (
-              <p className="p-4 text-xs text-[#777777]">No chat conversations yet.</p>
+              <p className="p-4 text-xs text-[#635043]">No chat conversations yet.</p>
             ) : (
               conversations.map((c: any) => (
                 <button
@@ -256,35 +256,35 @@ export function AdminOperationsSection({
                     socketRef.current?.emit('chat:join', { conversationId: c.conversationId });
                   }}
                   className={`w-full rounded-lg p-3 text-left transition ${
-                    selectedConvId === c.conversationId ? 'bg-[#F8D65C] hover:bg-[#E9BD38]/20 border border-[#D4AF37]/40' : 'bg-[#F8F7F2] hover:bg-[#F8F7F2]'
+                    selectedConvId === c.conversationId ? 'bg-[#D6AD62] hover:bg-[#6B5630]/20 border border-[#D6AD62]/40' : 'bg-[#F7F0E5] hover:bg-[#F7F0E5]'
                   }`}
                 >
                   <div className="flex justify-between text-xs">
-                    <span className="font-semibold text-[#242424]">{c.customerName}</span>
+                    <span className="font-semibold text-[#35251C]">{c.customerName}</span>
                     {c.unreadAdminCount > 0 && (
-                      <span className="rounded-full bg-[#F8D65C] hover:bg-[#E9BD38] px-2 text-[10px] text-[#242424] font-bold">
+                      <span className="rounded-full bg-[#D6AD62] hover:bg-[#6B5630] px-2 text-[10px] text-[#35251C] font-bold">
                         {c.unreadAdminCount}
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[#777777]">{c.customerMobile} • {c.status}</p>
-                  <p className="truncate text-xs text-[#4A4A4A] mt-1">{c.lastMessagePreview}</p>
+                  <p className="text-[11px] text-[#635043]">{c.customerMobile} • {c.status}</p>
+                  <p className="truncate text-xs text-[#4C3B31] mt-1">{c.lastMessagePreview}</p>
                 </button>
               ))
             )}
           </div>
 
-          <div className="lg:col-span-2 rounded-xl border border-[#E8E6DF] bg-white p-4 flex flex-col">
+          <div className="lg:col-span-2 rounded-xl border border-[#D8C5A5] bg-white p-4 flex flex-col">
             {!selectedConvId ? (
-              <p className="m-auto text-sm text-[#777777]">Select a conversation to reply in real time.</p>
+              <p className="m-auto text-sm text-[#635043]">Select a conversation to reply in real time.</p>
             ) : (
               <>
-                <div className="flex justify-between items-center border-b border-[#E8E6DF] pb-3">
-                  <span className="text-sm font-semibold text-[#242424]">{selectedConvId}</span>
+                <div className="flex justify-between items-center border-b border-[#D8C5A5] pb-3">
+                  <span className="text-sm font-semibold text-[#35251C]">{selectedConvId}</span>
                   <button
                     type="button"
                     onClick={() => closeConversation(selectedConvId)}
-                    className="rounded bg-[#F8F7F2] border border-[#E8E6DF] px-3 py-1 text-xs text-[#4A4A4A] hover:bg-white/20"
+                    className="rounded bg-[#F7F0E5] border border-[#D8C5A5] px-3 py-1 text-xs text-[#4C3B31] hover:bg-white/20"
                   >
                     Close Conversation
                   </button>
@@ -295,8 +295,8 @@ export function AdminOperationsSection({
                       key={m._id}
                       className={`max-w-[75%] rounded-lg px-3 py-2 text-xs ${
                         m.senderType === 'customer'
-                          ? 'bg-[#F8F7F2] border border-[#E8E6DF] text-[#242424]'
-                          : 'ml-auto bg-[#F8D65C] hover:bg-[#E9BD38] text-[#242424]'
+                          ? 'bg-[#F7F0E5] border border-[#D8C5A5] text-[#35251C]'
+                          : 'ml-auto bg-[#D6AD62] hover:bg-[#6B5630] text-[#35251C]'
                       }`}
                     >
                       <p className="font-semibold opacity-75">{m.senderName}</p>
@@ -304,15 +304,15 @@ export function AdminOperationsSection({
                     </div>
                   ))}
                 </div>
-                <form onSubmit={sendSocketMessage} className="flex gap-2 pt-2 border-t border-[#E8E6DF]">
+                <form onSubmit={sendSocketMessage} className="flex gap-2 pt-2 border-t border-[#D8C5A5]">
                   <input
                     type="text"
                     placeholder="Type a reply..."
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
-                    className="flex-1 rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="flex-1 rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
-                  <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-4 py-2 text-[#242424]">
+                  <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-4 py-2 text-[#35251C]">
                     <Send className="h-4 w-4" />
                   </button>
                 </form>
@@ -324,8 +324,8 @@ export function AdminOperationsSection({
 
       {tab === 'chatbot' && (
         <>
-          <form onSubmit={handleCreateFaq} className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3">
-            <h3 className="text-base font-semibold text-[#242424]">Add Chatbot FAQ</h3>
+          <form onSubmit={handleCreateFaq} className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3">
+            <h3 className="text-base font-semibold text-[#35251C]">Add Chatbot FAQ</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <input
                 type="text"
@@ -333,14 +333,14 @@ export function AdminOperationsSection({
                 placeholder="Question *"
                 value={faqForm.question}
                 onChange={(e) => setFaqForm({ ...faqForm, question: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Keywords (comma-separated)"
                 value={faqForm.keywords}
                 onChange={(e) => setFaqForm({ ...faqForm, keywords: e.target.value })}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
             <textarea
@@ -349,18 +349,18 @@ export function AdminOperationsSection({
               placeholder="Verified Answer *"
               value={faqForm.answer}
               onChange={(e) => setFaqForm({ ...faqForm, answer: e.target.value })}
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
-            <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]">
+            <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]">
               Add FAQ
             </button>
           </form>
           <div className="space-y-2">
             {faqs.map((f: any) => (
-              <div key={f._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 flex justify-between gap-3">
+              <div key={f._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 flex justify-between gap-3">
                 <div>
-                  <h4 className="text-sm font-semibold text-[#242424]">{f.question}</h4>
-                  <p className="text-xs text-[#4A4A4A] mt-1">{f.answer}</p>
+                  <h4 className="text-sm font-semibold text-[#35251C]">{f.question}</h4>
+                  <p className="text-xs text-[#4C3B31] mt-1">{f.answer}</p>
                 </div>
                 <button type="button" onClick={() => deleteFaq(f._id)} className="text-red-600">
                   <Trash2 className="h-4 w-4" />
@@ -377,20 +377,20 @@ export function AdminOperationsSection({
             <button
               type="button"
               onClick={() => markRead('all')}
-              className="rounded bg-[#F8F7F2] border border-[#E8E6DF] px-3 py-1.5 text-xs text-[#242424]"
+              className="rounded bg-[#F7F0E5] border border-[#D8C5A5] px-3 py-1.5 text-xs text-[#35251C]"
             >
               Mark All Read
             </button>
           </div>
           {notifications.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#777777]">No notifications yet.</p>
+            <p className="py-10 text-center text-sm text-[#635043]">No notifications yet.</p>
           ) : (
             notifications.map((n: any) => (
-              <div key={n._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 flex justify-between">
+              <div key={n._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 flex justify-between">
                 <div>
-                  <h4 className="text-sm font-semibold text-[#242424]">{n.title}</h4>
-                  <p className="text-xs text-[#777777]">{n.message}</p>
-                  <p className="text-[11px] text-[#777777] mt-1">
+                  <h4 className="text-sm font-semibold text-[#35251C]">{n.title}</h4>
+                  <p className="text-xs text-[#635043]">{n.message}</p>
+                  <p className="text-[11px] text-[#635043] mt-1">
                     Email: {n.emailStatus} • {new Date(n.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export function AdminOperationsSection({
                   <button
                     type="button"
                     onClick={() => markRead(n._id)}
-                    className="h-7 rounded bg-[#F8D65C] hover:bg-[#E9BD38] px-2.5 text-xs font-medium text-[#242424]"
+                    className="h-7 rounded bg-[#D6AD62] hover:bg-[#6B5630] px-2.5 text-xs font-medium text-[#35251C]"
                   >
                     Mark Read
                   </button>
@@ -410,36 +410,36 @@ export function AdminOperationsSection({
       )}
 
       {tab === 'settings' && settingsForm && (
-        <form onSubmit={handleSaveSettings} className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-4">
-          <h3 className="text-base font-semibold text-[#242424]">Website & Notification Settings</h3>
+        <form onSubmit={handleSaveSettings} className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-4">
+          <h3 className="text-base font-semibold text-[#35251C]">Website & Notification Settings</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input
               type="text"
               placeholder="Business Name"
               value={settingsForm.businessName}
               onChange={(e) => setSettingsForm({ ...settingsForm, businessName: e.target.value })}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <input
               type="text"
               placeholder="Phone"
               value={settingsForm.phone}
               onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <input
               type="text"
               placeholder="WhatsApp Number"
               value={settingsForm.whatsappNumber}
               onChange={(e) => setSettingsForm({ ...settingsForm, whatsappNumber: e.target.value })}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <input
               type="email"
               placeholder="Business Email"
               value={settingsForm.email}
               onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
           </div>
           <input
@@ -449,9 +449,9 @@ export function AdminOperationsSection({
             onChange={(e) =>
               setSettingsForm({ ...settingsForm, notificationRecipients: e.target.value })
             }
-            className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+            className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
           />
-          <label className="flex items-center gap-2 text-xs text-[#4A4A4A]">
+          <label className="flex items-center gap-2 text-xs text-[#4C3B31]">
             <input
               type="checkbox"
               checked={settingsForm.emailNotificationsEnabled}
@@ -461,7 +461,7 @@ export function AdminOperationsSection({
             />
             Enable SMTP Email Notifications
           </label>
-          <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]">
+          <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]">
             Save Settings
           </button>
         </form>
@@ -469,37 +469,37 @@ export function AdminOperationsSection({
 
       {tab === 'profile' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <form onSubmit={handleSaveProfile} className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3">
-            <h3 className="text-base font-semibold text-[#242424]">Admin Profile</h3>
+          <form onSubmit={handleSaveProfile} className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3">
+            <h3 className="text-base font-semibold text-[#35251C]">Admin Profile</h3>
             <input
               type="text"
               value={profileName}
               onChange={(e) => setProfileName(e.target.value)}
               placeholder="Name"
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <input
               type="tel"
               value={profileMobile}
               onChange={(e) => setProfileMobile(e.target.value)}
               placeholder="Mobile"
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
-            <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]">
+            <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]">
               Update Profile
             </button>
           </form>
 
           {user?.userType === 'admin' && (
-            <form onSubmit={handleInviteAdmin} className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3">
-              <h3 className="text-base font-semibold text-[#242424]">Invite Future Admin</h3>
+            <form onSubmit={handleInviteAdmin} className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3">
+              <h3 className="text-base font-semibold text-[#35251C]">Invite Future Admin</h3>
               <input
                 type="text"
                 required
                 placeholder="Name"
                 value={inviteForm.name}
                 onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })}
-                className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="email"
@@ -507,7 +507,7 @@ export function AdminOperationsSection({
                 placeholder="Email"
                 value={inviteForm.email}
                 onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
-                className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="tel"
@@ -515,9 +515,9 @@ export function AdminOperationsSection({
                 placeholder="Mobile"
                 value={inviteForm.mobile}
                 onChange={(e) => setInviteForm({ ...inviteForm, mobile: e.target.value })}
-                className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
-              <button type="submit" className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]">
+              <button type="submit" className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]">
                 Send Admin Invite
               </button>
             </form>

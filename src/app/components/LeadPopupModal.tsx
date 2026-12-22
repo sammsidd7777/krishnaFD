@@ -1,12 +1,16 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
 import { useLocation } from 'react-router';
+import { AnimatePresence, motion, useDragControls } from 'motion/react';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { closeLeadPopup } from '../../store/slices/uiSlice';
 import { useCreateLeadMutation, useGetPublicCategoriesQuery } from '../../store/api/baseApi';
+import { FALLBACK_CATEGORIES } from '../../data/fallbackCatalog';
+import { LUXURY_EASE } from './motion/LuxuryMotion';
 
 export function LeadPopupModal() {
   const dispatch = useAppDispatch();
+  const dragControls = useDragControls();
   const location = useLocation();
   const { leadPopupOpen, leadPopupContext } = useAppSelector((state) => state.ui);
   const { data: catRes } = useGetPublicCategoriesQuery();
@@ -25,9 +29,23 @@ export function LeadPopupModal() {
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
 
-  if (!leadPopupOpen) return null;
+  useEffect(() => {
+    setInterestedCategory(leadPopupContext.interestedCategory || '');
+  }, [leadPopupContext.interestedCategory]);
 
-  const categories = catRes?.data || [];
+  useEffect(() => {
+    if (!leadPopupOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        dispatch(closeLeadPopup({ rememberDismissal: true }));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [leadPopupOpen, dispatch]);
+
+  const categories =
+    Array.isArray(catRes?.data) && catRes.data.length > 0 ? catRes.data : FALLBACK_CATEGORIES;
 
   const handleClose = () => {
     setSubmittedLeadId(null);
@@ -43,7 +61,9 @@ export function LeadPopupModal() {
         customerName,
         mobile,
         email,
-        interestedProduct: leadPopupContext.interestedProduct || null,
+        interestedProduct: leadPopupContext.interestedProduct?.startsWith('local-')
+          ? null
+          : leadPopupContext.interestedProduct || null,
         interestedProductName: leadPopupContext.interestedProductName || '',
         interestedCategory: interestedCategory || leadPopupContext.interestedCategory || '',
         propertyType,
@@ -53,7 +73,7 @@ export function LeadPopupModal() {
         sourcePage: leadPopupContext.sourcePage || location.pathname,
       }).unwrap();
 
-      setSubmittedLeadId(res?.data?.leadId || 'SUBMITTED');
+      setSubmittedLeadId(res?.data?.leadId || 'RECEIVED');
       setCustomerName('');
       setMobile('');
       setEmail('');
@@ -61,152 +81,198 @@ export function LeadPopupModal() {
       setPreferredContactTime('');
       setRequirementDescription('');
     } catch (err: any) {
-      setErrorMsg(err?.data?.message || 'Unable to submit enquiry. Please check your details.');
+      setErrorMsg(
+        err?.data?.message ||
+          'Unable to reach our enquiry server right now. Please try WhatsApp or call +91 93191 06111.'
+      );
     }
   };
 
-  return (
-    <div
-      className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Product and Consultation Enquiry"
-    >
-      <div className="relative w-full max-w-lg rounded-2xl border border-[#E4E0D6] bg-[#141414] p-6 text-[#24231F] shadow-2xl">
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close enquiry popup"
-          className="absolute right-4 top-4 rounded-full p-1.5 text-[#77746D] hover:bg-white/10 hover:text-[#24231F]"
-        >
-          <X className="h-5 w-5" />
-        </button>
+  const inputClass =
+    'w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C] placeholder:text-[#635043]/75 focus:border-[#D6AD62] focus:bg-[#FAF5EC] focus:outline-none transition';
 
-        {submittedLeadId ? (
-          <div className="py-6 text-center space-y-4">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[#434D5B]" />
-            <h3 className="text-2xl font-semibold">Enquiry Received</h3>
-            <p className="text-sm text-[#4A4942]">
-              Your reference ID is <span className="font-semibold text-[#434D5B]">{submittedLeadId}</span>.
-              Our team will contact you shortly.
-            </p>
+  return (
+    <AnimatePresence>
+      {leadPopupOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleClose();
+          }}
+          className="ke-sheet-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Request a Quotation or Consultation"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 48 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 48 }}
+            transition={{ duration: 0.34, ease: LUXURY_EASE }}
+            drag={typeof window !== 'undefined' && window.innerWidth < 768 ? 'y' : false}
+            dragControls={dragControls}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.38 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y > 110 || info.velocity.y > 600) {
+                handleClose();
+              }
+            }}
+            className="ke-sheet-panel md:max-w-lg border border-[#D6AD62]/45 bg-[#FAF5EC] px-6 pt-4 md:p-9 text-[#35251C] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.5)]"
+          >
+            <div
+              className="ke-sheet-handle cursor-grab touch-none"
+              aria-hidden="true"
+              onPointerDown={(e) => dragControls.start(e)}
+            />
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-lg bg-[#434D5B] px-6 py-2.5 text-sm font-medium text-[#0D0D0D] hover:bg-[#24231F]"
+              aria-label="Close enquiry dialog"
+              className="absolute right-4 top-4 md:right-5 md:top-5 h-10 w-10 inline-flex items-center justify-center text-[#635043] hover:text-[#35251C] transition cursor-pointer"
             >
-              Done
+              <X className="h-5 w-5 stroke-[1.5]" />
             </button>
-          </div>
-        ) : (
-          <>
-            <p className="text-xs uppercase tracking-[0.25em] text-[#434D5B]">Krishna Carpet</p>
-            <h3 className="mt-1 text-2xl font-semibold">Request Consultation / Sample</h3>
-            {leadPopupContext.interestedProductName && (
-              <p className="mt-1 text-xs text-[#4A4942]">
-                Enquiring about: <strong className="text-[#434D5B]">{leadPopupContext.interestedProductName}</strong>
-              </p>
+
+            {submittedLeadId ? (
+              <div className="py-8 text-center space-y-5">
+                <CheckCircle2 className="mx-auto h-11 w-11 text-[#D6AD62] stroke-[1.4]" />
+                <h3
+                  className="text-3xl font-normal text-[#35251C]"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  Enquiry Received
+                </h3>
+                <p className="text-xs sm:text-sm text-[#635043] leading-relaxed">
+                  Reference ID:{' '}
+                  <span className="font-mono font-semibold text-[#35251C]">{submittedLeadId}</span>
+                  . Our New Delhi advisory desk will reach out shortly with swatches and pricing.
+                </p>
+                <button type="button" onClick={handleClose} className="luxury-btn-primary">
+                  Return to Showroom
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#D6AD62]">
+                  Krishna Enterprises · Private Desk
+                </p>
+                <h3
+                  className="mt-2 text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.08] text-[#35251C]"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  Request a Quote or Swatch
+                </h3>
+                {leadPopupContext.interestedProductName && (
+                  <p className="mt-2 text-xs text-[#635043]">
+                    Specification:{' '}
+                    <strong className="font-medium text-[#35251C]">
+                      {leadPopupContext.interestedProductName}
+                    </strong>
+                  </p>
+                )}
+
+                <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
+                  {errorMsg && (
+                    <div className="border border-[#9F2D2B]/35 bg-[#9F2D2B]/8 px-3.5 py-2.5 text-xs text-[#7C2422]">
+                      {errorMsg}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Full Name *"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className={inputClass}
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Mobile / WhatsApp *"
+                      value={mobile}
+                      onChange={(e) => setMobile(e.target.value)}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <input
+                      type="email"
+                      placeholder="Email Address"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className={inputClass}
+                    />
+                    <select
+                      value={propertyType}
+                      onChange={(e) => setPropertyType(e.target.value as 'Residential' | 'Commercial')}
+                      className={inputClass}
+                    >
+                      <option value="Residential">Residential Space</option>
+                      <option value="Commercial">Commercial / Hospitality</option>
+                    </select>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <input
+                      type="text"
+                      placeholder="City / Project Location"
+                      value={cityLocation}
+                      onChange={(e) => setCityLocation(e.target.value)}
+                      className={inputClass}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Preferred Contact Time"
+                      value={preferredContactTime}
+                      onChange={(e) => setPreferredContactTime(e.target.value)}
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {!leadPopupContext.interestedProductName && (
+                    <select
+                      value={interestedCategory}
+                      onChange={(e) => setInterestedCategory(e.target.value)}
+                      className={inputClass}
+                    >
+                      <option value="">Select Collection (optional)</option>
+                      {categories.map((c: any) => (
+                        <option key={c._id} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  <textarea
+                    rows={3}
+                    placeholder="Share approximate area (sq ft), preferred finish, and timeline..."
+                    value={requirementDescription}
+                    onChange={(e) => setRequirementDescription(e.target.value)}
+                    className={inputClass}
+                  />
+
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="luxury-btn-primary w-full disabled:opacity-60"
+                  >
+                    {isLoading ? 'Submitting Enquiry…' : 'Submit Private Enquiry'}
+                  </button>
+                </form>
+              </>
             )}
-
-            <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-              {errorMsg && (
-                <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-                  {errorMsg}
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name *"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  required
-                  placeholder="Mobile Number *"
-                  value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="email"
-                  placeholder="Email (optional)"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-                />
-                <select
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value as 'Residential' | 'Commercial')}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] focus:border-[#D4AF37] focus:outline-none"
-                >
-                  <option value="Residential">Residential</option>
-                  <option value="Commercial">Commercial</option>
-                </select>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="City / Location"
-                  value={cityLocation}
-                  onChange={(e) => setCityLocation(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-                />
-                <input
-                  type="text"
-                  placeholder="Preferred Contact Time"
-                  value={preferredContactTime}
-                  onChange={(e) => setPreferredContactTime(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-                />
-              </div>
-
-              {!leadPopupContext.interestedProductName && (
-                <select
-                  value={interestedCategory}
-                  onChange={(e) => setInterestedCategory(e.target.value)}
-                  className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] focus:border-[#D4AF37] focus:outline-none"
-                >
-                  <option value="">Select Interested Category (optional)</option>
-                  {categories.map((c: any) => (
-                    <option key={c._id} value={c.name}>
-                      {c.name}
-                    </option>
-                  ))}
-                  <option value="Wall-to-Wall Carpets">Wall-to-Wall Carpets</option>
-                  <option value="Carpet Tiles">Carpet Tiles</option>
-                  <option value="Wooden Flooring">Wooden Flooring</option>
-                  <option value="Artificial Grass">Artificial Grass</option>
-                </select>
-              )}
-
-              <textarea
-                rows={3}
-                placeholder="Tell us about your requirement..."
-                value={requirementDescription}
-                onChange={(e) => setRequirementDescription(e.target.value)}
-                className="w-full rounded-lg border border-[#D4D1C7] bg-white px-3 py-2.5 text-sm text-[#24231F] placeholder:text-[#77746D] focus:border-[#D4AF37] focus:outline-none"
-              />
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full rounded-lg bg-[#434D5B] py-3 text-sm font-semibold text-[#0D0D0D] hover:bg-[#24231F] disabled:opacity-60"
-              >
-                {isLoading ? 'Submitting...' : 'Submit Enquiry'}
-              </button>
-            </form>
-          </>
-        )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

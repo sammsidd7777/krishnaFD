@@ -79,12 +79,12 @@ export function AdminCrmSection({
                 placeholder="Search leads..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-white px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-white px-3 py-2 text-sm text-[#35251C]"
               />
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-white px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-white px-3 py-2 text-sm text-[#35251C]"
               >
                 <option value="">All Statuses</option>
                 {LEAD_STATUSES.map((s) => (
@@ -97,35 +97,35 @@ export function AdminCrmSection({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-4 py-2 text-xs font-semibold text-[#242424]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-4 py-2 text-xs font-semibold text-[#35251C]"
             >
               <Download className="h-4 w-4" /> Export CSV
             </button>
           </div>
 
           {leads.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#777777]">No leads found.</p>
+            <p className="py-10 text-center text-sm text-[#635043]">No leads found.</p>
           ) : (
             <div className="space-y-3">
               {leads.map((lead: any) => (
                 <div
                   key={lead._id}
-                  className="rounded-xl border border-[#E8E6DF] bg-white p-4 space-y-3"
+                  className="rounded-xl border border-[#D8C5A5] bg-white p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#242424]">{lead.leadId}</p>
-                      <h4 className="text-base font-semibold text-[#242424]">
+                      <p className="text-xs text-[#35251C]">{lead.leadId}</p>
+                      <h4 className="text-base font-semibold text-[#35251C]">
                         {lead.customerName} • {lead.mobile}
                       </h4>
-                      <p className="text-xs text-[#777777]">
+                      <p className="text-xs text-[#635043]">
                         {lead.propertyType}
                         {lead.cityLocation ? ` • ${lead.cityLocation}` : ''}
                         {lead.interestedProductName ? ` • Product: ${lead.interestedProductName}` : ''}
                         {lead.interestedCategory ? ` • Category: ${lead.interestedCategory}` : ''}
                       </p>
                       {lead.requirementDescription && (
-                        <p className="mt-1 text-xs text-[#4A4A4A]">{lead.requirementDescription}</p>
+                        <p className="mt-1 text-xs text-[#4C3B31]">{lead.requirementDescription}</p>
                       )}
                     </div>
 
@@ -133,7 +133,7 @@ export function AdminCrmSection({
                       <select
                         value={lead.status}
                         onChange={(e) => updateLead({ id: lead._id, body: { status: e.target.value } })}
-                        className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2.5 py-1.5 text-xs text-[#242424]"
+                        className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2.5 py-1.5 text-xs text-[#35251C]"
                       >
                         {LEAD_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -148,7 +148,7 @@ export function AdminCrmSection({
                           onChange={(e) =>
                             updateLead({ id: lead._id, body: { assignedAgent: e.target.value || null } })
                           }
-                          className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2.5 py-1.5 text-xs text-[#242424]"
+                          className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2.5 py-1.5 text-xs text-[#35251C]"
                         >
                           <option value="">Unassigned</option>
                           {agents.map((a: any) => (
@@ -169,7 +169,7 @@ export function AdminCrmSection({
                       onChange={(e) =>
                         setNoteInputs((prev) => ({ ...prev, [lead._id]: e.target.value }))
                       }
-                      className="flex-1 rounded border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs text-[#242424]"
+                      className="flex-1 rounded border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs text-[#35251C]"
                     />
                     <button
                       type="button"
@@ -179,7 +179,7 @@ export function AdminCrmSection({
                         updateLead({ id: lead._id, body: { note } });
                         setNoteInputs((prev) => ({ ...prev, [lead._id]: '' }));
                       }}
-                      className="rounded bg-[#F8F7F2] border border-[#E8E6DF] px-3 py-1.5 text-xs text-[#242424] hover:bg-white/20"
+                      className="rounded bg-[#F7F0E5] border border-[#D8C5A5] px-3 py-1.5 text-xs text-[#35251C] hover:bg-white/20"
                     >
                       Save Note
                     </button>
@@ -194,17 +194,17 @@ export function AdminCrmSection({
       {tab === 'measurements' && (
         <div className="space-y-3">
           {measurements.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#777777]">No measurement requests yet.</p>
+            <p className="py-10 text-center text-sm text-[#635043]">No measurement requests yet.</p>
           ) : (
             measurements.map((m: any) => (
-              <div key={m._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 space-y-2">
+              <div key={m._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 space-y-2">
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
-                    <p className="text-xs text-[#242424]">{m.requestId}</p>
-                    <h4 className="font-semibold text-[#242424]">
+                    <p className="text-xs text-[#35251C]">{m.requestId}</p>
+                    <h4 className="font-semibold text-[#35251C]">
                       {m.customerName} • {m.mobile}
                     </h4>
-                    <p className="text-xs text-[#777777]">
+                    <p className="text-xs text-[#635043]">
                       {m.propertyType} • {m.location}
                       {m.totalApproxAreaSqFt ? ` • Approx. ${m.totalApproxAreaSqFt} sq.ft` : ' • Needs on-site measurement'}
                     </p>
@@ -215,7 +215,7 @@ export function AdminCrmSection({
                       onChange={(e) =>
                         updateMeasurement({ id: m._id, body: { status: e.target.value } })
                       }
-                      className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2.5 py-1 text-xs"
+                      className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2.5 py-1 text-xs"
                     >
                       {['Pending', 'Contacted', 'Site Visit Scheduled', 'Measured', 'Completed', 'Cancelled'].map(
                         (s) => (
@@ -228,7 +228,7 @@ export function AdminCrmSection({
                     <button
                       type="button"
                       onClick={() => scheduleVisit({ id: m._id, body: {} })}
-                      className="rounded bg-[#F8D65C] hover:bg-[#E9BD38] px-3 py-1 text-xs font-medium text-[#242424]"
+                      className="rounded bg-[#D6AD62] hover:bg-[#6B5630] px-3 py-1 text-xs font-medium text-[#35251C]"
                     >
                       Schedule Site Visit
                     </button>
@@ -250,16 +250,16 @@ export function AdminCrmSection({
       {tab === 'site-visits' && (
         <div className="space-y-3">
           {siteVisits.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#777777]">No site visit requests yet.</p>
+            <p className="py-10 text-center text-sm text-[#635043]">No site visit requests yet.</p>
           ) : (
             siteVisits.map((v: any) => (
-              <div key={v._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 flex flex-wrap justify-between gap-3">
+              <div key={v._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 flex flex-wrap justify-between gap-3">
                 <div>
-                  <p className="text-xs text-[#242424]">{v.visitId}</p>
-                  <h4 className="font-semibold text-[#242424]">
+                  <p className="text-xs text-[#35251C]">{v.visitId}</p>
+                  <h4 className="font-semibold text-[#35251C]">
                     {v.customerName} • {v.mobile}
                   </h4>
-                  <p className="text-xs text-[#777777]">
+                  <p className="text-xs text-[#635043]">
                     {v.propertyType} • {v.location}
                   </p>
                 </div>
@@ -267,7 +267,7 @@ export function AdminCrmSection({
                   <select
                     value={v.status}
                     onChange={(e) => updateSiteVisit({ id: v._id, body: { status: e.target.value } })}
-                    className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2.5 py-1.5 text-xs"
+                    className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2.5 py-1.5 text-xs"
                   >
                     {['Requested', 'Scheduled', 'In Progress', 'Completed', 'Cancelled'].map((s) => (
                       <option key={s} value={s}>
@@ -284,7 +284,7 @@ export function AdminCrmSection({
                           body: { assignedAgent: e.target.value || null },
                         })
                       }
-                      className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2.5 py-1.5 text-xs"
+                      className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2.5 py-1.5 text-xs"
                     >
                       <option value="">Assign Agent</option>
                       {agents.map((a: any) => (
@@ -304,22 +304,22 @@ export function AdminCrmSection({
       {tab === 'contacts' && (
         <div className="space-y-3">
           {contacts.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#777777]">No contact enquiries yet.</p>
+            <p className="py-10 text-center text-sm text-[#635043]">No contact enquiries yet.</p>
           ) : (
             contacts.map((c: any) => (
-              <div key={c._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 space-y-2">
+              <div key={c._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 space-y-2">
                 <div className="flex justify-between">
                   <div>
-                    <p className="text-xs text-[#242424]">{c.enquiryId}</p>
-                    <h4 className="font-semibold text-[#242424]">
+                    <p className="text-xs text-[#35251C]">{c.enquiryId}</p>
+                    <h4 className="font-semibold text-[#35251C]">
                       {c.name} ({c.email}) {c.phone ? `• ${c.phone}` : ''}
                     </h4>
-                    <p className="text-xs text-[#777777]">Subject: {c.subject}</p>
+                    <p className="text-xs text-[#635043]">Subject: {c.subject}</p>
                   </div>
                   <select
                     value={c.status}
                     onChange={(e) => updateContact({ id: c._id, body: { status: e.target.value } })}
-                    className="h-8 rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2 text-xs"
+                    className="h-8 rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2 text-xs"
                   >
                     {['New', 'Read', 'Replied', 'Closed'].map((s) => (
                       <option key={s} value={s}>
@@ -328,7 +328,7 @@ export function AdminCrmSection({
                     ))}
                   </select>
                 </div>
-                <p className="text-sm text-[#4A4A4A]">{c.message}</p>
+                <p className="text-sm text-[#4C3B31]">{c.message}</p>
               </div>
             ))
           )}

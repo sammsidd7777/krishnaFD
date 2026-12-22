@@ -1,8 +1,17 @@
-import { ArrowRight, ArrowUpRight, Download, MessageCircle, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  FileText,
+  MessageCircle,
+  ShieldCheck,
+} from 'lucide-react';
 import { Link } from 'react-router';
 import type { CarpetItem } from '../../../data/carpetCatalog';
 import type { CarpetRenderParams } from '../../../utils/perspectiveEngine';
 import { createWhatsAppLink } from '../../../config/businessContact';
+import { useAppDispatch } from '../../../store';
+import { openLeadPopup } from '../../../store/slices/uiSlice';
 
 interface SaveEnquireBarProps {
   hasRoom: boolean;
@@ -21,13 +30,15 @@ export function SaveEnquireBar({
   onDownloadPreview,
   isDownloading,
 }: SaveEnquireBarProps) {
-  const fitLabel = renderParams.fitMode === 'wall-to-wall' ? 'Wall-to-Wall Fit' : 'Area Rug Placement';
+  const dispatch = useAppDispatch();
+  const fitLabel =
+    renderParams.fitMode === 'wall-to-wall' ? 'Wall-to-Wall Fit' : 'Area Rug Placement';
   const variantLabel = `Finish ${selectedVariantIndex + 1} of ${selectedCarpet.images.length}`;
 
   const buildWhatsAppHref = () => {
     const lines = [
       'Hello Krishna Enterprises,',
-      `I previewed "${selectedCarpet.name}" (${selectedCarpet.spaceCategories[0]}) in the Room Carpet Visualizer.`,
+      `I previewed "${selectedCarpet.name}" (${selectedCarpet.spaceCategories[0]}) in the Room Visualizer.`,
       `Design variant: ${variantLabel}`,
       selectedCarpet.priceRange ? `Listed range: ${selectedCarpet.priceRange}` : '',
       `Preview setup: ${fitLabel}, Pattern scale ${renderParams.textureScale.toFixed(2)}x, Rotation ${renderParams.rotationDeg}°.`,
@@ -42,7 +53,7 @@ export function SaveEnquireBar({
   return (
     <section className="viz-save-bar" aria-label="Save preview and enquire">
       <div className="viz-save-bar__info">
-        <p className="eyebrow">Step 06 · Save &amp; Enquire</p>
+        <p className="eyebrow">Step 06 · Save &amp; Request Quote</p>
         <h3>{selectedCarpet.name}</h3>
         <p className="viz-save-bar__meta">
           <span>{selectedCarpet.spaceCategories.join(' · ')}</span>
@@ -51,13 +62,16 @@ export function SaveEnquireBar({
         </p>
         <p className="viz-save-bar__privacy">
           <ShieldCheck size={14} />
-          <span>Your room photo stays private on your device. Download the preview to share it yourself.</span>
+          <span>
+            Your room photo stays private on your device. Download your preview or request a
+            quotation directly.
+          </span>
         </p>
       </div>
 
       <div className="viz-save-bar__actions">
         <Link to="/collections" className="button viz-btn-outline">
-          Explore Carpet <ArrowRight size={15} />
+          Collections <ArrowRight size={15} />
         </Link>
         <button
           type="button"
@@ -68,7 +82,22 @@ export function SaveEnquireBar({
           <Download size={16} />
           {isDownloading ? 'Preparing PNG…' : 'Download Preview'}
         </button>
-
+        <button
+          type="button"
+          className="button viz-btn-outline"
+          onClick={() =>
+            dispatch(
+              openLeadPopup({
+                interestedProductName: `${selectedCarpet.name} (${variantLabel}, ${fitLabel})`,
+                interestedCategory: selectedCarpet.spaceCategories[0],
+                sourcePage: '/visualize',
+              })
+            )
+          }
+        >
+          <FileText size={16} />
+          Request Quotation
+        </button>
         <a
           className="button button--dark"
           href={buildWhatsAppHref()}
@@ -76,7 +105,7 @@ export function SaveEnquireBar({
           rel="noopener noreferrer"
         >
           <MessageCircle size={16} />
-          Enquire on WhatsApp
+          WhatsApp
           <ArrowUpRight size={15} />
         </a>
       </div>

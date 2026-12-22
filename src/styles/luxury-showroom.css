@@ -1,0 +1,438 @@
+/* ==========================================================================
+   KRISHNA ENTERPRISES — ULTRA-PREMIUM DIGITAL FLOORING SHOWROOM
+   Design System Palette: Deep Espresso #17130F | Rich Mocha #35251C
+   Champagne Gold #D6AD62 | Warm Ivory #F7F0E5 | Soft Beige #D8C5A5 | Muted Sage #92947A
+   ========================================================================== */
+
+:root {
+  --espresso: #17130F;
+  --mocha: #35251C;
+  --ivory: #F7F0E5;
+  --cream: #FAF5EC;
+  --charcoal: #35251C;
+  --deep-black: #17130F;
+  --gold: #D6AD62;
+  --beige: #D8C5A5;
+  --sage: #92947A;
+  --sage-ink: #5E604C;
+  --paper: #F7F0E5;
+  --paper-light: #FAF5EC;
+  --sand: #D8C5A5;
+  --taupe: #D6AD62;
+  --mushroom: #5E604C;
+  --ink: #35251C;
+  --muted-ink: #635043;
+  --hairline: rgba(53, 37, 28, 0.12);
+  --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.editorial-site {
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+}
+
+/* Luxury typographic refinements */
+.editorial-serif {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.editorial-eyebrow {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.editorial-rule {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Subtle horizontal architectural grain texture */
+.showroom-surface-dark {
+  background-color: #17130F;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(214, 173, 98, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(146, 148, 122, 0.07), transparent 68%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(247, 240, 229, 0.015) 0px,
+      rgba(247, 240, 229, 0.015) 1px,
+      transparent 1px,
+      transparent 80px
+    );
+}
+
+.showroom-surface-beige {
+  background-color: #EFE6D7;
+  background-image:
+    linear-gradient(180deg, rgba(250, 245, 236, 0.35), rgba(216, 197, 165, 0.28));
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Architectural editorial buttons */
+.luxury-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 28px;
+  background: #35251C;
+  border: 1px solid #35251C;
+  color: #F7F0E5;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-btn-primary:hover {
+  background: #D6AD62;
+  border-color: #D6AD62;
+  color: #17130F;
+}
+
+.luxury-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 28px;
+  background: #F7F0E5;
+  border: 1px solid #F7F0E5;
+  color: #17130F;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-btn-light:hover {
+  background: #D6AD62;
+  border-color: #D6AD62;
+  color: #17130F;
+}
+
+.luxury-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 28px;
+  background: rgba(23, 19, 15, 0.18);
+  border: 1px solid rgba(247, 240, 229, 0.58);
+  color: #F7F0E5;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-btn-outline-light:hover {
+  background: #F7F0E5;
+  border-color: #F7F0E5;
+  color: #17130F;
+}
+
+.luxury-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 24px;
+  background: transparent;
+  border: 1px solid rgba(53, 37, 28, 0.34);
+  color: #35251C;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-btn-outline-dark:hover {
+  background: #35251C;
+  border-color: #35251C;
+  color: #F7F0E5;
+}
+
+/* Override assistant launcher to harmonize with luxury dark/gold */
+.assistant-launcher {
+  border: 1px solid rgba(214, 173, 98, 0.65) !important;
+  border-radius: 999px !important;
+  background: #17130F !important;
+  color: #F7F0E5 !important;
+  font-size: 10px !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  min-height: 46px !important;
+  padding: 0 18px !important;
+}
+
+.assistant-launcher:hover {
+  background: #D6AD62 !important;
+  border-color: #D6AD62 !important;
+  color: #17130F !important;
+}
+
+.assistant-launcher svg {
+  color: #D6AD62 !important;
+}
+
+.assistant-launcher:hover svg {
+  color: #17130F !important;
+}
+
+/* Override Visualizer & Calculator pages to strictly honor the luxury palette */
+.editorial-site .viz-page {
+  background: #F7F0E5;
+  color: #35251C;
+}
+
+.editorial-site .viz-hero-band,
+.editorial-site .calculator-page-hero {
+  background:
+    radial-gradient(ellipse 65% 75% at 78% 45%, rgba(214, 173, 98, 0.14), transparent 68%),
+    linear-gradient(110deg, rgba(23, 19, 15, 0.74) 0%, rgba(23, 19, 15, 0.34) 55%, rgba(23, 19, 15, 0.46) 100%),
+    url('/demoImg/macro-oiled-parquet.jpg') center 52% / cover;
+  color: #F7F0E5;
+  min-height: 360px;
+  padding-block: clamp(112px, 14vh, 152px) clamp(52px, 7vh, 76px);
+  border-bottom: 1px solid rgba(214, 173, 98, 0.28);
+}
+
+.editorial-site .viz-hero-band h1,
+.editorial-site .calculator-page-hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  font-size: clamp(38px, 5.2vw, 68px);
+  line-height: 1.04;
+  color: #F7F0E5;
+}
+
+.editorial-site .viz-hero-band .eyebrow,
+.editorial-site .calculator-page-hero .eyebrow {
+  color: #D6AD62;
+  letter-spacing: 0.28em;
+}
+
+.editorial-site .viz-ai-disclosure {
+  background: #EFE6D7;
+  border-bottom: 1px solid rgba(53, 37, 28, 0.12);
+}
+
+.editorial-site .viz-ai-disclosure__inner > span {
+  border-color: rgba(214, 173, 98, 0.55);
+  color: #35251C;
+  background: #FAF5EC;
+}
+
+.editorial-site .viz-studio-section {
+  background: #F7F0E5;
+  padding-block: 48px 96px;
+}
+
+.editorial-site .viz-workspace-card,
+.editorial-site .viz-controls,
+.editorial-site .viz-collection-panel,
+.editorial-site .viz-save-bar,
+.editorial-site .viz-upload-zone {
+  background: #FAF5EC;
+  border-color: rgba(53, 37, 28, 0.14);
+  border-radius: 0;
+}
+
+.editorial-site .viz-save-bar {
+  background: #17130F;
+  color: #F7F0E5;
+  border-color: rgba(214, 173, 98, 0.35);
+}
+
+.editorial-site .viz-save-bar .eyebrow {
+  color: #D6AD62;
+}
+
+.editorial-site .viz-save-bar h3 {
+  color: #F7F0E5;
+  font-family: var(--serif);
+  font-size: 28px;
+}
+
+.editorial-site .viz-save-bar__meta,
+.editorial-site .viz-save-bar__privacy {
+  color: rgba(247, 240, 229, 0.72);
+}
+
+.editorial-site .viz-save-bar .viz-btn-outline {
+  border-color: rgba(247, 240, 229, 0.38);
+  color: #F7F0E5;
+  background: transparent;
+}
+
+.editorial-site .viz-save-bar .viz-btn-outline:hover:not(:disabled) {
+  border-color: #D6AD62;
+  color: #17130F;
+  background: #D6AD62;
+}
+
+.editorial-site .viz-save-bar .button--dark {
+  background: #D6AD62;
+  border-color: #D6AD62;
+  color: #17130F;
+}
+
+.editorial-site .viz-save-bar .button--dark:hover {
+  background: #F7F0E5;
+  border-color: #F7F0E5;
+  color: #17130F;
+}
+
+.editorial-site .viz-carpet-card.is-selected {
+  border-color: #D6AD62;
+  background: #F7F0E5;
+}
+
+.editorial-site .viz-honest-note {
+  background: #EFE6D7;
+  border: 1px solid rgba(53, 37, 28, 0.12);
+}
+
+/* Transformation Gallery luxury refinement */
+.editorial-site .transformation-gallery {
+  background: #F7F0E5;
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+.editorial-site .transformation-gallery__heading h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 56px);
+  letter-spacing: -0.025em;
+  color: #35251C;
+}
+
+.editorial-site .transformation-gallery__filters button {
+  border-color: rgba(53, 37, 28, 0.18);
+  color: #635043;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.editorial-site .transformation-gallery__filters button.is-active,
+.editorial-site .transformation-gallery__filters button:hover {
+  background: #35251C;
+  border-color: #35251C;
+  color: #F7F0E5;
+}
+
+.editorial-site .gallery-project.is-selected {
+  border-color: #D6AD62;
+  background: #FAF5EC;
+}
+
+.editorial-site .gallery-project__number {
+  color: #D6AD62;
+}
+
+/* Custom architectural scrollbar on horizontal rails */
+.luxury-h-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.luxury-h-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* Image reveal & subtle sheen */
+.luxury-media-frame {
+  position: relative;
+  overflow: hidden;
+  background: #D8C5A5;
+}
+
+.luxury-media-frame img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 500ms ease;
+}
+
+.luxury-media-frame:hover img {
+  transform: scale(1.045);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .luxury-media-frame img,
+  .luxury-btn-primary,
+  .luxury-btn-light,
+  .luxury-btn-outline-light,
+  .luxury-btn-outline-dark {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* Subtle luxury focus indicator */
+.editorial-site :focus-visible {
+  outline: 1.5px solid #D6AD62;
+  outline-offset: 2px;
+}
+
+/* Print styles for downloadable quotation summary */
+@media print {
+  header,
+  footer,
+  .floating-contact,
+  .floating-location,
+  .carpet-assistant,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #17130F !important;
+  }
+}

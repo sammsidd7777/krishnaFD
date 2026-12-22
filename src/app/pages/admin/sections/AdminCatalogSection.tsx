@@ -413,9 +413,9 @@ export function AdminCatalogSection({
         <>
           <form
             onSubmit={handleCreateCategory}
-            className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3"
+            className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3"
           >
-            <h3 className="text-base font-semibold text-[#242424]">Add Category</h3>
+            <h3 className="text-base font-semibold text-[#35251C]">Add Category</h3>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <input
                 type="text"
@@ -423,24 +423,24 @@ export function AdminCatalogSection({
                 placeholder="Category Name *"
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="number"
                 placeholder="Display Order"
                 value={catOrder}
                 onChange={(e) => setCatOrder(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="file"
                 accept="image/*"
                 onChange={(e) => setCatFile(e.target.files?.[0] || null)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs text-[#4A4A4A]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs text-[#4C3B31]"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-4 py-2 text-sm font-semibold text-[#242424]"
+                className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-4 py-2 text-sm font-semibold text-[#35251C]"
               >
                 Create Category
               </button>
@@ -450,17 +450,17 @@ export function AdminCatalogSection({
               placeholder="Description"
               value={catDesc}
               onChange={(e) => setCatDesc(e.target.value)}
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
           </form>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {categories.map((cat: any) => (
-              <div key={cat._id} className="rounded-xl border border-[#E8E6DF] bg-white p-4 space-y-2">
+              <div key={cat._id} className="rounded-xl border border-[#D8C5A5] bg-white p-4 space-y-2">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="font-semibold text-[#242424]">{cat.name}</h4>
-                    <p className="text-xs text-[#777777]">
+                    <h4 className="font-semibold text-[#35251C]">{cat.name}</h4>
+                    <p className="text-xs text-[#635043]">
                       Order: {cat.displayOrder} • {cat.productCount || 0} products
                     </p>
                   </div>
@@ -473,7 +473,7 @@ export function AdminCatalogSection({
                         updateCategory({ id: cat._id, body: fd });
                       }}
                       className={`rounded px-2 py-1 text-xs ${
-                        cat.isEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#F8F7F2] border border-[#E8E6DF] text-[#777777]'
+                        cat.isEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#F7F0E5] border border-[#D8C5A5] text-[#635043]'
                       }`}
                     >
                       {cat.isEnabled ? 'Enabled' : 'Disabled'}
@@ -491,7 +491,7 @@ export function AdminCatalogSection({
                     </button>
                   </div>
                 </div>
-                {cat.description && <p className="text-xs text-[#777777]">{cat.description}</p>}
+                {cat.description && <p className="text-xs text-[#635043]">{cat.description}</p>}
               </div>
             ))}
           </div>
@@ -502,9 +502,9 @@ export function AdminCatalogSection({
         <>
           <form
             onSubmit={handleCreateProduct}
-            className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3"
+            className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3"
           >
-            <h3 className="text-base font-semibold text-[#242424]">Add Showcase Product</h3>
+            <h3 className="text-base font-semibold text-[#35251C]">Add Showcase Product</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <input
                 type="text"
@@ -512,13 +512,13 @@ export function AdminCatalogSection({
                 placeholder="Product Name *"
                 value={prodName}
                 onChange={(e) => setProdName(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <select
                 required
                 value={prodCategory}
                 onChange={(e) => setProdCategory(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               >
                 <option value="">Select Category *</option>
                 {categories.map((c: any) => (
@@ -532,49 +532,49 @@ export function AdminCatalogSection({
                 placeholder="Brand"
                 value={prodBrand}
                 onChange={(e) => setProdBrand(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Material"
                 value={prodMaterial}
                 onChange={(e) => setProdMaterial(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Roll Width (e.g. 4m)"
                 value={prodRollWidth}
                 onChange={(e) => setProdRollWidth(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Thickness (comma-sep: 8mm, 10mm)"
                 value={prodThickness}
                 onChange={(e) => setProdThickness(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Color"
                 value={prodColor}
                 onChange={(e) => setProdColor(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Pattern"
                 value={prodPattern}
                 onChange={(e) => setProdPattern(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Texture"
                 value={prodTexture}
                 onChange={(e) => setProdTexture(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
 
@@ -584,63 +584,63 @@ export function AdminCatalogSection({
                 placeholder="SKU (e.g. KC-CT-002)"
                 value={prodSku}
                 onChange={(e) => setProdSku(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Subcategory"
                 value={prodSubcategory}
                 onChange={(e) => setProdSubcategory(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Installation Type"
                 value={prodInstallType}
                 onChange={(e) => setProdInstallType(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Width (e.g. 500 mm)"
                 value={prodWidth}
                 onChange={(e) => setProdWidth(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Length (e.g. 500 mm)"
                 value={prodLength}
                 onChange={(e) => setProdLength(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Tile Size / Backing"
                 value={prodTileSize}
                 onChange={(e) => setProdTileSize(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Backing"
                 value={prodBacking}
                 onChange={(e) => setProdBacking(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Features (comma-separated)"
                 value={prodFeatures}
                 onChange={(e) => setProdFeatures(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Applications (comma-separated)"
                 value={prodApplications}
                 onChange={(e) => setProdApplications(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
 
@@ -650,14 +650,14 @@ export function AdminCatalogSection({
                 placeholder="Short Description"
                 value={prodShortDesc}
                 onChange={(e) => setProdShortDesc(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="SEO Title"
                 value={prodSeoTitle}
                 onChange={(e) => setProdSeoTitle(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
 
@@ -667,7 +667,7 @@ export function AdminCatalogSection({
                 placeholder="Available Sizes (comma-separated)"
                 value={prodSizes}
                 onChange={(e) => setProdSizes(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="file"
@@ -675,7 +675,7 @@ export function AdminCatalogSection({
                 required
                 accept="image/*"
                 onChange={(e) => setProdFiles(e.target.files)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs text-[#4A4A4A]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs text-[#4C3B31]"
               />
             </div>
 
@@ -685,16 +685,16 @@ export function AdminCatalogSection({
               placeholder="Product Description *"
               value={prodDesc}
               onChange={(e) => setProdDesc(e.target.value)}
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#777777]">Dynamic Specifications</span>
+                <span className="text-xs text-[#635043]">Dynamic Specifications</span>
                 <button
                   type="button"
                   onClick={() => setProdSpecs((s) => [...s, { label: '', value: '', unit: '' }])}
-                  className="inline-flex items-center gap-1 text-xs text-[#242424]"
+                  className="inline-flex items-center gap-1 text-xs text-[#35251C]"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Spec
                 </button>
@@ -710,7 +710,7 @@ export function AdminCatalogSection({
                         prev.map((x, i) => (i === idx ? { ...x, label: e.target.value } : x))
                       )
                     }
-                    className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2 py-1 text-xs"
+                    className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2 py-1 text-xs"
                   />
                   <input
                     type="text"
@@ -721,7 +721,7 @@ export function AdminCatalogSection({
                         prev.map((x, i) => (i === idx ? { ...x, value: e.target.value } : x))
                       )
                     }
-                    className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2 py-1 text-xs"
+                    className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2 py-1 text-xs"
                   />
                   <input
                     type="text"
@@ -732,14 +732,14 @@ export function AdminCatalogSection({
                         prev.map((x, i) => (i === idx ? { ...x, unit: e.target.value } : x))
                       )
                     }
-                    className="rounded border border-[#E8E6DF] bg-[#F8F7F2] px-2 py-1 text-xs"
+                    className="rounded border border-[#D8C5A5] bg-[#F7F0E5] px-2 py-1 text-xs"
                   />
                 </div>
               ))}
             </div>
 
             <div className="flex items-center justify-between">
-              <label className="flex items-center gap-2 text-xs text-[#4A4A4A]">
+              <label className="flex items-center gap-2 text-xs text-[#4C3B31]">
                 <input
                   type="checkbox"
                   checked={prodFeatured}
@@ -749,7 +749,7 @@ export function AdminCatalogSection({
               </label>
               <button
                 type="submit"
-                className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]"
+                className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]"
               >
                 Save Product
               </button>
@@ -757,21 +757,21 @@ export function AdminCatalogSection({
           </form>
 
           {/* Search & Filter Bar */}
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E8E6DF] bg-white p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#D8C5A5] bg-white p-4">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#777777]" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#635043]" />
               <input
                 type="text"
                 placeholder="Search products by name, SKU, material..."
                 value={prodSearch}
                 onChange={(e) => setProdSearch(e.target.value)}
-                className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] pl-9 pr-3 py-2 text-sm text-[#242424]"
+                className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] pl-9 pr-3 py-2 text-sm text-[#35251C]"
               />
             </div>
             <select
               value={prodFilterCat}
               onChange={(e) => setProdFilterCat(e.target.value)}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             >
               <option value="">All Categories ({products.length})</option>
               {categories.map((c: any) => (
@@ -783,30 +783,30 @@ export function AdminCatalogSection({
             <select
               value={prodFilterStatus}
               onChange={(e) => setProdFilterStatus(e.target.value as any)}
-              className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             >
               <option value="all">All Status</option>
               <option value="published">Active / Published</option>
               <option value="draft">Inactive / Draft</option>
             </select>
-            <span className="text-xs text-[#777777]">
+            <span className="text-xs text-[#635043]">
               Showing {filteredProducts.length} of {products.length}
             </span>
           </div>
 
           {/* Edit Product Modal */}
           {editingProduct && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F8F7F2] p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F7F0E5] p-4 overflow-y-auto">
               <form
                 onSubmit={handleSaveEditProduct}
-                className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E8E6DF] bg-white p-6 space-y-4"
+                className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#D8C5A5] bg-white p-6 space-y-4"
               >
-                <div className="flex items-center justify-between border-b border-[#E8E6DF] pb-3">
-                  <h3 className="text-lg font-semibold text-[#242424]">Edit Product: {editingProduct.name}</h3>
+                <div className="flex items-center justify-between border-b border-[#D8C5A5] pb-3">
+                  <h3 className="text-lg font-semibold text-[#35251C]">Edit Product: {editingProduct.name}</h3>
                   <button
                     type="button"
                     onClick={() => setEditingProduct(null)}
-                    className="text-[#777777] hover:text-[#242424]"
+                    className="text-[#635043] hover:text-[#35251C]"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -819,20 +819,20 @@ export function AdminCatalogSection({
                     placeholder="Product Name *"
                     value={editingProduct.name}
                     onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="SKU"
                     value={editingProduct.sku}
                     onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <select
                     required
                     value={editingProduct.category}
                     onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   >
                     <option value="">Select Category *</option>
                     {categories.map((c: any) => (
@@ -846,77 +846,77 @@ export function AdminCatalogSection({
                     placeholder="Subcategory"
                     value={editingProduct.subcategory}
                     onChange={(e) => setEditingProduct({ ...editingProduct, subcategory: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Material"
                     value={editingProduct.material}
                     onChange={(e) => setEditingProduct({ ...editingProduct, material: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Color"
                     value={editingProduct.color}
                     onChange={(e) => setEditingProduct({ ...editingProduct, color: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Thickness"
                     value={editingProduct.thickness}
                     onChange={(e) => setEditingProduct({ ...editingProduct, thickness: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Width"
                     value={editingProduct.width}
                     onChange={(e) => setEditingProduct({ ...editingProduct, width: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Length"
                     value={editingProduct.length}
                     onChange={(e) => setEditingProduct({ ...editingProduct, length: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Roll Width"
                     value={editingProduct.rollWidth}
                     onChange={(e) => setEditingProduct({ ...editingProduct, rollWidth: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Tile Size"
                     value={editingProduct.tileSize}
                     onChange={(e) => setEditingProduct({ ...editingProduct, tileSize: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Backing"
                     value={editingProduct.backing}
                     onChange={(e) => setEditingProduct({ ...editingProduct, backing: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Installation Type"
                     value={editingProduct.installationType}
                     onChange={(e) => setEditingProduct({ ...editingProduct, installationType: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Features (comma-sep)"
                     value={editingProduct.features}
                     onChange={(e) => setEditingProduct({ ...editingProduct, features: e.target.value })}
-                    className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424] md:col-span-2"
+                    className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C] md:col-span-2"
                   />
                 </div>
 
@@ -925,14 +925,14 @@ export function AdminCatalogSection({
                   placeholder="Applications (comma-sep)"
                   value={editingProduct.applications}
                   onChange={(e) => setEditingProduct({ ...editingProduct, applications: e.target.value })}
-                  className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                  className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                 />
                 <input
                   type="text"
                   placeholder="Short Description"
                   value={editingProduct.shortDescription}
                   onChange={(e) => setEditingProduct({ ...editingProduct, shortDescription: e.target.value })}
-                  className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                  className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                 />
                 <textarea
                   rows={3}
@@ -940,16 +940,16 @@ export function AdminCatalogSection({
                   placeholder="Detailed Description *"
                   value={editingProduct.description}
                   onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
-                  className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                  className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                 />
 
                 {/* Image Management */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#4A4A4A]">
+                    <span className="text-xs font-medium text-[#4C3B31]">
                       Product Images ({editImages.length})
                     </span>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#F8F7F2] border border-[#E8E6DF] px-2.5 py-1 text-xs text-[#242424] hover:bg-white/20">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#F7F0E5] border border-[#D8C5A5] px-2.5 py-1 text-xs text-[#35251C] hover:bg-white/20">
                       <Upload className="h-3.5 w-3.5" /> Add More Images
                       <input
                         type="file"
@@ -961,20 +961,20 @@ export function AdminCatalogSection({
                     </label>
                   </div>
                   {editNewFiles && editNewFiles.length > 0 && (
-                    <p className="text-xs text-[#242424]">
+                    <p className="text-xs text-[#35251C]">
                       {editNewFiles.length} new image(s) queued for upload on save.
                     </p>
                   )}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {editImages.map((imgUrl, idx) => (
-                      <div key={idx} className="relative rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] p-1.5">
+                      <div key={idx} className="relative rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] p-1.5">
                         <img
                           src={imgUrl}
                           alt={`Product ${idx + 1}`}
                           className="h-24 w-full rounded object-cover"
                         />
                         <div className="mt-1.5 flex items-center justify-between gap-1 text-[11px]">
-                          <label className="cursor-pointer rounded bg-[#F8F7F2] border border-[#E8E6DF] px-2 py-0.5 text-[#242424] hover:bg-white/20">
+                          <label className="cursor-pointer rounded bg-[#F7F0E5] border border-[#D8C5A5] px-2 py-0.5 text-[#35251C] hover:bg-white/20">
                             Replace
                             <input
                               type="file"
@@ -999,8 +999,8 @@ export function AdminCatalogSection({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E8E6DF]">
-                  <div className="flex items-center gap-4 text-xs text-[#4A4A4A]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D8C5A5]">
+                  <div className="flex items-center gap-4 text-xs text-[#4C3B31]">
                     <label className="flex items-center gap-2">
                       <input
                         type="checkbox"
@@ -1026,13 +1026,13 @@ export function AdminCatalogSection({
                     <button
                       type="button"
                       onClick={() => setEditingProduct(null)}
-                      className="rounded-lg border border-[#E8E6DF] px-4 py-2 text-xs text-[#4A4A4A]"
+                      className="rounded-lg border border-[#D8C5A5] px-4 py-2 text-xs text-[#4C3B31]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-xs font-semibold text-[#242424]"
+                      className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-xs font-semibold text-[#35251C]"
                     >
                       Save Changes
                     </button>
@@ -1046,7 +1046,7 @@ export function AdminCatalogSection({
             {filteredProducts.map((p: any) => (
               <div
                 key={p._id}
-                className="rounded-xl border border-[#E8E6DF] bg-white p-4 space-y-3"
+                className="rounded-xl border border-[#D8C5A5] bg-white p-4 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
@@ -1054,19 +1054,19 @@ export function AdminCatalogSection({
                       <img
                         src={p.images[0]}
                         alt={p.name}
-                        className="h-14 w-14 rounded-lg object-cover border border-[#E8E6DF]"
+                        className="h-14 w-14 rounded-lg object-cover border border-[#D8C5A5]"
                       />
                     )}
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-medium text-[#242424]">{p.name}</h4>
+                        <h4 className="font-medium text-[#35251C]">{p.name}</h4>
                         {p.sku && (
-                          <span className="rounded bg-[#F8F7F2] border border-[#E8E6DF] px-1.5 py-0.5 text-[10px] font-mono text-[#242424]">
+                          <span className="rounded bg-[#F7F0E5] border border-[#D8C5A5] px-1.5 py-0.5 text-[10px] font-mono text-[#35251C]">
                             {p.sku}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#777777]">
+                      <p className="text-xs text-[#635043]">
                         {p.category?.name} • {p.images?.length || 0} images • {p.viewCount || 0} views •{' '}
                         {p.enquiryCount || 0} enquiries
                       </p>
@@ -1076,14 +1076,14 @@ export function AdminCatalogSection({
                     <button
                       type="button"
                       onClick={() => setViewingSpecsId((id) => (id === p._id ? null : p._id))}
-                      className="inline-flex items-center gap-1 rounded bg-[#F8F7F2] border border-[#E8E6DF] px-2.5 py-1 text-xs text-[#242424] hover:bg-white/20"
+                      className="inline-flex items-center gap-1 rounded bg-[#F7F0E5] border border-[#D8C5A5] px-2.5 py-1 text-xs text-[#35251C] hover:bg-white/20"
                     >
                       <Eye className="h-3.5 w-3.5" /> Specs
                     </button>
                     <button
                       type="button"
                       onClick={() => openEditProduct(p)}
-                      className="inline-flex items-center gap-1 rounded bg-[#F8F7F2] border border-[#E8E6DF] px-2.5 py-1 text-xs text-[#242424] hover:bg-white/20"
+                      className="inline-flex items-center gap-1 rounded bg-[#F7F0E5] border border-[#D8C5A5] px-2.5 py-1 text-xs text-[#35251C] hover:bg-white/20"
                     >
                       <Pencil className="h-3.5 w-3.5" /> Edit
                     </button>
@@ -1095,7 +1095,7 @@ export function AdminCatalogSection({
                         updateProduct({ id: p._id, body: fd });
                       }}
                       className={`rounded px-2.5 py-1 text-xs ${
-                        p.isFeatured ? 'bg-[#F8D65C] hover:bg-[#E9BD38] text-[#242424]' : 'bg-[#F8F7F2] border border-[#E8E6DF] text-[#4A4A4A]'
+                        p.isFeatured ? 'bg-[#D6AD62] hover:bg-[#6B5630] text-[#35251C]' : 'bg-[#F7F0E5] border border-[#D8C5A5] text-[#4C3B31]'
                       }`}
                     >
                       {p.isFeatured ? 'Featured' : 'Standard'}
@@ -1108,7 +1108,7 @@ export function AdminCatalogSection({
                         updateProduct({ id: p._id, body: fd });
                       }}
                       className={`rounded px-2.5 py-1 text-xs ${
-                        p.isPublished ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#F8F7F2] border border-[#E8E6DF] text-[#777777]'
+                        p.isPublished ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#F7F0E5] border border-[#D8C5A5] text-[#635043]'
                       }`}
                     >
                       {p.isPublished ? 'Active' : 'Inactive'}
@@ -1124,35 +1124,35 @@ export function AdminCatalogSection({
                 </div>
 
                 {viewingSpecsId === p._id && (
-                  <div className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] p-3 text-xs text-[#4A4A4A] grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <div className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] p-3 text-xs text-[#4C3B31] grid grid-cols-2 md:grid-cols-4 gap-2">
                     {p.material && (
                       <div>
-                        <span className="text-[#777777]">Material:</span> {p.material}
+                        <span className="text-[#635043]">Material:</span> {p.material}
                       </div>
                     )}
                     {p.color && (
                       <div>
-                        <span className="text-[#777777]">Colour:</span> {p.color}
+                        <span className="text-[#635043]">Colour:</span> {p.color}
                       </div>
                     )}
                     {p.thickness?.length > 0 && (
                       <div>
-                        <span className="text-[#777777]">Thickness:</span> {p.thickness.join(', ')}
+                        <span className="text-[#635043]">Thickness:</span> {p.thickness.join(', ')}
                       </div>
                     )}
                     {p.backing && (
                       <div>
-                        <span className="text-[#777777]">Backing:</span> {p.backing}
+                        <span className="text-[#635043]">Backing:</span> {p.backing}
                       </div>
                     )}
                     {p.installationType && (
                       <div>
-                        <span className="text-[#777777]">Installation:</span> {p.installationType}
+                        <span className="text-[#635043]">Installation:</span> {p.installationType}
                       </div>
                     )}
                     {(p.specifications || []).map((s: any, idx: number) => (
                       <div key={idx}>
-                        <span className="text-[#777777]">{s.label}:</span> {s.value} {s.unit}
+                        <span className="text-[#635043]">{s.label}:</span> {s.value} {s.unit}
                       </div>
                     ))}
                   </div>
@@ -1167,9 +1167,9 @@ export function AdminCatalogSection({
         <>
           <form
             onSubmit={handleCreateBeforeAfter}
-            className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3"
+            className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3"
           >
-            <h3 className="text-base font-semibold text-[#242424]">Add Before & After Transformation</h3>
+            <h3 className="text-base font-semibold text-[#35251C]">Add Before & After Transformation</h3>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <input
                 type="text"
@@ -1177,28 +1177,28 @@ export function AdminCatalogSection({
                 placeholder="Project Title *"
                 value={baTitle}
                 onChange={(e) => setBaTitle(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Categories (Residential, Commercial, Office, Hotel)"
                 value={baCats}
                 onChange={(e) => setBaCats(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Location (optional)"
                 value={baLoc}
                 onChange={(e) => setBaLoc(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Carpet / Flooring Type"
                 value={baCarpetType}
                 onChange={(e) => setBaCarpetType(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
             <textarea
@@ -1207,33 +1207,33 @@ export function AdminCatalogSection({
               placeholder="Description *"
               value={baDesc}
               onChange={(e) => setBaDesc(e.target.value)}
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <label className="text-xs text-[#777777]">
+              <label className="text-xs text-[#635043]">
                 Before Image *
                 <input
                   type="file"
                   required
                   accept="image/*"
                   onChange={(e) => setBaBefore(e.target.files?.[0] || null)}
-                  className="mt-1 block w-full rounded border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs"
+                  className="mt-1 block w-full rounded border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs"
                 />
               </label>
-              <label className="text-xs text-[#777777]">
+              <label className="text-xs text-[#635043]">
                 After Image *
                 <input
                   type="file"
                   required
                   accept="image/*"
                   onChange={(e) => setBaAfter(e.target.files?.[0] || null)}
-                  className="mt-1 block w-full rounded border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs"
+                  className="mt-1 block w-full rounded border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs"
                 />
               </label>
             </div>
             <button
               type="submit"
-              className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]"
+              className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]"
             >
               Add Transformation
             </button>
@@ -1253,28 +1253,28 @@ export function AdminCatalogSection({
                     placeholder="Title *"
                     value={editingBa.title}
                     onChange={(e) => setEditingBa({ ...editingBa, title: e.target.value })}
-                    className="rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Categories (comma-sep)"
                     value={editingBa.categories}
                     onChange={(e) => setEditingBa({ ...editingBa, categories: e.target.value })}
-                    className="rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Location"
                     value={editingBa.location}
                     onChange={(e) => setEditingBa({ ...editingBa, location: e.target.value })}
-                    className="rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                   <input
                     type="text"
                     placeholder="Carpet / Flooring Type"
                     value={editingBa.carpetType || ''}
                     onChange={(e) => setEditingBa({ ...editingBa, carpetType: e.target.value })}
-                    className="rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                    className="rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                   />
                 </div>
                 <textarea
@@ -1282,16 +1282,16 @@ export function AdminCatalogSection({
                   rows={3}
                   value={editingBa.description}
                   onChange={(e) => setEditingBa({ ...editingBa, description: e.target.value })}
-                  className="w-full rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                  className="w-full rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
                 />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#777777]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#635043]">
                   <label>
                     Replace Before Image (optional)
                     <input
                       type="file"
                       accept="image/*"
                       onChange={(e) => setEditBaBefore(e.target.files?.[0] || null)}
-                      className="mt-1 block w-full rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5"
+                      className="mt-1 block w-full rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5"
                     />
                   </label>
                   <label>
@@ -1300,12 +1300,12 @@ export function AdminCatalogSection({
                       type="file"
                       accept="image/*"
                       onChange={(e) => setEditBaAfter(e.target.files?.[0] || null)}
-                      className="mt-1 block w-full rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5"
+                      className="mt-1 block w-full rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5"
                     />
                   </label>
                 </div>
                 <div className="flex items-center justify-between pt-2">
-                  <label className="flex items-center gap-2 text-xs text-[#242424]">
+                  <label className="flex items-center gap-2 text-xs text-[#35251C]">
                     <input
                       type="checkbox"
                       checked={editingBa.isPublished}
@@ -1317,13 +1317,13 @@ export function AdminCatalogSection({
                     <button
                       type="button"
                       onClick={() => setEditingBa(null)}
-                      className="rounded-full border border-[#E8E6DF] px-4 py-2 text-xs text-[#777777]"
+                      className="rounded-full border border-[#D8C5A5] px-4 py-2 text-xs text-[#635043]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="rounded-full bg-[#F8D65C] px-5 py-2 text-xs font-semibold text-[#242424] hover:bg-[#E9BD38]"
+                      className="rounded-full bg-[#D6AD62] px-5 py-2 text-xs font-semibold text-[#35251C] hover:bg-[#6B5630]"
                     >
                       Save Changes
                     </button>
@@ -1345,7 +1345,7 @@ export function AdminCatalogSection({
               {beforeAfters.map((item: any) => (
                 <div
                   key={item._id}
-                  className="rounded-2xl border border-[#E8E6DF] bg-white p-5 space-y-4 shadow-sm"
+                  className="rounded-2xl border border-[#D8C5A5] bg-white p-5 space-y-4 shadow-sm"
                 >
                   <BeforeAfterSlider
                     beforeImage={item.beforeImage}
@@ -1357,13 +1357,13 @@ export function AdminCatalogSection({
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="font-semibold text-[#242424]">{item.title}</h4>
+                        <h4 className="font-semibold text-[#35251C]">{item.title}</h4>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
                           {(item.categories || []).map((cat: string, idx: number) => (
                             <StatusBadge key={idx} label={cat} tone="accent" />
                           ))}
                           {item.location && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-[#777777]">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-[#635043]">
                               <MapPin className="h-3 w-3" /> {item.location}
                             </span>
                           )}
@@ -1380,7 +1380,7 @@ export function AdminCatalogSection({
                           className={`rounded-full px-3 py-1 text-[11px] font-medium border ${
                             item.isPublished
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-[#F8F7F2] text-[#777777] border-[#E8E6DF]'
+                              : 'bg-[#F7F0E5] text-[#635043] border-[#D8C5A5]'
                           }`}
                         >
                           {item.isPublished ? 'Active' : 'Inactive'}
@@ -1400,7 +1400,7 @@ export function AdminCatalogSection({
                               isPublished: item.isPublished !== false,
                             })
                           }
-                          className="rounded-full border border-[#E8E6DF] bg-[#F8F7F2] p-1.5 text-[#242424] hover:border-[#E9BD38]"
+                          className="rounded-full border border-[#D8C5A5] bg-[#F7F0E5] p-1.5 text-[#35251C] hover:border-[#6B5630]"
                           title="Edit"
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -1416,10 +1416,10 @@ export function AdminCatalogSection({
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#777777] line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#635043] line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
-                    <div className="flex items-center justify-between text-[11px] text-[#777777] pt-1 border-t border-[#E8E6DF]">
+                    <div className="flex items-center justify-between text-[11px] text-[#635043] pt-1 border-t border-[#D8C5A5]">
                       <span>{item.carpetType || 'Custom Installation'}</span>
                       <span>
                         {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}
@@ -1437,9 +1437,9 @@ export function AdminCatalogSection({
         <>
           <form
             onSubmit={handleCreateProject}
-            className="rounded-xl border border-[#E8E6DF] bg-white p-5 space-y-3"
+            className="rounded-xl border border-[#D8C5A5] bg-white p-5 space-y-3"
           >
-            <h3 className="text-base font-semibold text-[#242424]">Add Completed Project</h3>
+            <h3 className="text-base font-semibold text-[#35251C]">Add Completed Project</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <input
                 type="text"
@@ -1447,7 +1447,7 @@ export function AdminCatalogSection({
                 placeholder="Project Title *"
                 value={projTitle}
                 onChange={(e) => setProjTitle(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
@@ -1455,12 +1455,12 @@ export function AdminCatalogSection({
                 placeholder="Project Category *"
                 value={projCat}
                 onChange={(e) => setProjCat(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <select
                 value={projClientType}
                 onChange={(e) => setProjClientType(e.target.value as 'Residential' | 'Commercial')}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               >
                 <option value="Commercial">Commercial</option>
                 <option value="Residential">Residential</option>
@@ -1471,21 +1471,21 @@ export function AdminCatalogSection({
                 placeholder="Location *"
                 value={projLoc}
                 onChange={(e) => setProjLoc(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="text"
                 placeholder="Carpet / Flooring Type"
                 value={projFloorType}
                 onChange={(e) => setProjFloorType(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
               <input
                 type="date"
                 required
                 value={projDate}
                 onChange={(e) => setProjDate(e.target.value)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
               />
             </div>
             <textarea
@@ -1494,7 +1494,7 @@ export function AdminCatalogSection({
               placeholder="Project Description *"
               value={projDesc}
               onChange={(e) => setProjDesc(e.target.value)}
-              className="w-full rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-2 text-sm text-[#242424]"
+              className="w-full rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-2 text-sm text-[#35251C]"
             />
             <div className="flex items-center justify-between gap-3">
               <input
@@ -1502,11 +1502,11 @@ export function AdminCatalogSection({
                 multiple
                 accept="image/*"
                 onChange={(e) => setProjFiles(e.target.files)}
-                className="rounded-lg border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-xs text-[#4A4A4A]"
+                className="rounded-lg border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-xs text-[#4C3B31]"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#F8D65C] hover:bg-[#E9BD38] px-5 py-2 text-sm font-semibold text-[#242424]"
+                className="rounded-lg bg-[#D6AD62] hover:bg-[#6B5630] px-5 py-2 text-sm font-semibold text-[#35251C]"
               >
                 Save Project
               </button>
@@ -1517,11 +1517,11 @@ export function AdminCatalogSection({
             {projects.map((proj: any) => (
               <div
                 key={proj._id}
-                className="flex items-center justify-between rounded-xl border border-[#E8E6DF] bg-white p-4"
+                className="flex items-center justify-between rounded-xl border border-[#D8C5A5] bg-white p-4"
               >
                 <div>
-                  <h4 className="font-medium text-[#242424]">{proj.title}</h4>
-                  <p className="text-xs text-[#777777]">
+                  <h4 className="font-medium text-[#35251C]">{proj.title}</h4>
+                  <p className="text-xs text-[#635043]">
                     {proj.clientType} • {proj.location} • {proj.category}
                   </p>
                 </div>
@@ -1533,7 +1533,7 @@ export function AdminCatalogSection({
                       fd.append('isPublished', String(!proj.isPublished));
                       updateProject({ id: proj._id, body: fd });
                     }}
-                    className="rounded bg-[#F8F7F2] border border-[#E8E6DF] px-2.5 py-1 text-xs"
+                    className="rounded bg-[#F7F0E5] border border-[#D8C5A5] px-2.5 py-1 text-xs"
                   >
                     {proj.isPublished ? 'Published' : 'Draft'}
                   </button>
