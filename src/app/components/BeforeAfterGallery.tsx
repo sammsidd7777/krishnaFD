@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   beforeAfterCategories,
   beforeAfterProjects,
@@ -9,17 +9,22 @@ import {
 } from '../../data/beforeAfterProjects';
 import { useGetPublicBeforeAfterQuery } from '../../store/api/baseApi';
 import { createWhatsAppLink } from '../../config/businessContact';
+import { SectionHeading } from './design-system/LuxuryUI';
+import { LUXURY_EASE } from './motion/LuxuryMotion';
 
-const categories: Array<'All projects' | BeforeAfterCategory> = ['All projects', ...beforeAfterCategories];
+const categories: Array<'All projects' | BeforeAfterCategory> = [
+  'All projects',
+  ...beforeAfterCategories,
+];
 
 function getWhatsAppHref(project: BeforeAfterProject) {
   const message = [
     project.isDemo
-      ? 'Hello, I saw a sample gallery visual and would like to enquire about carpet installation.'
-      : `Hello, I'm interested in a carpet installation similar to "${project.title}".`,
+      ? 'Hello Krishna Enterprises, I saw a sample gallery visual and would like to enquire about carpet installation.'
+      : `Hello Krishna Enterprises, I am interested in an installation similar to "${project.title}".`,
     `Category: ${project.categories.join(', ')}.`,
     project.location ? `Location: ${project.location}.` : '',
-    project.carpetType ? `Carpet type: ${project.carpetType}.` : '',
+    project.carpetType ? `Material: ${project.carpetType}.` : '',
     'Please contact me to discuss a consultation.',
   ]
     .filter(Boolean)
@@ -29,6 +34,7 @@ function getWhatsAppHref(project: BeforeAfterProject) {
 }
 
 export function BeforeAfterGallery() {
+  const reduceMotion = useReducedMotion();
   const { data: apiBeforeAfterRes } = useGetPublicBeforeAfterQuery();
   const sourceProjects: BeforeAfterProject[] = useMemo(() => {
     const apiList = apiBeforeAfterRes?.data;
@@ -36,7 +42,9 @@ export function BeforeAfterGallery() {
       return apiList.map((item: any) => ({
         id: item._id,
         title: item.title,
-        categories: (item.categories?.length ? item.categories : ['Residential']) as BeforeAfterCategory[],
+        categories: (item.categories?.length
+          ? item.categories
+          : ['Residential']) as BeforeAfterCategory[],
         description: item.description,
         location: item.location || undefined,
         carpetType: item.carpetType || undefined,
@@ -49,7 +57,7 @@ export function BeforeAfterGallery() {
 
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>('All projects');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(
-    sourceProjects[0]?.id ?? null,
+    sourceProjects[0]?.id ?? null
   );
   const [position, setPosition] = useState(50);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -60,8 +68,9 @@ export function BeforeAfterGallery() {
       activeCategory === 'All projects'
         ? sourceProjects
         : sourceProjects.filter((project) => project.categories.includes(activeCategory)),
-    [activeCategory, sourceProjects],
+    [activeCategory, sourceProjects]
   );
+
   const activeProject =
     filteredProjects.find((project) => project.id === activeProjectId) ?? filteredProjects[0] ?? null;
 
@@ -102,44 +111,58 @@ export function BeforeAfterGallery() {
     }
   };
 
-  return (
-    <section className="section transformation-gallery" id="transformations" aria-labelledby="gallery-title">
-      <div className="section-shell">
-        <motion.div
-          className="transformation-gallery__heading"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-        >
-          <p className="eyebrow">Our work / real transformations</p>
-          <h2 id="gallery-title">From Empty Spaces to Beautiful Floors</h2>
-          <p>
-            Explore how our professional carpet installation transforms residential and commercial
-            spaces into comfortable, elegant environments.
-          </p>
-        </motion.div>
+  const allDemo =
+    sourceProjects.length > 0 && sourceProjects.every((project) => Boolean(project.isDemo));
 
-        <div className="transformation-gallery__filters" role="group" aria-label="Filter projects by category">
-          {categories.map((category) => (
-            <button
-              className={activeCategory === category ? 'is-active' : ''}
-              type="button"
-              key={category}
-              onClick={() => chooseCategory(category)}
-              aria-pressed={activeCategory === category}
-            >
-              {category}
-            </button>
-          ))}
+  return (
+    <section
+      className="py-24 sm:py-32 bg-[#F7F0E5]"
+      id="transformations"
+      aria-labelledby="gallery-title"
+    >
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <SectionHeading
+            eyebrow={allDemo ? 'Illustrative Surface Preview' : 'Before & After Transformations'}
+            title={allDemo ? 'Flooring Concepts & Studies' : 'Real Spaces, Reimagined'}
+            description={
+              allDemo
+                ? 'Illustrative demonstration visuals previewing flooring categories. Actual client before-and-after photography will appear here once uploaded.'
+                : 'Inspect how considered flooring transforms interiors. Where pre-installation photographs are unavailable, we note it transparently.'
+            }
+          />
+
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter transformations by category"
+          >
+            {categories.map((category) => (
+              <button
+                type="button"
+                key={category}
+                onClick={() => chooseCategory(category)}
+                aria-pressed={activeCategory === category}
+                className={`px-3.5 py-2 border text-[9.5px] font-semibold uppercase tracking-[0.2em] transition cursor-pointer ${
+                  activeCategory === category
+                    ? 'border-[#35251C] bg-[#35251C] text-[#F7F0E5]'
+                    : 'border-[#35251C]/18 bg-transparent text-[#635043] hover:border-[#D6AD62] hover:text-[#35251C]'
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
         {activeProject ? (
-          <>
-            <div className="comparison-frame">
+          <div className="space-y-6">
+            {/* Comparison Stage */}
+            <div className="relative border border-[#D8C5A5] bg-[#17130F] overflow-hidden">
               <div
-                className="comparison-slider"
                 ref={sliderRef}
+                data-cursor="DRAG"
+                className="relative aspect-[16/9] min-h-[300px] max-h-[620px] w-full select-none touch-none cursor-ew-resize"
                 onPointerDown={(event) => {
                   dragging.current = true;
                   event.currentTarget.setPointerCapture(event.pointerId);
@@ -164,133 +187,165 @@ export function BeforeAfterGallery() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(position)}
-                aria-valuetext={`Before image shown to ${Math.round(position)} percent`}
               >
                 <motion.img
                   key={`${activeProject.id}-after`}
-                  className="comparison-slider__after"
                   src={activeProject.afterImage}
-                  alt={`Completed carpet installation: ${activeProject.title}`}
+                  alt={`Completed installation: ${activeProject.title}`}
                   draggable={false}
                   loading="lazy"
-                  decoding="async"
-                  initial={{ opacity: 0.75, scale: 1.01 }}
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0.72, scale: 1.015 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.4, ease: LUXURY_EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
+
                 <div
-                  className="comparison-slider__before"
+                  className="absolute inset-0 overflow-hidden"
                   style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
                   aria-hidden="true"
                 >
                   {activeProject.beforeImage ? (
-                    <motion.img
-                      key={`${activeProject.id}-before`}
+                    <img
                       src={activeProject.beforeImage}
                       alt=""
                       draggable={false}
                       loading="lazy"
-                      decoding="async"
-                      initial={{ opacity: 0.75, scale: 1.01 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.35 }}
+                      className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div
-                      className="comparison-slider__placeholder"
-                      style={{ width: `${position}%` }}
-                    >
-                      <span className="comparison-slider__placeholder-mark" aria-hidden="true">K</span>
-                      <strong>{activeProject.beforeNote ?? 'Before photo unavailable'}</strong>
-                      <span>Only verified project photographs are shown.</span>
+                    <div className="h-full w-full bg-[#35251C] flex items-center px-8 sm:px-14">
+                      <div className="max-w-xs space-y-2 border-l border-[#D6AD62] pl-5 text-[#F7F0E5]">
+                        <p className="text-[9px] uppercase tracking-[0.26em] text-[#D6AD62]">
+                          Archive Note
+                        </p>
+                        <p
+                          className="text-2xl font-normal"
+                          style={{ fontFamily: 'var(--serif)' }}
+                        >
+                          {activeProject.beforeNote ?? 'Before photo unavailable'}
+                        </p>
+                        <p className="text-[11px] text-[#F7F0E5]/65 font-light leading-relaxed">
+                          Only verified project photography is presented. Drag right to inspect the
+                          finished surface.
+                        </p>
+                      </div>
                     </div>
                   )}
                 </div>
-                <span className="comparison-slider__label comparison-slider__label--before">Before</span>
-                <span className="comparison-slider__label comparison-slider__label--after">After</span>
+
+                {/* Labels */}
+                <span className="pointer-events-none absolute top-4 left-4 bg-[#17130F]/78 border border-[#F7F0E5]/20 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#F7F0E5]">
+                  Before
+                </span>
+                <span className="pointer-events-none absolute top-4 right-4 bg-[#17130F]/78 border border-[#D6AD62]/55 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D6AD62]">
+                  After
+                </span>
                 {activeProject.isDemo && (
-                  <span className="comparison-slider__demo-tag">
-                    Sample visual · not a completed project
+                  <span className="pointer-events-none absolute bottom-4 left-4 bg-[#17130F]/82 px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-[#D8C5A5]">
+                    Illustrative demo visual · no before photo
                   </span>
                 )}
-                <span className="comparison-slider__divider" style={{ left: `${position}%` }}>
-                  <span className="comparison-slider__handle" aria-hidden="true">
-                    <span />
-                    <span />
+
+                {/* Vertical Divider & Gold Handle */}
+                <div
+                  className="pointer-events-none absolute top-0 bottom-0 w-px bg-[#D6AD62]"
+                  style={{ left: `${position}%` }}
+                >
+                  <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-[#D6AD62] bg-[#17130F]/92 text-[#D6AD62] shadow-lg text-xs">
+                    ‹›
                   </span>
-                </span>
+                </div>
               </div>
             </div>
 
-            <div className="comparison-controls">
-              <span>Drag to compare</span>
-              <button type="button" onClick={() => setPosition(50)}>
-                <RotateCcw size={14} /> Reset comparison
+            <div className="flex flex-wrap items-center justify-between gap-4 text-[10px] uppercase tracking-[0.22em] text-[#635043]">
+              <span>Drag handle or use arrow keys to compare</span>
+              <button
+                type="button"
+                onClick={() => setPosition(50)}
+                className="inline-flex items-center gap-2 hover:text-[#35251C] transition cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-[#D6AD62]" /> Reset Slider
               </button>
             </div>
 
-            <div className="gallery-projects" aria-label="Projects in this category">
-              {filteredProjects.map((project) => (
-                <button
-                  type="button"
-                  className={`gallery-project${activeProject.id === project.id ? ' is-selected' : ''}`}
-                  key={project.id}
-                  onClick={() => chooseProject(project)}
-                  aria-pressed={activeProject.id === project.id}
-                >
-                  <span className="gallery-project__number">
-                    {String(filteredProjects.indexOf(project) + 1).padStart(2, '0')}
-                  </span>
-                  <span>{project.title}</span>
-                  <span className="gallery-project__category">{project.categories[0]}</span>
-                </button>
-              ))}
+            {/* Selector Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {filteredProjects.slice(0, 8).map((project, idx) => {
+                const selected = activeProject.id === project.id;
+                return (
+                  <button
+                    type="button"
+                    key={project.id}
+                    onClick={() => chooseProject(project)}
+                    aria-pressed={selected}
+                    className={`text-left p-4 border transition cursor-pointer ${
+                      selected
+                        ? 'border-[#D6AD62] bg-[#FAF5EC]'
+                        : 'border-[#D8C5A5]/75 bg-transparent hover:border-[#35251C]/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] mb-1.5">
+                      <span className="font-mono text-[#D6AD62]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-[#635043]">{project.categories[0]}</span>
+                    </div>
+                    <p
+                      className="text-lg leading-snug text-[#35251C] line-clamp-1"
+                      style={{ fontFamily: 'var(--serif)' }}
+                    >
+                      {project.title}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="gallery-project-info">
-              <div>
-                <p className="eyebrow">
-                  {activeProject.isDemo ? 'Clearly labelled visual demo' : 'Project details'}
+            {/* Active Project Details */}
+            <div className="bg-[#FAF5EC] border border-[#D8C5A5] p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="space-y-2.5 max-w-2xl">
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#D6AD62]">
+                  {activeProject.isDemo ? 'Illustrative Showcase' : 'Installation Details'}
                 </p>
-                <h3>{activeProject.title}</h3>
-                <p>{activeProject.description}</p>
-                <div className="gallery-project-info__facts">
+                <h3
+                  className="text-3xl font-normal text-[#35251C]"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  {activeProject.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#635043] leading-[1.8] font-light">
+                  {activeProject.description}
+                </p>
+                <div className="flex flex-wrap gap-x-5 gap-y-1 pt-2 text-[10px] uppercase tracking-[0.2em] text-[#5E604C]">
                   <span>{activeProject.categories.join(' · ')}</span>
                   {activeProject.location && <span>{activeProject.location}</span>}
                   {activeProject.carpetType && <span>{activeProject.carpetType}</span>}
                 </div>
               </div>
-              <div className="gallery-project-info__cta">
-                <p>Interested in a similar transformation?</p>
-                <a
-                  className="button button--dark"
-                  href={getWhatsAppHref(activeProject)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get installation consultation <ArrowUpRight size={16} />
-                </a>
-              </div>
+              <a
+                className="luxury-btn-primary shrink-0"
+                href={getWhatsAppHref(activeProject)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Enquire About Similar Space <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
-          </>
+          </div>
         ) : (
-          <div className="gallery-empty-state">
-            <p className="eyebrow">{activeCategory}</p>
-            <h3>Project photos are being prepared.</h3>
-            <p>
-              We only show verified installation photos. No before-and-after set is available for this
-              category yet.
+          <div className="border border-[#D8C5A5] bg-[#FAF5EC] p-14 text-center space-y-3">
+            <p className="text-[10px] uppercase tracking-[0.24em] text-[#D6AD62]">
+              {activeCategory}
             </p>
-            <a
-              className="text-link"
-              href={createWhatsAppLink(
-                "Hello, I'd like to ask about your carpet installation projects."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask us about a project <ArrowUpRight size={15} />
-            </a>
+            <h3 className="text-2xl font-normal" style={{ fontFamily: 'var(--serif)' }}>
+              Verified project photography is being curated.
+            </h3>
+            <p className="text-xs text-[#635043] max-w-md mx-auto">
+              No transformation sets exist in this category yet. Select another filter to explore
+              completed spaces.
+            </p>
           </div>
         )}
       </div>

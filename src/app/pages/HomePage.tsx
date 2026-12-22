@@ -1,823 +1,1047 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Check,
+  Compass,
+  Layers,
+  MapPin,
+  Ruler,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
 import {
   useGetPublicCategoriesQuery,
   useGetPublicProductsQuery,
   useGetPublicProjectsQuery,
 } from '../../store/api/baseApi';
+import {
+  FALLBACK_CATEGORIES,
+  FALLBACK_PRODUCTS,
+  FALLBACK_PROJECTS,
+} from '../../data/fallbackCatalog';
+import { DEMO_ASSETS, getOptimizedImageSources } from '../../data/demoAssets';
+import { ShowroomImage } from '../components/common/ShowroomImage';
 import { useAppDispatch } from '../../store';
-import { openLeadPopup } from '../../store/slices/uiSlice';
-import { businessContact } from '../../config/businessContact';
+import { openLeadPopup, openMeasurementModal } from '../../store/slices/uiSlice';
+import {
+  CategoryCard,
+  ConsultationBanner,
+  ProductCard,
+  SectionHeading,
+} from '../components/design-system/LuxuryUI';
+import {
+  AnimatedStat,
+  CurtainImage,
+  EditorialReveal,
+  LUXURY_EASE,
+  MagneticWrap,
+  ParallaxImage,
+  RevealLine,
+} from '../components/motion/LuxuryMotion';
 import { BeforeAfterGallery } from '../components/BeforeAfterGallery';
+import { businessContact } from '../../config/businessContact';
 
 const HERO_SLIDES = [
   {
-    eyebrow: 'KRISHNA CARPET & FLOORING · EST. 2010',
-    headline: 'CRAFTED FOR QUIET LUXURY INTERIORS',
-    ctaLabel: 'EXPLORE COLLECTION',
-    ctaTo: '/collections',
-    image: '/serviceImg/woodenhall1.jpeg',
+    id: 'parisian-luxury',
+    eyebrow: 'Krishna Enterprises · New Delhi · Est. 2010',
+    line1: 'Surfaces of Quiet',
+    emphasis: 'Architectural Distinction',
+    subtitle:
+      'Curated woven carpets, European engineered oak, stone-core SPC, and bespoke flooring crafted for enduring residential and commercial interiors.',
+    image: DEMO_ASSETS.heroParisianLiving.src,
+    fallback: DEMO_ASSETS.heroParisianLiving.fallbackSrc,
+    alt: DEMO_ASSETS.heroParisianLiving.alt,
+    caption: 'Illustrative Architectural Living Room Concept',
+    swatch: DEMO_ASSETS.architecturalTimberShadows.src,
+    swatchName: 'Architectural Surfaces',
+    swatchSub: 'Curated Material Library',
+    swatchLink: '/collections',
   },
   {
-    eyebrow: 'ARCHITECTURAL CARPETS & MODULAR TILES',
-    headline: 'SURFACES THAT DEFINE MODERN SPACES',
-    ctaLabel: 'VIEW CARPET TILES',
-    ctaTo: '/collections/category/carpet-tiles',
-    image: '/serviceImg/company1.jpeg',
+    id: 'quiet-luxury',
+    eyebrow: 'Signature Carpets & Hospitality',
+    line1: 'Acoustic Precision',
+    emphasis: 'Under Every Step',
+    subtitle:
+      'Heavy-duty modular carpet tiles, hand-tufted wool rugs, and woven Axminster textiles engineered for grand residences, banquets, and executive spaces.',
+    image: DEMO_ASSETS.heroLuxuryLiving.src,
+    fallback: DEMO_ASSETS.heroLuxuryLiving.fallbackSrc,
+    alt: DEMO_ASSETS.heroLuxuryLiving.alt,
+    caption: 'Illustrative Living Room Rug Concept',
+    swatch: DEMO_ASSETS.spcWarmLiving.src,
+    swatchName: 'Hand-Tufted Wool',
+    swatchSub: 'Luxury Carpet Collection',
+    swatchLink: '/collections/product/hand-tufted-carpet',
   },
   {
-    eyebrow: 'HOSPITALITY & RESIDENTIAL BROADLOOM',
-    headline: 'TIMELESS TEXTURE UNDER EVERY STEP',
-    ctaLabel: 'DISCOVER BROADLOOM',
-    ctaTo: '/collections/category/wall-to-wall-carpets',
-    image: '/serviceImg/room1.jpeg',
+    id: 'private-residences',
+    eyebrow: 'Bespoke European Timber',
+    line1: 'Warmth, Texture &',
+    emphasis: 'Timeless Proportion',
+    subtitle:
+      'From hand-tufted wool rugs to warm solid hardwoods, every finish is selected through physical swatches and tailored guidance.',
+    image: DEMO_ASSETS.naturalOakLiving.src,
+    fallback: DEMO_ASSETS.naturalOakLiving.fallbackSrc,
+    alt: DEMO_ASSETS.naturalOakLiving.alt,
+    caption: 'Illustrative European Oak Living Concept',
+    swatch: DEMO_ASSETS.engineeredWoodPlank.src,
+    swatchName: 'Natural Oak Plank',
+    swatchSub: 'Engineered Wood Collection',
+    swatchLink: '/collections/product/engineered-wood-flooring',
   },
 ];
 
-const ROOM_CARDS = [
+const EXPERTISE_PILLARS = [
   {
-    title: 'LIVING ROOM',
-    subtitle: 'RUGS & CARPETS',
-    image: '/serviceImg/woodenhall.jpeg',
-    to: '/collections/category/designer-carpets',
+    index: '01',
+    title: 'Hospitality & Banquets',
+    text: 'Woven wool-nylon Axminster broadloom and corridor textiles engineered for acoustic calm under heavy footfall.',
   },
   {
-    title: 'BEDROOM',
-    subtitle: 'PLUSH CARPETS',
-    image: '/serviceImg/room2.jpeg',
-    to: '/collections/category/bedroom-carpets',
+    index: '02',
+    title: 'Corporate Workplaces',
+    text: 'Modular 50×50cm carpet tiles designed for raised-floor access, sound dampening, and understated architectural order.',
   },
   {
-    title: 'DINING ROOM',
-    subtitle: 'WOODEN & SPC',
-    image: '/serviceImg/woodenhall2.jpeg',
-    to: '/collections/category/wooden-flooring',
-  },
-  {
-    title: 'OFFICE & KIDS',
-    subtitle: 'MODULAR TILES',
-    image: '/serviceImg/company2.jpeg',
-    to: '/collections/category/carpet-tiles',
+    index: '03',
+    title: 'Private Residences',
+    text: 'Hand-tufted rugs, European oak engineered planks, and velvet bedroom broadloom curated around natural daylight.',
   },
 ];
 
-const STYLE_ITEMS = [
+const SERVICE_STEPS = [
   {
-    key: 'modern',
-    label: 'MODERN & MINIMAL',
+    number: '01',
+    title: 'Material Consultation',
     description:
-      'Clean architectural tones, linear loop-pile tiles, and Nordic stone-core SPC planks crafted for contemporary homes and workspaces.',
-    image: '/serviceImg/company1.jpeg',
-    to: '/collections/category/carpet-tiles',
+      'We study your architectural drawings, footfall demands, acoustic profile, and lighting to shortlist suitable surfaces.',
   },
   {
-    key: 'classic',
-    label: 'CLASSIC & AXMINSTER',
+    number: '02',
+    title: 'Physical Swatch Review',
     description:
-      'Woven wool-nylon Axminster patterns and velvet wall-to-wall broadloom tailored for hospitality corridors, banquets, and grand suites.',
-    image: '/productImg/Axminister Carpet 2.jpeg',
-    to: '/collections/category/commercial-carpets',
+      'Evaluate authentic pile weights, timber grain, sheen, and undertones inside your actual room before committing.',
   },
   {
-    key: 'natural',
-    label: 'TIMBER & ORGANIC',
+    number: '03',
+    title: 'Precision Measurement & Planning',
     description:
-      'European oak engineered wood, carbonized bamboo, and brushed matte textures that bring enduring warmth to residential interiors.',
-    image: '/serviceImg/woodenhall1.jpeg',
-    to: '/collections/category/wooden-flooring',
+      'Accurate area calculations, seam mapping, and realistic wastage allowances keep ordering transparent and efficient.',
+  },
+  {
+    number: '04',
+    title: 'Supply & Installation Coordination',
+    description:
+      'Structured dispatch across India with specialist installation coordination agreed clearly per project scope.',
+  },
+];
+
+const WHY_CHOOSE_ITEMS = [
+  {
+    icon: Layers,
+    title: 'Curated Specification Range',
+    text: 'Hand-picked carpets, engineered timber, SPC, vinyl, bamboo, and exterior decking across distinct architectural budgets.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Verified Trade Heritage',
+    text: 'Active GST-registered proprietorship since 1 February 2010, serving homeowners, architects, and hospitality teams.',
+  },
+  {
+    icon: Ruler,
+    title: 'Honest Technical Guidance',
+    text: 'Clear material comparisons covering wear layers, backing types, Indian climate stability, and realistic wastage.',
+  },
+  {
+    icon: Compass,
+    title: 'End-to-End Project Support',
+    text: 'From digital room preview and multi-room estimates to physical samples and timely site dispatch.',
   },
 ];
 
 const TESTIMONIALS = [
   {
-    name: 'ROHAN MEHRA',
-    role: 'WORKPLACE PROJECTS LEAD · GURUGRAM',
     quote:
-      'Working with Krishna Enterprises for our 14,500 sq ft corporate floor in Cyber City was seamless. Their modular acoustic carpet tiles dramatically lowered workspace noise while keeping underfloor cable access effortless.',
+      'Working with Krishna Enterprises for our 14,500 sq ft corporate floor in Cyber City was seamless. Their modular acoustic carpet tiles dramatically softened workspace noise while preserving effortless underfloor access.',
+    author: 'Rohan Mehra',
+    role: 'Workplace Projects Lead',
+    location: 'Gurugram',
   },
   {
-    name: 'ANANYA KAPOOR',
-    role: 'INTERIOR ARCHITECT · NEW DELHI',
     quote:
       'They coordinated physical swatches for European oak engineered flooring and velvet broadloom within 48 hours. Clear specification sheets, zero guesswork, and dependable delivery right on our handover schedule.',
+    author: 'Ananya Kapoor',
+    role: 'Interior Architect',
+    location: 'New Delhi',
   },
   {
-    name: 'VIKRAMADITYA SINGH',
-    role: 'HOSPITALITY DIRECTOR · JAIPUR',
     quote:
-      'For our banquet refurbishment we needed heavy-footfall 80/20 wool-nylon Axminster carpets. Krishna Carpet guided us through pile density, underlay selection, and bulk supply with complete transparency.',
-  },
-];
-
-const BLOG_POSTS = [
-  {
-    title: 'The Evolution of Quiet Luxury: Why Modern Interiors Are Moving to Acoustic Flooring',
-    excerpt:
-      'How architects across India pair modular nylon carpet tiles and engineered oak to balance warmth, sound absorption, and everyday durability.',
-    image: '/serviceImg/room1.jpeg',
-    to: '/collections',
-  },
-  {
-    title: 'SPC vs Engineered Wood: Choosing the Right Hard Surface for Indian Climates',
-    excerpt:
-      'A practical specification comparison covering moisture resistance, core density, acoustic IXPE backing, and long-term maintenance.',
-    image: '/serviceImg/woodenhall2.jpeg',
-    to: '/collections/category/spc-flooring',
+      'For our banquet refurbishment we required high-density wool-nylon Axminster carpets. Krishna Enterprises guided us through pile height, underlay selection, and bulk supply with complete transparency.',
+    author: 'Vikramaditya Singh',
+    role: 'Hospitality Director',
+    location: 'Jaipur',
   },
 ];
 
 export function HomePage() {
   const dispatch = useAppDispatch();
+  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const collectionRailRef = useRef<HTMLDivElement>(null);
+  const heroTouchX = useRef<number | null>(null);
+
   const [heroIdx, setHeroIdx] = useState(0);
-  const [styleIdx, setStyleIdx] = useState(0);
-  const [blogIdx, setBlogIdx] = useState(0);
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [isMobileView, setIsMobileView] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobileView(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const { data: catRes } = useGetPublicCategoriesQuery();
   const { data: prodRes } = useGetPublicProductsQuery({ limit: 40 });
   const { data: projRes } = useGetPublicProjectsQuery();
 
-  const categories: any[] = useMemo(
-    () => (Array.isArray(catRes?.data) ? catRes.data : []),
-    [catRes]
-  );
-  const products: any[] = useMemo(
-    () => (Array.isArray(prodRes?.data) ? prodRes.data : []),
-    [prodRes]
-  );
-  const projects: any[] = useMemo(
-    () => (Array.isArray(projRes?.data) ? projRes.data : []),
-    [projRes]
-  );
+  const categories: any[] = useMemo(() => {
+    const api = Array.isArray(catRes?.data) ? catRes.data : [];
+    return api.length > 0 ? api : FALLBACK_CATEGORIES;
+  }, [catRes]);
 
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setHeroIdx((i) => (i + 1) % HERO_SLIDES.length);
-    }, 5500);
-    return () => window.clearInterval(id);
-  }, []);
+  const products: any[] = useMemo(() => {
+    const api = Array.isArray(prodRes?.data) ? prodRes.data : [];
+    return api.length > 0 ? api : FALLBACK_PRODUCTS;
+  }, [prodRes]);
 
-  const bestSellers = useMemo(() => {
+  const projects: any[] = useMemo(() => {
+    const api = Array.isArray(projRes?.data) ? projRes.data : [];
+    return api.length > 0 ? api : FALLBACK_PROJECTS;
+  }, [projRes]);
+
+  const featuredProducts = useMemo(() => {
     const featured = products.filter((p) => p.isFeatured);
-    return (featured.length >= 3 ? featured : products).slice(0, 3);
+    return (featured.length >= 3 ? featured : products).slice(0, 6);
   }, [products]);
 
-  const currentSlide = HERO_SLIDES[heroIdx];
-  const activeStyle = STYLE_ITEMS[styleIdx];
-  const activeBlog = BLOG_POSTS[blogIdx];
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroImgY = useTransform(heroScroll, [0, 1], ['0%', '18%']);
+  const heroContentY = useTransform(heroScroll, [0, 1], ['0%', '14%']);
+  const heroContentOpacity = useTransform(heroScroll, [0, 0.78], [1, 0.15]);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const id = window.setInterval(() => {
+      setHeroIdx((i) => (i + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
+
+  const scrollRail = (direction: -1 | 1) => {
+    const rail = collectionRailRef.current;
+    if (!rail) return;
+    rail.scrollBy({ left: direction * Math.max(320, rail.clientWidth * 0.72), behavior: 'smooth' });
+  };
+
+  const activeSlide = HERO_SLIDES[heroIdx];
+  const activeQuote = TESTIMONIALS[testimonialIdx];
 
   return (
-    <div className="bg-[#F7F5EF] text-[#24231F] font-sans overflow-x-clip">
-      {/* =====================================================================
-          SECTION 1 — FULL-SCREEN STYLE HERO (85vh desktop, curved BR)
-         ===================================================================== */}
-      <section className="relative w-full h-[64svh] min-h-[460px] max-h-[560px] sm:h-[72vh] sm:min-h-[520px] sm:max-h-none md:h-[85vh] md:min-h-[520px] bg-[#1D2024] overflow-hidden rounded-br-[64px] md:rounded-br-[88px]">
+    <main className="bg-[#F7F0E5] text-[#35251C] overflow-x-clip">
+      {/* ===================================================================
+          1. CINEMATIC FULL-SCREEN HERO
+         =================================================================== */}
+      <section
+        ref={heroRef}
+        aria-label="Krishna Enterprises Digital Showroom Hero"
+        onTouchStart={(e) => {
+          heroTouchX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (heroTouchX.current === null) return;
+          const delta = (e.changedTouches[0]?.clientX ?? heroTouchX.current) - heroTouchX.current;
+          heroTouchX.current = null;
+          if (Math.abs(delta) > 48) {
+            setHeroIdx((i) =>
+              delta < 0
+                ? (i + 1) % HERO_SLIDES.length
+                : (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+            );
+          }
+        }}
+        className="relative w-full min-h-[100svh] bg-[#17130F] text-[#F7F0E5] flex flex-col justify-end overflow-hidden"
+      >
         <AnimatePresence mode="wait">
           <motion.div
-            key={heroIdx}
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
+            key={activeSlide.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0"
+            transition={{ duration: reduceMotion ? 0 : 1.05, ease: LUXURY_EASE }}
+            style={reduceMotion || isMobileView ? undefined : { y: heroImgY }}
+            className="absolute inset-0 will-change-transform"
           >
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.headline}
-              className="h-full w-full object-cover object-center"
+            {(() => {
+              const opt = getOptimizedImageSources(activeSlide.image);
+              const heroImg = (
+                <motion.img
+                  src={activeSlide.image}
+                  alt={activeSlide.alt}
+                  loading="eager"
+                  fetchPriority="high"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.fallbackApplied && activeSlide.fallback) {
+                      img.dataset.fallbackApplied = '1';
+                      img.src = activeSlide.fallback;
+                    }
+                  }}
+                  initial={reduceMotion ? { scale: 1 } : { scale: 1.07 }}
+                  animate={{ scale: 1.01 }}
+                  transition={{ duration: reduceMotion ? 0 : 7.5, ease: 'linear' }}
+                  className="h-full w-full object-cover object-[center_58%] brightness-[1.0] contrast-[1.06] saturate-[1.08]"
+                />
+              );
+              return opt ? (
+                <picture className="contents">
+                  {opt.avifSrc && <source srcSet={opt.avifSrc} type="image/avif" />}
+                  <source srcSet={opt.webpSrcSet} type="image/webp" sizes="100vw" />
+                  {heroImg}
+                </picture>
+              ) : (
+                heroImg
+              );
+            })()}
+            {/* Subtle dark overlay positioned only behind text for crisp readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#17130F]/68 via-transparent to-[#17130F]/20" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#17130F]/72 via-[#17130F]/24 to-transparent" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse 62% 55% at 72% 48%, rgba(214, 173, 98, 0.14), transparent 70%)',
+              }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/35" />
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-20 pb-12 sm:pb-14 md:pb-16 flex flex-col justify-end">
-          <motion.div
-            key={`hero-copy-${heroIdx}`}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="max-w-xl space-y-4"
-          >
-            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-white/80">
-              {currentSlide.eyebrow}
-            </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-[0.04em] text-white leading-[1.06]">
-              {currentSlide.headline}
-            </h1>
-            <div className="pt-1 flex flex-wrap items-center gap-3">
-              <Link
-                to={currentSlide.ctaTo}
-                className="inline-flex items-center gap-2 bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#434D5B] hover:text-white transition"
-              >
-                {currentSlide.ctaLabel}
-              </Link>
-              <button
-                type="button"
-                onClick={() => dispatch(openLeadPopup({ sourcePage: '/' }))}
-                className="inline-flex items-center gap-2 border border-white/75 bg-black/25 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#24231F] transition"
-              >
-                REQUEST A QUOTE
-              </button>
-            </div>
-          </motion.div>
+        <motion.div
+          style={reduceMotion || isMobileView ? undefined : { y: heroContentY, opacity: heroContentOpacity }}
+          className="relative z-10 w-full max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-14 pt-28 sm:pt-36 pb-16 sm:pb-24"
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`copy-${activeSlide.id}`}
+              initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+              transition={{ duration: reduceMotion ? 0 : 0.72, ease: LUXURY_EASE }}
+              className="max-w-4xl space-y-6"
+            >
+              <p className="inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.3em] text-[#D6AD62]">
+                <span className="h-px w-10 bg-[#D6AD62]" aria-hidden="true" />
+                {activeSlide.eyebrow}
+              </p>
 
-          {/* Subtle bottom-right slider dots positioned clear of curved BR corner */}
-          <div className="absolute right-12 sm:right-16 bottom-5 sm:bottom-8 flex items-center gap-2">
-            {HERO_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                aria-label={`Slide ${idx + 1}`}
-                onClick={() => setHeroIdx(idx)}
-                className={`h-1.5 transition-all ${heroIdx === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'
+              <h1
+                className="text-[clamp(2.45rem,8.4vw,6.8rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[#F7F0E5] drop-shadow-[0_6px_28px_rgba(0,0,0,0.42)]"
+                style={{ fontFamily: 'var(--serif)' }}
+              >
+                <span className="block">{activeSlide.line1}</span>
+                <span className="block italic text-[#D8C5A5]">{activeSlide.emphasis}</span>
+              </h1>
+
+              <p className="max-w-xl text-xs sm:text-sm md:text-[15px] text-[#F7F0E5]/78 leading-[1.85] font-light">
+                {activeSlide.subtitle}
+              </p>
+
+              <div className="pt-3 flex flex-wrap items-center gap-4">
+                <MagneticWrap>
+                  <Link to="/collections" className="luxury-btn-light">
+                    Explore Collections
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </MagneticWrap>
+                <MagneticWrap>
+                  <a href="#our-craft" className="luxury-btn-outline-light">
+                    Discover Our Craft
+                  </a>
+                </MagneticWrap>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Subtle Floating Material Preview Card (Desktop) */}
+          <Link
+            to={activeSlide.swatchLink}
+            className="hidden lg:flex items-center gap-4 border border-[#D6AD62]/38 bg-[#17130F]/56 backdrop-blur-lg p-3.5 max-w-[290px] ml-auto -mt-28 hover:border-[#D6AD62] transition-all duration-300 group"
+          >
+            <ShowroomImage
+              src={activeSlide.swatch}
+              alt={activeSlide.swatchName}
+              className="h-16 w-16 object-cover shrink-0 border border-[#F7F0E5]/15"
+            />
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-[8.5px] uppercase tracking-[0.24em] text-[#D6AD62]">
+                Featured Surface
+              </p>
+              <p
+                className="text-lg text-[#F7F0E5] leading-tight truncate"
+                style={{ fontFamily: 'var(--serif)' }}
+              >
+                {activeSlide.swatchName}
+              </p>
+              <p className="text-[10px] text-[#F7F0E5]/65 truncate">
+                {activeSlide.swatchSub}
+              </p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#D6AD62] shrink-0 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+
+        {/* Bottom Chrome: Scroll Indicator + Slide Controls */}
+        <div className="relative z-10 w-full max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 flex items-center justify-between gap-6 border-t border-[#F7F0E5]/12 pt-5">
+          <a
+            href="#collections"
+            className="inline-flex items-center gap-3 text-[9.5px] uppercase tracking-[0.26em] text-[#F7F0E5]/75 hover:text-[#D6AD62] transition"
+          >
+            <motion.span
+              animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ArrowDown className="w-3.5 h-3.5 text-[#D6AD62]" />
+            </motion.span>
+            <span>Scroll to Explore</span>
+          </a>
+
+          <div className="hidden md:block text-[9.5px] uppercase tracking-[0.24em] text-[#F7F0E5]/60">
+            {activeSlide.caption}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-[10px] font-mono tracking-[0.2em] text-[#F7F0E5]/85">
+              {String(heroIdx + 1).padStart(2, '0')}
+              <span className="mx-1 text-[#D6AD62]">/</span>
+              {String(HERO_SLIDES.length).padStart(2, '0')}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  aria-label={`Show hero slide ${idx + 1}`}
+                  onClick={() => setHeroIdx(idx)}
+                  className={`h-[2px] transition-all duration-500 cursor-pointer ${
+                    heroIdx === idx
+                      ? 'w-9 bg-[#D6AD62]'
+                      : 'w-4 bg-[#F7F0E5]/35 hover:bg-[#F7F0E5]/70'
                   }`}
-              />
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          2. ANIMATED HERITAGE STATISTICS BAND
+         =================================================================== */}
+      <section
+        aria-label="Krishna Enterprises Key Figures"
+        className="showroom-surface-dark text-[#F7F0E5] border-b border-[#D6AD62]/20"
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#F7F0E5]/12">
+          <div className="lg:pr-8 space-y-1.5">
+            <p
+              className="text-4xl sm:text-5xl text-[#D6AD62] font-normal"
+              style={{ fontFamily: 'var(--serif)' }}
+            >
+              <AnimatedStat value={16} suffix="+" />
+            </p>
+            <p className="text-[9.5px] uppercase tracking-[0.24em] text-[#F7F0E5]/65">
+              Years in Flooring · Since 2010
+            </p>
+          </div>
+          <div className="lg:px-8 space-y-1.5">
+            <p
+              className="text-4xl sm:text-5xl text-[#F7F0E5] font-normal"
+              style={{ fontFamily: 'var(--serif)' }}
+            >
+              <AnimatedStat value={categories.length || 12} suffix="+" />
+            </p>
+            <p className="text-[9.5px] uppercase tracking-[0.24em] text-[#F7F0E5]/65">
+              Curated Material Collections
+            </p>
+          </div>
+          <div className="lg:px-8 space-y-1.5">
+            <p
+              className="text-4xl sm:text-5xl text-[#F7F0E5] font-normal"
+              style={{ fontFamily: 'var(--serif)' }}
+            >
+              <AnimatedStat value={48} suffix="h" />
+            </p>
+            <p className="text-[9.5px] uppercase tracking-[0.24em] text-[#F7F0E5]/65">
+              Typical Swatch Dispatch Target
+            </p>
+          </div>
+          <div className="lg:pl-8 space-y-1.5">
+            <p
+              className="text-4xl sm:text-5xl text-[#F7F0E5] font-normal"
+              style={{ fontFamily: 'var(--serif)' }}
+            >
+              <AnimatedStat value={100} suffix="%" />
+            </p>
+            <p className="text-[9.5px] uppercase tracking-[0.24em] text-[#F7F0E5]/65">
+              GST-Registered Trade Supply
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          3. HORIZONTAL EDITORIAL COLLECTIONS GALLERY
+         =================================================================== */}
+      <section
+        id="collections"
+        className="py-24 sm:py-32 bg-[#F7F0E5] border-b border-[#D8C5A5]/60"
+      >
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 sm:mb-16">
+            <SectionHeading
+              eyebrow="Architectural Material Gallery"
+              title="Curated Collections"
+              description="Explore wool-nylon carpets, engineered timber, rigid-core SPC, luxury vinyl, bamboo, and exterior surfaces tailored for refined spaces."
+            />
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollRail(-1)}
+                aria-label="Scroll collections left"
+                className="flex h-11 w-11 items-center justify-center border border-[#35251C]/25 text-[#35251C] hover:border-[#D6AD62] hover:bg-[#35251C] hover:text-[#F7F0E5] transition cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollRail(1)}
+                aria-label="Scroll collections right"
+                className="flex h-11 w-11 items-center justify-center border border-[#35251C]/25 text-[#35251C] hover:border-[#D6AD62] hover:bg-[#35251C] hover:text-[#F7F0E5] transition cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+              </button>
+              <Link to="/collections" className="luxury-btn-outline-dark ml-2">
+                All Collections
+              </Link>
+            </div>
+          </div>
+
+          <div
+            ref={collectionRailRef}
+            className="luxury-swipe-rail gap-4 sm:gap-5 pb-4 -mx-6 px-6 sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0"
+          >
+            {categories.map((cat, idx) => (
+              <div
+                key={cat._id || cat.slug}
+                className="w-[78vw] sm:w-[44vw] lg:w-[29vw] xl:w-[340px] shrink-0"
+              >
+                <CategoryCard category={cat} index={idx} />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 2 — BEST SELLERS ASYMMETRIC COLLAGE (50% / 50%, curved BR)
-         ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 pt-2 sm:pt-3">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-1.5 home-editorial-band--collage">
-          {/* LEFT 50%: Large Featured Landscape / Tall Image */}
-          <Link
-            to={
-              bestSellers[0]
-                ? `/collections/product/${encodeURIComponent(bestSellers[0].slug || bestSellers[0]._id)}`
-                : '/collections'
-            }
-            className="group relative h-[34vh] min-h-[240px] max-h-[330px] sm:h-[38vh] sm:min-h-[260px] sm:max-h-[360px] lg:h-full lg:min-h-0 lg:max-h-none overflow-hidden bg-[#2E3338] block"
-          >
-            <img
-              src={bestSellers[0]?.images?.[3] || bestSellers[0]?.images?.[0] || '/serviceImg/room.jpeg'}
-              alt={bestSellers[0]?.name || 'Best Seller Carpet'}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+      {/* ===================================================================
+          4. FEATURED PRODUCTS SHOWCASE
+         =================================================================== */}
+      <section className="py-24 sm:py-32 bg-[#FAF5EC] border-b border-[#D8C5A5]/60">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <SectionHeading
+              eyebrow="Signature Specifications"
+              title="Featured Products"
+              description="Each surface is documented with material composition, finish, available tones, and multi-angle texture imagery."
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-white/80">
-                  {bestSellers[0]?.category?.name || 'SIGNATURE COLLECTION'}
-                </p>
-                <p className="text-sm sm:text-base font-bold uppercase tracking-[0.08em] text-white mt-0.5">
-                  {bestSellers[0]?.name || 'CHARCOAL MODULAR CARPET TILE'}
-                </p>
-              </div>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white transition group-hover:bg-white group-hover:text-[#24231F]">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </div>
-          </Link>
+            <Link
+              to="/collections"
+              className="group inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#35251C] border-b border-[#D6AD62] pb-1.5 self-start md:self-auto"
+            >
+              Browse Full Catalogue
+              <ArrowRight className="w-3.5 h-3.5 text-[#D6AD62] transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
 
-          {/* RIGHT 50%: Dark Charcoal Heading Panel + 2 Vertical Images Below */}
-          <div className="flex flex-col gap-1.5 lg:h-full lg:min-h-0">
-            {/* Upper Charcoal Heading Panel */}
-            <div className="bg-[#3E4753] text-white px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between gap-4 shrink-0">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/70">
-                  EXPLORE OUR
-                </p>
-                <h2 className="mt-1 text-xl sm:text-2xl font-bold uppercase tracking-[0.06em]">
-                  BEST SELLERS
-                </h2>
+          <p className="md:hidden mb-4 text-[9.5px] uppercase tracking-[0.24em] text-[#5E604C]">
+            Swipe to explore finishes →
+          </p>
+          <div className="luxury-swipe-rail gap-5 -mx-6 px-6 pb-3 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-7 lg:gap-9 md:overflow-visible">
+            {featuredProducts.map((product, idx) => (
+              <div key={product._id} className="w-[82vw] sm:w-[68vw] md:w-auto">
+                <EditorialReveal delay={Math.min(idx * 0.05, 0.2)}>
+                  <ProductCard
+                    product={product}
+                    onEnquire={() =>
+                      dispatch(
+                        openLeadPopup({
+                          interestedProduct: product._id,
+                          interestedProductName: product.name,
+                          interestedCategory: product.category?.name,
+                          sourcePage: '/',
+                        })
+                      )
+                    }
+                  />
+                </EditorialReveal>
               </div>
-              <Link
-                to="/collections"
-                aria-label="Explore all best sellers"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/60 text-white hover:bg-white hover:text-[#24231F] transition"
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          5. OUR EXPERTISE — EDITORIAL STORYTELLING
+         =================================================================== */}
+      <section id="our-craft" className="py-24 sm:py-32 showroom-surface-beige border-b border-[#D8C5A5]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#5E604C]">
+              <span className="h-px w-8 bg-[#D6AD62]" aria-hidden="true" />
+              Our Expertise
+            </p>
+            <h2
+              className="text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.025em] leading-[1.06] text-[#35251C]"
+              style={{ fontFamily: 'var(--serif)' }}
+            >
+              <RevealLine>Every remarkable room</RevealLine>
+              <RevealLine delay={0.1} className="italic text-[#5E604C]">
+                begins at the floor plane.
+              </RevealLine>
+            </h2>
+            <p className="text-sm text-[#4C3B31] leading-[1.9] font-light max-w-xl">
+              Since 2010, Krishna Enterprises has guided homeowners, interior architects, and
+              commercial project leads through material sourcing — prioritizing natural tone,
+              acoustic performance, dimensional stability, and long-term durability over fleeting
+              trends.
+            </p>
+
+            <div className="divide-y divide-[#35251C]/12 pt-4 border-t border-[#35251C]/12">
+              {EXPERTISE_PILLARS.map((item) => (
+                <div key={item.index} className="py-5 grid grid-cols-12 gap-4 items-baseline">
+                  <span className="col-span-2 text-[10px] font-mono tracking-[0.2em] text-[#5E604C]">
+                    {item.index}
+                  </span>
+                  <div className="col-span-10 space-y-1.5">
+                    <h3
+                      className="text-2xl font-normal text-[#35251C]"
+                      style={{ fontFamily: 'var(--serif)' }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#635043] leading-[1.75] font-light">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-end">
+            <CurtainImage
+              src={DEMO_ASSETS.carpetTextureCloseup.src}
+              alt={DEMO_ASSETS.carpetTextureCloseup.alt}
+              className="col-span-7 aspect-[3/4]"
+            />
+            <CurtainImage
+              src={DEMO_ASSETS.flooringMaterialSamples.src}
+              alt={DEMO_ASSETS.flooringMaterialSamples.alt}
+              className="col-span-5 aspect-[3/4] mb-12"
+              delay={0.14}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          6. SERVICES & PROCESS
+         =================================================================== */}
+      <section className="py-24 sm:py-32 bg-[#F7F0E5] border-b border-[#D8C5A5]/60">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-7">
+            <SectionHeading
+              eyebrow="Services"
+              title="Thoughtful Guidance, First Measure to Final Fit"
+              description="From swatch shortlisting and wastage planning to dispatch and installation coordination, our advisory process removes uncertainty."
+            />
+            <div className="flex flex-wrap gap-3.5">
+              <button
+                type="button"
+                onClick={() => dispatch(openMeasurementModal())}
+                className="luxury-btn-primary"
               >
-                <ArrowRight className="w-4 h-4" />
+                Book Site Measurement
+              </button>
+              <Link to="/services" className="luxury-btn-outline-dark">
+                View All Services
               </Link>
             </div>
+            <CurtainImage
+              src={DEMO_ASSETS.bedroomFlooring.src}
+              alt={DEMO_ASSETS.bedroomFlooring.alt}
+              className="aspect-[16/10] w-full mt-4"
+            />
+          </div>
 
-            {/* Lower Two Vertical Panels */}
-            <div className="grid grid-cols-2 gap-1.5 flex-1 min-h-0">
-              {[bestSellers[1], bestSellers[2]].map((item, idx) => {
-                const isOuterRight = idx === 1;
-                const fallbackImg = idx === 0 ? '/serviceImg/woodenhall.jpeg' : '/serviceImg/company2.jpeg';
-                return (
-                  <Link
-                    key={item?._id || idx}
-                    to={
-                      item
-                        ? `/collections/product/${encodeURIComponent(item.slug || item._id)}`
-                        : '/collections'
-                    }
-                    className={`group relative h-[28vh] min-h-[200px] max-h-[270px] sm:h-[32vh] sm:min-h-[220px] sm:max-h-[300px] lg:h-full lg:min-h-0 lg:max-h-none overflow-hidden bg-[#2E3338] block ${isOuterRight ? 'rounded-br-[64px] md:rounded-br-[80px]' : ''
-                      }`}
+          <div className="lg:col-span-7 divide-y divide-[#35251C]/14 border-y border-[#35251C]/14">
+            {SERVICE_STEPS.map((step, idx) => (
+              <EditorialReveal
+                key={step.number}
+                delay={idx * 0.06}
+                className="py-8 sm:py-10 grid grid-cols-12 gap-4 items-start group"
+              >
+                <span className="col-span-2 text-xs font-mono tracking-[0.2em] text-[#D6AD62] pt-1.5">
+                  {step.number}
+                </span>
+                <div className="col-span-9 space-y-2.5">
+                  <h3
+                    className="text-3xl font-normal tracking-[-0.015em] text-[#35251C] group-hover:text-[#5E604C] transition-colors"
+                    style={{ fontFamily: 'var(--serif)' }}
                   >
-                    <img
-                      src={item?.images?.[0] || fallbackImg}
-                      alt={item?.name || 'Featured Product'}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-[9px] uppercase tracking-[0.2em] text-white/75 truncate">
-                          {item?.category?.name || 'COLLECTION'}
-                        </p>
-                        <p className="text-xs font-bold uppercase tracking-[0.06em] text-white truncate">
-                          {item?.name || 'FEATURED FLOORING'}
-                        </p>
-                      </div>
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-90 group-hover:bg-white group-hover:text-[#24231F] transition ${isOuterRight ? 'mr-3 sm:mr-4' : ''}`}>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#635043] leading-[1.8] font-light max-w-lg">
+                    {step.description}
+                  </p>
+                </div>
+                <span className="col-span-1 flex justify-end pt-2">
+                  <Check className="w-4 h-4 text-[#D6AD62] stroke-[1.5]" />
+                </span>
+              </EditorialReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          7. WHY CHOOSE US
+         =================================================================== */}
+      <section className="py-24 sm:py-28 bg-[#FAF5EC] border-b border-[#D8C5A5]/60">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+          <SectionHeading
+            eyebrow="Why Krishna Enterprises"
+            title="Built on Material Integrity"
+            align="center"
+          />
+
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {WHY_CHOOSE_ITEMS.map(({ icon: Icon, title, text }, idx) => (
+              <EditorialReveal
+                key={title}
+                delay={idx * 0.07}
+                className="border-t border-[#D6AD62] pt-7 space-y-4"
+              >
+                <Icon className="w-5 h-5 text-[#5E604C] stroke-[1.4]" />
+                <h3
+                  className="text-2xl font-normal text-[#35251C] leading-[1.2]"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  {title}
+                </h3>
+                <p className="text-xs text-[#635043] leading-[1.8] font-light">{text}</p>
+              </EditorialReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          8. FEATURED PROJECTS PORTFOLIO (Dark Architectural Gallery)
+         =================================================================== */}
+      <section className="py-24 sm:py-32 showroom-surface-dark text-[#F7F0E5]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+            <SectionHeading
+              eyebrow="Architectural Portfolio"
+              title="Showcase Concepts"
+              description="Illustrative residential, hospitality, corporate, and outdoor flooring studies. Verified Krishna Enterprises client installations will be added here as photography is uploaded."
+              dark
+            />
+            <Link to="/portfolio" className="luxury-btn-outline-light self-start md:self-auto">
+              View All Projects <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <p className="md:hidden mb-4 text-[9.5px] uppercase tracking-[0.24em] text-[#D6AD62]">
+            Swipe to explore concepts →
+          </p>
+          <div className="luxury-swipe-rail gap-5 -mx-6 px-6 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-7 md:overflow-visible">
+            {projects.slice(0, 3).map((project, idx) => {
+              const cover =
+                project.afterImages?.[0] ||
+                project.images?.[0] ||
+                DEMO_ASSETS.architecturalProjectGallery.src;
+              return (
+                <div key={project._id} className="w-[80vw] sm:w-[64vw] md:w-auto">
+                <EditorialReveal delay={idx * 0.06}>
+                  <Link
+                    to="/portfolio"
+                    data-cursor="PROJECT"
+                    className="group block space-y-5"
+                  >
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#35251C]">
+                      <ShowroomImage
+                        src={cover}
+                        fallbackSrc={DEMO_ASSETS.architecturalProjectGallery.fallbackSrc}
+                        alt={project.title}
+                        className="h-full w-full object-cover transition-transform duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <span className="absolute top-4 left-4 text-[10px] font-mono tracking-[0.22em] text-[#F7F0E5]/90 bg-[#17130F]/65 px-2.5 py-1">
+                        0{idx + 1}
                       </span>
+                      {project.isDemo && (
+                        <span className="absolute bottom-4 left-4 bg-[#17130F]/82 border border-[#D6AD62]/45 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.22em] text-[#D8C5A5]">
+                          Illustrative Demo Concept
+                        </span>
+                      )}
+                    </div>
+                    <div className="space-y-2 border-b border-[#F7F0E5]/12 pb-5">
+                      <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D6AD62]">
+                        <span>{project.category}</span>
+                        <span className="inline-flex items-center gap-1 text-[#92947A]">
+                          <MapPin className="w-3 h-3 text-[#D6AD62]" /> {project.location}
+                        </span>
+                      </div>
+                      <h3
+                        className="text-2xl sm:text-3xl font-normal text-[#F7F0E5] group-hover:text-[#D6AD62] transition-colors"
+                        style={{ fontFamily: 'var(--serif)' }}
+                      >
+                        {project.title}
+                      </h3>
+                      {project.carpetOrFlooringType && (
+                        <p className="text-xs text-[#F7F0E5]/58 font-light">
+                          {project.carpetOrFlooringType}
+                        </p>
+                      )}
                     </div>
                   </Link>
-                );
-              })}
-            </div>
+                </EditorialReveal>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 3 — FEATURED COLLABORATIONS / BRAND STORY (58% / 42% Split)
-         ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 pt-2 sm:pt-3">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 home-editorial-band">
-          {/* LEFT 58% (7 cols): Full-Height Editorial Photo */}
-          <div className="lg:col-span-7 home-editorial-media bg-[#2E3338]">
-            <img
-              src={projects[0]?.afterImages?.[0] || '/serviceImg/woodenhall2.jpeg'}
-              alt="Krishna Carpet Featured Collaborations"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-103"
+      {/* ===================================================================
+          9. INTERACTIVE ROOM VISUALIZER SPOTLIGHT
+         =================================================================== */}
+      <section className="py-24 sm:py-32 bg-[#FAF5EC] border-b border-[#D8C5A5]/60">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7 relative">
+            <ParallaxImage
+              src={DEMO_ASSETS.spcChevronLounge.src}
+              alt={DEMO_ASSETS.spcChevronLounge.alt}
+              className="aspect-[16/11] w-full"
+              strength={34}
             />
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[9.5px] uppercase tracking-[0.22em] text-[#635043]">
+              <span className="inline-flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#D6AD62]" />
+                On-Device Segmentation &amp; Perspective Mapping
+              </span>
+              <span>Photos Stay Private on Your Device</span>
+            </div>
           </div>
 
-          {/* RIGHT 42% (5 cols): Muted Olive-Taupe Panel with Curved BR */}
-          <div className="lg:col-span-5 bg-[#929082] text-white p-6 sm:p-8 lg:px-10 lg:py-7 flex flex-col justify-between gap-4 sm:gap-5 rounded-br-[64px] md:rounded-br-[88px]">
-            <div className="space-y-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/80">
-                FEATURED PROJECT PARTNERSHIPS
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] leading-tight">
-                CURATED COLLABORATIONS
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                Partnering with architects, interior designers, and hospitality leaders since 2010 to source tailored carpets and architectural surfaces.
-              </p>
-            </div>
+          <div className="lg:col-span-5 space-y-6">
+            <SectionHeading
+              eyebrow="Digital Room Studio"
+              title="Preview Flooring in Your Own Space"
+              description="Upload a room photograph, select a carpet finish, refine the floor plane with perspective controls, compare before and after, and download your preview — processed privately inside your browser."
+            />
 
-            {/* 3 Small Project Columns */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 border-t border-white/25 pt-4 text-[11px]">
-              <div>
-                <p className="font-bold uppercase tracking-[0.12em]">CORPORATE</p>
-                <p className="mt-1 text-white/80 leading-snug">
-                  Acoustic modular tiles for offices &amp; IT parks.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold uppercase tracking-[0.12em]">HOSPITALITY</p>
-                <p className="mt-1 text-white/80 leading-snug">
-                  Woven Axminster &amp; plush suite broadloom.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold uppercase tracking-[0.12em]">RESIDENTIAL</p>
-                <p className="mt-1 text-white/80 leading-snug">
-                  European oak, SPC &amp; hand-tufted rugs.
-                </p>
-              </div>
-            </div>
+            <ol className="space-y-3 pt-2 text-xs text-[#4C3B31] border-t border-[#D8C5A5]/70">
+              {[
+                'Upload your room photo or test a curated sample interior',
+                'Select any carpet style and adjust realistic texture scale',
+                'Review automatic or manual floor boundaries with brush protection',
+                'Compare before/after, download PNG, and request a quotation',
+              ].map((step, i) => (
+                <li key={step} className="flex items-start gap-3 pt-2">
+                  <span className="font-mono text-[10px] text-[#D6AD62] pt-0.5">0{i + 1}</span>
+                  <span className="leading-relaxed">{step}</span>
+                </li>
+              ))}
+            </ol>
 
-            <div className="flex items-center justify-between pt-1 pr-3 sm:pr-4">
-              <Link
-                to="/portfolio"
-                className="inline-flex items-center justify-center bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#434D5B] hover:text-white transition"
-              >
-                EXPLORE PROJECTS
-              </Link>
-              <Link
-                to="/portfolio"
-                aria-label="View projects"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-white hover:bg-white hover:text-[#24231F] transition"
-              >
-                <ArrowRight className="w-4 h-4" />
+            <div className="flex flex-wrap gap-3.5 pt-2">
+              <MagneticWrap>
+                <Link to="/visualize" className="luxury-btn-primary">
+                  Launch Room Visualizer
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                </Link>
+              </MagneticWrap>
+              <Link to="/carpet-calculator" className="luxury-btn-outline-dark">
+                Carpet Calculator
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 4 — ROOM-BASED COLLECTIONS (4 Equal Cards in 1 Row)
-         ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 pt-2 sm:pt-3">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
-          {ROOM_CARDS.map((room, idx) => (
-            <Link
-              key={room.title}
-              to={room.to}
-              className={`group home-room-card bg-[#2E3338] block ${idx === 3 ? 'rounded-br-[48px]' : ''
-                }`}
-            >
-              <img
-                src={room.image}
-                alt={room.title}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/15" />
-              <div className="absolute inset-x-5 bottom-5 flex flex-col justify-end text-white space-y-1">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80">
-                  {room.subtitle}
-                </p>
-                <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-[0.05em]">
-                  {room.title}
-                </h3>
-                <span className="inline-flex items-center gap-1.5 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90 group-hover:translate-x-1 transition">
-                  VIEW ALL <ArrowRight className="w-3 h-3" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* ===================================================================
+          10. BEFORE & AFTER TRANSFORMATION GALLERY (Restored!)
+         =================================================================== */}
+      <BeforeAfterGallery />
 
-      {/* =====================================================================
-          SECTION 5 — SHOP BY STYLE (56% Photo Left / 44% Olive Panel Right)
-         ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 pt-2 sm:pt-3">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 home-editorial-band">
-          {/* LEFT 56% */}
-          <div className="lg:col-span-7 home-editorial-media bg-[#2E3338]">
+      {/* ===================================================================
+          11. CUSTOMER TESTIMONIALS (Minimal Editorial Quote Stage)
+         =================================================================== */}
+      <section className="py-24 sm:py-32 showroom-surface-beige border-y border-[#D8C5A5]">
+        <div className="max-w-[1100px] mx-auto px-6 sm:px-10 text-center space-y-10">
+          <p className="inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#5E604C]">
+            <span className="h-px w-8 bg-[#D6AD62]" aria-hidden="true" />
+            Client Voices
+            <span className="h-px w-8 bg-[#D6AD62]" aria-hidden="true" />
+          </p>
+
+          <div className="min-h-[200px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
-              <motion.img
-                key={activeStyle.key}
-                src={activeStyle.image}
-                alt={activeStyle.label}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.45 }}
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
+              <motion.blockquote
+                key={activeQuote.author}
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+                transition={{ duration: reduceMotion ? 0 : 0.45, ease: LUXURY_EASE }}
+                className="space-y-8"
+              >
+                <p
+                  className="text-2xl sm:text-3xl md:text-4xl font-normal italic leading-[1.35] text-[#35251C] tracking-[-0.01em]"
+                  style={{ fontFamily: 'var(--serif)' }}
+                >
+                  &ldquo;{activeQuote.quote}&rdquo;
+                </p>
+                <footer className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#35251C]">
+                    {activeQuote.author}
+                  </p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#635043]">
+                    {activeQuote.role} · {activeQuote.location}
+                  </p>
+                </footer>
+              </motion.blockquote>
             </AnimatePresence>
           </div>
 
-          {/* RIGHT 44% */}
-          <div className="lg:col-span-5 bg-[#929082] text-white p-6 sm:p-8 lg:px-10 lg:py-7 flex flex-col justify-between gap-3.5 sm:gap-4 rounded-br-[64px] md:rounded-br-[88px]">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/80">
-                SHOP BY
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                STYLE
-              </h2>
-            </div>
-
-            <div className="space-y-1.5 border-y border-white/25 py-3.5">
-              {STYLE_ITEMS.map((st, idx) => (
+          <div className="flex items-center justify-center gap-4">
+            <button
+              type="button"
+              aria-label="Previous testimonial"
+              onClick={() =>
+                setTestimonialIdx((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+              }
+              className="flex h-10 w-10 items-center justify-center border border-[#35251C]/22 text-[#35251C] hover:border-[#D6AD62] hover:bg-[#35251C] hover:text-[#F7F0E5] transition cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
+            </button>
+            <div className="flex items-center gap-2">
+              {TESTIMONIALS.map((t, idx) => (
                 <button
-                  key={st.key}
+                  key={t.author}
                   type="button"
-                  onClick={() => setStyleIdx(idx)}
-                  className={`w-full flex items-center justify-between text-left py-1 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition ${styleIdx === idx ? 'text-white' : 'text-white/55 hover:text-white/90'
-                    }`}
-                >
-                  <span>{st.label}</span>
-                  <ArrowRight
-                    className={`w-4 h-4 transition-transform ${styleIdx === idx ? 'translate-x-1 opacity-100' : 'opacity-40'
-                      }`}
-                  />
-                </button>
+                  aria-label={`View testimonial ${idx + 1}`}
+                  onClick={() => setTestimonialIdx(idx)}
+                  className={`h-[2px] transition-all cursor-pointer ${
+                    testimonialIdx === idx ? 'w-8 bg-[#35251C]' : 'w-4 bg-[#35251C]/25'
+                  }`}
+                />
               ))}
             </div>
-
-            <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              {activeStyle.description}
-            </p>
-
-            <div>
-              <Link
-                to={activeStyle.to}
-                className="inline-flex items-center gap-2 bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#434D5B] hover:text-white transition"
-              >
-                SHOP COLLECTION
-              </Link>
-            </div>
+            <button
+              type="button"
+              aria-label="Next testimonial"
+              onClick={() => setTestimonialIdx((i) => (i + 1) % TESTIMONIALS.length)}
+              className="flex h-10 w-10 items-center justify-center border border-[#35251C]/22 text-[#35251C] hover:border-[#D6AD62] hover:bg-[#35251C] hover:text-[#F7F0E5] transition cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+            </button>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 6 — PRET / FEATURED FLOORING (Reversed 44% Charcoal / 56% Photo)
-         ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-2 sm:px-3 pt-2 sm:pt-3 pb-3">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 home-editorial-band">
-          {/* LEFT 44%: Dark Charcoal Panel */}
-          <div className="lg:col-span-5 bg-[#3E4753] text-white p-6 sm:p-8 lg:px-10 lg:py-7 flex flex-col justify-between gap-4 sm:gap-5">
-            <div className="space-y-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/70">
-                EXPLORE
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em]">
-                PRET FLOORING
-              </h2>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
-                Ready-to-supply SPC click-lock planks, commercial luxury vinyl, and modular carpet tiles engineered for rapid project turnarounds without compromising interior elegance.
-              </p>
+      {/* ===================================================================
+          12. ABOUT US / SHOWROOM HERITAGE
+         =================================================================== */}
+      <section className="py-24 sm:py-32 bg-[#F7F0E5]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
+            <SectionHeading
+              eyebrow="About Krishna Enterprises"
+              title="A New Delhi Flooring House Since 2010"
+              description="Rooted in South Delhi, we source architectural carpets and hard surfaces from trusted manufacturers and help discerning clients select with clarity and confidence."
+            />
+            <div className="grid grid-cols-2 gap-6 py-5 border-y border-[#D8C5A5] text-xs">
+              <div>
+                <p className="text-[9.5px] uppercase tracking-[0.22em] text-[#5E604C]">Showroom</p>
+                <p className="mt-1.5 text-[#35251C] leading-relaxed">
+                  {businessContact.shortAddress}
+                </p>
+              </div>
+              <div>
+                <p className="text-[9.5px] uppercase tracking-[0.22em] text-[#5E604C]">Hours</p>
+                <p className="mt-1.5 text-[#35251C] leading-relaxed">
+                  {businessContact.workingHoursShort}
+                </p>
+              </div>
             </div>
-
-            <div className="flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.16em] text-white/75">
-              {categories.slice(6, 11).map((cat) => (
-                <Link
-                  key={cat._id || cat.slug}
-                  to={`/collections/category/${encodeURIComponent(cat.slug)}`}
-                  className="border border-white/25 px-3 py-1.5 hover:bg-white hover:text-[#24231F] transition"
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
-
-            <div>
-              <Link
-                to="/collections/category/spc-flooring"
-                className="inline-flex items-center gap-2 bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#929082] hover:text-white transition"
-              >
-                EXPLORE PRET
+            <div className="flex flex-wrap gap-3.5 items-center">
+              <Link to="/about" className="luxury-btn-primary">
+                Our Story <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link to="/contact" className="luxury-btn-outline-dark">
+                Visit Showroom
               </Link>
             </div>
+            <p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#635043]">
+              <Award className="w-3.5 h-3.5 text-[#D6AD62]" />
+              GSTIN Verified · {businessContact.gstin}
+            </p>
           </div>
 
-          {/* RIGHT 56%: Large Lifestyle Photograph */}
-          <div className="lg:col-span-7 home-editorial-media bg-[#2E3338]">
-            <img
-              src="/serviceImg/woodenhall1.jpeg"
-              alt="PRET Flooring Collection"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-103"
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <ParallaxImage
+              src={DEMO_ASSETS.heroModernApartment.src}
+              alt={DEMO_ASSETS.heroModernApartment.alt}
+              className="aspect-[16/11] w-full"
+              strength={30}
             />
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 7 — LOWER EDITORIAL BANDS (DIRECTLY MATCHING COCOON SCREENSHOT)
-         ===================================================================== */}
-      <div className="bg-[#929082] pt-2 pb-10 space-y-3">
-        <div className="max-w-[1440px] mx-auto px-2 sm:px-3 space-y-3">
-          {/* 7A. DESIGN PHILOSOPHY (50% Photo + 50% #434D5B Slate Panel) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 home-editorial-band">
-            <div className="home-editorial-media bg-[#2E3338]">
-              <img
-                src="/productImg/hand tufted.jpeg"
-                alt="Krishna Carpet Design Philosophy"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#24231F]/65 backdrop-blur-xs px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white hover:bg-white hover:text-[#24231F] transition"
-                >
-                  <Play className="w-3 h-3 fill-current" /> OUR STORY
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-[#434D5B] text-white p-6 sm:p-8 lg:px-10 lg:py-7 flex flex-col justify-between gap-5">
-              <div className="space-y-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
-                  DESIGN
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em]">
-                  PHILOSOPHY
-                </h2>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-lg">
-                  At Krishna Enterprises, we believe every interior starts from the ground up — sourcing durable carpets and architectural flooring that balance form, acoustics, and everyday living.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 border-t border-white/20 pt-4 text-[10px] sm:text-[11px]">
-                <div>
-                  <p className="font-bold uppercase tracking-[0.12em]">ORIGINALITY FIRST</p>
-                  <p className="mt-1 text-white/75">Thoughtfully curated surfaces, never generic stock.</p>
-                </div>
-                <div>
-                  <p className="font-bold uppercase tracking-[0.12em]">TRUSTED SOURCING</p>
-                  <p className="mt-1 text-white/75">Active in the flooring trade since 1 Feb 2010.</p>
-                </div>
-                <div>
-                  <p className="font-bold uppercase tracking-[0.12em]">SHAPED AROUND YOU</p>
-                  <p className="mt-1 text-white/75">Physical swatches &amp; sizing guidance for every room.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 7B. GET FREE CONSULTATION BANNER (#434D5B with Curved TR) */}
-          <div className="bg-[#434D5B] text-white px-7 py-6 sm:px-10 sm:py-8 rounded-tr-[48px] md:rounded-tr-[64px] flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
-                NEED HELP?
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                GET FREE CONSULTATION
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="text-right hidden sm:block">
-                <p className="text-xs font-semibold">Krishna Carpet Advisory</p>
-                <p className="text-[11px] text-white/70">
-                  {businessContact.cityLabel} · {businessContact.phoneDisplay}
-                </p>
-              </div>
-              <div className="h-11 w-11 rounded-full border-2 border-white/70 bg-[#929082] flex items-center justify-center text-xs font-bold uppercase">
-                KC
-              </div>
-              <button
-                type="button"
-                onClick={() => dispatch(openLeadPopup({ sourcePage: '/' }))}
-                className="bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#929082] hover:text-white transition"
-              >
-                TALK TO OUR EXPERT
-              </button>
-            </div>
-          </div>
-
-          {/* 7C. CUSTOMER TESTIMONIALS (3 White Cards with Selective Top Curves) */}
-          <div className="pt-3 pb-1 space-y-4">
-            <div className="flex items-end justify-between px-2 text-white">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/80">
-                  CUSTOMER
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                  TESTIMONIALS
-                </h2>
-              </div>
-              <div className="hidden sm:flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/25 text-white">
-                  <ChevronLeft className="w-4 h-4" />
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#24231F]">
-                  <ChevronRight className="w-4 h-4" />
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5">
-              {TESTIMONIALS.map((item, idx) => (
-                <div
-                  key={item.name}
-                  className={`bg-white text-[#24231F] p-6 sm:p-7 flex flex-col justify-between min-h-[210px] sm:min-h-[230px] ${idx === 0
-                    ? 'rounded-tl-[36px]'
-                    : idx === 1
-                      ? 'rounded-tr-[36px]'
-                      : 'rounded-tl-[36px]'
-                    }`}
-                >
-                  <div className="border-b border-[#E4E0D6] pb-3 mb-3.5">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em]">{item.name}</p>
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#77746D] mt-0.5">
-                      {item.role}
-                    </p>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#4A4942] leading-relaxed">{item.quote}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 7D. BEFORE & AFTER INTERIOR TRANSFORMATION */}
-          <div className="home-transformation-band bg-[#F7F5EF] overflow-hidden">
-            <BeforeAfterGallery />
-          </div>
-
-          {/* 7E. RECOGNIZED WITH AWARDS & CERTIFICATIONS (50% Photo + 50% #434D5B Curved TR) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 home-editorial-band--compact">
-            <div className="home-editorial-media bg-white">
-              <img
-                src="/serviceImg/company.jpeg"
-                alt="Krishna Enterprises Credentials"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-            </div>
-            <div className="bg-[#434D5B] text-white p-6 sm:p-8 lg:px-10 lg:py-7 rounded-tr-[48px] md:rounded-tr-[64px] flex flex-col justify-between gap-5">
-              <div className="space-y-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">
-                  RECOGNIZED WITH
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                  QUALITY &amp; CERTIFICATIONS
-                </h2>
-                <p className="text-sm font-semibold text-white">
-                  16+ Years of Verified Flooring Supply Across India
-                </p>
-                <p className="text-xs text-white/80 leading-relaxed max-w-md">
-                  Registered GST proprietorship (07CMEPT6862R1ZY) active since February 2010, supplying EN 13501-1 fire-rated carpets, E0/CARB-compliant timber, and commercial-grade SPC &amp; vinyl.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-[11px] uppercase tracking-[0.18em] text-white/75 border-t border-white/20 pt-4">
-                <span>EST. 2010</span>
-                <span>·</span>
-                <span>EN 13501-1 RATED</span>
-                <span>·</span>
-                <span>GST VERIFIED</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 7F. OUR BLOGS / JOURNAL (50% Photo + 50% White Curved BR) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 home-editorial-band--compact">
-            <div className="home-editorial-media bg-[#2E3338]">
-              <img
-                src={activeBlog.image}
-                alt={activeBlog.title}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-            </div>
-            <div className="bg-white text-[#24231F] p-6 sm:p-8 lg:px-10 lg:py-7 rounded-br-[48px] md:rounded-br-[64px] flex flex-col justify-between gap-5">
-              <div className="space-y-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#77746D]">
-                  OUR
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                  BLOGS &amp; GUIDES
-                </h2>
-                <p className="text-sm sm:text-base font-semibold text-[#24231F] leading-snug">
-                  {activeBlog.title}
-                </p>
-                <p className="text-xs text-[#77746D] leading-relaxed">{activeBlog.excerpt}</p>
-                <Link
-                  to={activeBlog.to}
-                  className="inline-block text-xs font-bold underline underline-offset-4 text-[#24231F] hover:text-[#434D5B]"
-                >
-                  Read More
-                </Link>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous article"
-                  onClick={() => setBlogIdx((i) => (i - 1 + BLOG_POSTS.length) % BLOG_POSTS.length)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#24231F] text-white hover:bg-[#434D5B] transition"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next article"
-                  onClick={() => setBlogIdx((i) => (i + 1) % BLOG_POSTS.length)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#24231F] text-white hover:bg-[#434D5B] transition"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* 7G. STORIES IN THE MEDIA & PRESS (Reversed: 50% White Curved BL + 50% Photo) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 home-editorial-band--compact">
-            <div className="bg-white text-[#24231F] p-6 sm:p-8 lg:px-10 lg:py-7 rounded-bl-[48px] md:rounded-bl-[64px] flex flex-col justify-center gap-4 order-2 lg:order-1">
-              <div className="space-y-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#77746D]">
-                  STORIES IN THE
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                  MEDIA &amp; SHOWCASE
-                </h2>
-                <p className="text-sm font-semibold text-[#24231F]">
-                  Featured Across Residential, Corporate &amp; Hospitality Interiors
-                </p>
-                <p className="text-xs text-[#77746D] leading-relaxed">
-                  Explore our portfolio of completed carpet tile fit-outs, engineered timber residences, boutique hotel corridors, and rooftop turf transformations across Delhi NCR and India.
-                </p>
-                <Link
-                  to="/portfolio"
-                  className="inline-block text-xs font-bold underline underline-offset-4 text-[#24231F] hover:text-[#434D5B]"
-                >
-                  Read More
-                </Link>
-              </div>
-            </div>
-            <div className="home-editorial-media bg-[#2E3338] order-1 lg:order-2">
-              <img
-                src="/productImg/Axminister Carpet 4.jpeg"
-                alt="Krishna Carpet Media & Showcase"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      {/* ===================================================================
+          13. PRIVATE CONSULTATION & CONTACT CTA
+         =================================================================== */}
+      <ConsultationBanner onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/' }))} />
+    </main>
   );
 }

@@ -15,8 +15,8 @@
   width: 35px;
   height: 35px;
   place-items: center;
-  border: 1px solid rgba(48, 46, 41, 0.26);
-  color: #302e29;
+  border: 1px solid rgba(53, 37, 28, 0.26);
+  color: #35251C;
   background: transparent;
   cursor: pointer;
   transition:
@@ -28,9 +28,9 @@
 
 .editorial-site .collection-carousel__controls button:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: #8c806f;
-  color: #f7f5ef;
-  background: #302e29;
+  border-color: #92947A;
+  color: #F7F0E5;
+  background: #35251C;
 }
 
 .editorial-site .collection-carousel__controls button:disabled {
@@ -40,7 +40,7 @@
 
 .editorial-site .collection-carousel__controls span {
   min-width: 42px;
-  color: #746957;
+  color: #5E604C;
   font-size: 9px;
   letter-spacing: 0.09em;
   text-align: center;
@@ -59,7 +59,7 @@
 }
 
 .editorial-site .collection-carousel__viewport:focus-visible {
-  outline: 2px solid #8c806f;
+  outline: 2px solid #92947A;
   outline-offset: 5px;
 }
 
@@ -82,7 +82,7 @@
   position: absolute;
   z-index: 2;
   inset: 12px;
-  border: 1px solid rgba(212, 175, 55, 0);
+  border: 1px solid rgba(214, 173, 98, 0);
   content: '';
   opacity: 0;
   pointer-events: none;
@@ -91,7 +91,7 @@
 
 .editorial-site .collection-tile:hover::before,
 .editorial-site .collection-tile:focus-within::before {
-  border-color: rgba(212, 175, 55, 0.82);
+  border-color: rgba(214, 173, 98, 0.82);
   opacity: 1;
 }
 
@@ -131,7 +131,7 @@
 .editorial-site .collection-carousel__indicator {
   width: 16px;
   height: 2px;
-  background: rgba(140, 128, 111, 0.42);
+  background: rgba(146, 148, 122, 0.42);
   transition: width 240ms ease, background-color 240ms ease;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .editorial-site .collection-carousel :focus-visible {
-  outline: 2px solid #8c806f;
+  outline: 2px solid #92947A;
   outline-offset: 3px;
 }
 

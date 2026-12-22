@@ -337,7 +337,7 @@ export function CarpetAssistant() {
                                 key={prod.id}
                                 to={`/collections/product/${encodeURIComponent(prod.slug || prod.id)}`}
                                 onClick={() => setIsOpen(false)}
-                                className="flex items-center gap-2.5 rounded-xl border border-[#E4E0D6] bg-white p-2 hover:border-[#B99A52] transition"
+                                className="flex items-center gap-2.5 rounded-xl border border-[#D8C5A5] bg-white p-2 hover:border-[#D6AD62] transition"
                               >
                                 {prod.images?.[0] && (
                                   <img
@@ -348,16 +348,16 @@ export function CarpetAssistant() {
                                   />
                                 )}
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-xs font-semibold text-[#24231F] truncate">
+                                  <p className="text-xs font-semibold text-[#35251C] truncate">
                                     {prod.name}
                                   </p>
                                   {prod.category && (
-                                    <p className="text-[11px] text-[#77746D] truncate">
+                                    <p className="text-[11px] text-[#635043] truncate">
                                       {prod.category}
                                     </p>
                                   )}
                                 </div>
-                                <ArrowUpRight size={14} className="text-[#B99A52] shrink-0" />
+                                <ArrowUpRight size={14} className="text-[#D6AD62] shrink-0" />
                               </Link>
                             ))}
                           </div>

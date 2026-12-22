@@ -24,13 +24,24 @@ export function AdminResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-white flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF37]/25 bg-[#151515] p-8 shadow-2xl">
-        <h1 className="text-2xl font-semibold">Reset Password</h1>
+    <div className="min-h-screen bg-[#17130F] text-[#F7F0E5] flex items-center justify-center p-6">
+      <div className="w-full max-w-md border border-[#D6AD62]/35 bg-[#FAF5EC] p-9 text-[#35251C] shadow-2xl">
+        <p className="text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#D6AD62]">
+          Krishna Enterprises
+        </p>
+        <h1 className="mt-2 text-3xl font-normal" style={{ fontFamily: 'var(--serif)' }}>
+          Reset Password
+        </h1>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          {errorMsg && <div className="rounded bg-red-500/10 p-3 text-xs text-red-300">{errorMsg}</div>}
+          {errorMsg && (
+            <div className="border border-[#9F2D2B]/35 bg-[#9F2D2B]/8 p-3 text-xs text-[#7C2422]">
+              {errorMsg}
+            </div>
+          )}
           {successMsg && (
-            <div className="rounded bg-emerald-500/10 p-3 text-xs text-emerald-300">{successMsg}</div>
+            <div className="border border-emerald-700/25 bg-emerald-50 p-3 text-xs text-emerald-900">
+              {successMsg}
+            </div>
           )}
           <input
             type="text"
@@ -38,7 +49,7 @@ export function AdminResetPasswordPage() {
             placeholder="Reset Token"
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+            className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
           />
           <input
             type="password"
@@ -47,18 +58,14 @@ export function AdminResetPasswordPage() {
             placeholder="New Password (min 8 characters)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+            className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
           />
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full rounded-lg bg-[#D4AF37] py-2.5 text-sm font-semibold text-black"
-          >
-            {isLoading ? 'Resetting...' : 'Reset Password'}
+          <button type="submit" disabled={isLoading} className="luxury-btn-primary w-full">
+            {isLoading ? 'Resetting…' : 'Reset Password'}
           </button>
         </form>
-        <div className="mt-4 text-center">
-          <Link to="/admin/login" className="text-xs text-neutral-400 hover:text-white">
+        <div className="mt-5 text-center border-t border-[#D8C5A5] pt-4">
+          <Link to="/admin/login" className="text-[10px] uppercase tracking-[0.2em] text-[#635043] hover:text-[#35251C]">
             Back to Login
           </Link>
         </div>

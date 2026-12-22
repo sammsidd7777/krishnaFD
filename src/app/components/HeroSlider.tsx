@@ -103,8 +103,8 @@ export function HeroSlider({ config }: { config: HeroSliderConfig }) {
   };
 
   const shadeBackground = config.alignment === 'center'
-    ? `linear-gradient(180deg, rgba(28, 24, 20, ${activeSlide.overlayIntensity * 0.72}) 0%, rgba(28, 24, 20, ${activeSlide.overlayIntensity * 0.52}) 52%, rgba(28, 24, 20, ${activeSlide.overlayIntensity}) 100%)`
-    : `linear-gradient(90deg, rgba(28, 24, 20, ${activeSlide.overlayIntensity}) 0%, rgba(28, 24, 20, ${activeSlide.overlayIntensity * 0.76}) 48%, rgba(28, 24, 20, 0.16) 100%), linear-gradient(0deg, rgba(28, 24, 20, 0.34), transparent 52%)`;
+    ? `linear-gradient(180deg, rgba(23, 19, 15, ${activeSlide.overlayIntensity * 0.72}) 0%, rgba(23, 19, 15, ${activeSlide.overlayIntensity * 0.52}) 52%, rgba(23, 19, 15, ${activeSlide.overlayIntensity}) 100%)`
+    : `linear-gradient(90deg, rgba(23, 19, 15, ${activeSlide.overlayIntensity}) 0%, rgba(23, 19, 15, ${activeSlide.overlayIntensity * 0.76}) 48%, rgba(23, 19, 15, 0.16) 100%), linear-gradient(0deg, rgba(23, 19, 15, 0.34), transparent 52%)`;
 
   return (
     <section

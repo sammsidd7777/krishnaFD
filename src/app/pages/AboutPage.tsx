@@ -1,133 +1,155 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
+import { DEMO_ASSETS } from '../../data/demoAssets';
 import { useAppDispatch } from '../../store';
 import { openLeadPopup } from '../../store/slices/uiSlice';
 import { ConsultationBanner, EditorialHero } from '../components/design-system/LuxuryUI';
+import { AnimatedStat, CurtainImage, EditorialReveal } from '../components/motion/LuxuryMotion';
+import { businessContact } from '../../config/businessContact';
+
+const PILLARS = [
+  {
+    index: '01',
+    title: 'Curated Product Range',
+    text: 'Modular carpet tiles, woven Axminster broadloom, European oak, SPC, vinyl, bamboo, and exterior decking.',
+  },
+  {
+    index: '02',
+    title: 'Physical Swatch Review',
+    text: 'Assess authentic shade, pile density, and tactile finish directly inside your lighting before placing an order.',
+  },
+  {
+    index: '03',
+    title: 'Project-Led Sourcing',
+    text: 'Structured supply planning for offices, boutique hotels, auditoriums, retail showrooms, and private residences.',
+  },
+  {
+    index: '04',
+    title: 'Transparent Guidance',
+    text: 'Honest material comparisons, clear commercial terms, and installation coordination aligned per site scope.',
+  },
+];
 
 export function AboutPage() {
   const dispatch = useAppDispatch();
 
   return (
-    <div className="bg-[#F7F5EF] text-[#24231F] min-h-screen">
+    <main className="bg-[#F7F0E5] text-[#35251C] min-h-screen">
       <EditorialHero
-        eyebrow="ESTABLISHED 1 FEBRUARY 2010 · NEW DELHI"
-        title="ABOUT KRISHNA CARPET"
-        description="Flooring choices, thoughtfully sourced. Serving residential, commercial, and hospitality interiors across India with curated carpets, timber, SPC, vinyl, and outdoor decking."
-        backgroundImage="/serviceImg/room1.jpeg"
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'About Us' }]}
+        eyebrow="Established 1 February 2010 · New Delhi"
+        title="About Krishna Enterprises"
+        description="Flooring choices, thoughtfully sourced. Serving residential, commercial, and hospitality interiors across India with enduring materials and transparent advisory."
+        backgroundImage={DEMO_ASSETS.macroOiledParquet.src}
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
       />
 
-      <div className="max-w-[1440px] mx-auto px-2 sm:px-3 py-3 space-y-3">
-        {/* Split 1: Company Story (58% Photo / 42% Olive-Taupe Curved BR) */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-1.5">
-          <div className="lg:col-span-7 min-h-[360px] lg:min-h-[500px] overflow-hidden bg-[#2E3338]">
-            <img
-              src="/serviceImg/woodenhall1.jpeg"
-              alt="Krishna Enterprises Story"
-              className="h-full w-full object-cover"
-            />
-          </div>
+      {/* Story Split */}
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="lg:col-span-7">
+          <CurtainImage
+            src={DEMO_ASSETS.naturalOakLiving.src}
+            alt={DEMO_ASSETS.naturalOakLiving.alt}
+            className="aspect-[16/11] w-full"
+          />
+        </div>
+        <EditorialReveal className="lg:col-span-5 space-y-5">
+          <p className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D6AD62]">
+            <span className="h-px w-8 bg-[#D6AD62]" /> Our Heritage
+          </p>
+          <h2
+            className="text-4xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08]"
+            style={{ fontFamily: 'var(--serif)' }}
+          >
+            Sixteen Years of Material Integrity
+          </h2>
+          <p className="text-xs sm:text-sm text-[#4C3B31] leading-[1.9] font-light">
+            Active in the flooring trade since 1 February 2010, Krishna Enterprises operates as a
+            dedicated architectural flooring house in South Delhi. We source carpets, engineered
+            wood, bamboo, waterproof SPC, luxury vinyl, and outdoor decking through vetted external
+            manufacturers.
+          </p>
+          <p className="text-xs sm:text-sm text-[#4C3B31] leading-[1.9] font-light">
+            Our philosophy is unhurried and precise: help homeowners, architects, and project leads
+            compare authentic specifications side by side so every floor honors the architecture
+            around it.
+          </p>
 
-          <div className="lg:col-span-5 bg-[#929082] text-white p-8 sm:p-12 rounded-br-[64px] md:rounded-br-[84px] flex flex-col justify-between space-y-8">
-            <div className="space-y-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/80">
-                OUR STORY
-              </p>
-              <h2 className="text-3xl font-bold uppercase tracking-[0.05em]">
-                16+ YEARS OF FLOORING SOURCING
-              </h2>
-              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                Active in the flooring trade since 1 February 2010, Krishna Enterprises operates as a dedicated flooring products trading and supply business in New Delhi. We source carpets, engineered wood, bamboo, waterproof SPC, vinyl, and outdoor decking through vetted external manufacturers and suppliers.
-              </p>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                Our goal is simple: help homeowners, architects, interior designers, and corporate buyers evaluate real specifications side by side and choose materials suited to space usage, acoustics, and budget.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 border-t border-white/25 pt-5 text-[11px]">
-              <div>
-                <p className="text-xl font-bold">2010</p>
-                <p className="text-white/75 uppercase tracking-wider text-[10px]">Established</p>
-              </div>
-              <div>
-                <p className="text-xl font-bold">12+</p>
-                <p className="text-white/75 uppercase tracking-wider text-[10px]">Categories</p>
-              </div>
-              <div>
-                <p className="text-xl font-bold">GST</p>
-                <p className="text-white/75 uppercase tracking-wider text-[10px]">Registered</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Split 2: Craftsmanship & Quality (Reversed 50% #434D5B / 50% Photo) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
-          <div className="bg-[#434D5B] text-white p-8 sm:p-12 flex flex-col justify-between space-y-8 order-2 lg:order-1">
-            <div className="space-y-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/75">
-                EXPERTISE &amp; PILLARS
-              </p>
-              <h2 className="text-3xl font-bold uppercase tracking-[0.05em]">
-                SPECIFICATION-LED GUIDANCE
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                Rather than pushing generic stock, we coordinate physical swatch reviews, technical datasheets, layout quantity calculations, and dependable bulk supply scheduling.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-5 border-t border-white/20 pt-6 text-xs">
-              <div>
-                <p className="font-bold uppercase tracking-[0.14em]">01. PRODUCT RANGE</p>
-                <p className="mt-1 text-white/75">
-                  Modular carpet tiles, Axminster &amp; broadloom carpets, oak timber, SPC, vinyl, and outdoor turf.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold uppercase tracking-[0.14em]">02. SWATCH COORDINATION</p>
-                <p className="mt-1 text-white/75">
-                  Physical sample review to confirm colour shade, pile weight, and surface finish before ordering.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold uppercase tracking-[0.14em]">03. PROJECT FOCUS</p>
-                <p className="mt-1 text-white/75">
-                  Dedicated supply planning for offices, hotels, cinemas, retail showrooms, and private residences.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold uppercase tracking-[0.14em]">04. TRANSPARENCY</p>
-                <p className="mt-1 text-white/75">
-                  Clear commercial terms, honest material comparisons, and specialist installation coordination per project.
-                </p>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-3 gap-6 pt-5 border-t border-[#D8C5A5]">
             <div>
-              <Link
-                to="/collections"
-                className="inline-flex items-center gap-2 bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#929082] hover:text-white transition"
+              <p className="text-3xl text-[#35251C]" style={{ fontFamily: 'var(--serif)' }}>
+                <AnimatedStat value={2010} />
+              </p>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-[#5E604C] mt-1">Founded</p>
+            </div>
+            <div>
+              <p className="text-3xl text-[#35251C]" style={{ fontFamily: 'var(--serif)' }}>
+                <AnimatedStat value={12} suffix="+" />
+              </p>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-[#5E604C] mt-1">Collections</p>
+            </div>
+            <div>
+              <p className="text-3xl text-[#D6AD62]" style={{ fontFamily: 'var(--serif)' }}>
+                GST
+              </p>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-[#5E604C] mt-1">Verified</p>
+            </div>
+          </div>
+          <p className="text-[10px] font-mono text-[#635043] pt-1">
+            GSTIN: {businessContact.gstin}
+          </p>
+        </EditorialReveal>
+      </section>
+
+      {/* Four Pillars */}
+      <section className="showroom-surface-dark text-[#F7F0E5] py-20 sm:py-28">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D6AD62]">
+                Design Philosophy
+              </p>
+              <h2
+                className="text-4xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08]"
+                style={{ fontFamily: 'var(--serif)' }}
               >
-                EXPLORE COLLECTIONS <ArrowRight className="w-3.5 h-3.5" />
+                Specification-Led Guidance
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-8 pt-4 border-t border-[#F7F0E5]/12">
+              {PILLARS.map((item) => (
+                <div key={item.index} className="space-y-2">
+                  <span className="text-[10px] font-mono tracking-[0.2em] text-[#D6AD62]">
+                    {item.index}
+                  </span>
+                  <h3 className="text-2xl font-normal" style={{ fontFamily: 'var(--serif)' }}>
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#F7F0E5]/65 leading-[1.8] font-light">{item.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2">
+              <Link to="/collections" className="luxury-btn-light">
+                Explore Collections <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="min-h-[340px] lg:min-h-[480px] overflow-hidden bg-[#2E3338] order-1 lg:order-2">
-            <img
-              src="/serviceImg/company1.jpeg"
-              alt="Krishna Carpet Quality and Craftsmanship"
-              className="h-full w-full object-cover"
+          <div className="lg:col-span-6">
+            <CurtainImage
+              src={DEMO_ASSETS.studioCarpetTiles.src}
+              alt={DEMO_ASSETS.studioCarpetTiles.alt}
+              className="aspect-[4/3] w-full"
             />
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <div className="bg-[#929082] py-4 mt-3">
-        <ConsultationBanner
-          onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/about' }))}
-        />
-      </div>
-    </div>
+      <ConsultationBanner
+        onOpenQuote={() => dispatch(openLeadPopup({ sourcePage: '/about' }))}
+      />
+    </main>
   );
 }

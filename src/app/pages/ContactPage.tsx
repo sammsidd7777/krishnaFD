@@ -1,6 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock3,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import { useSubmitContactMutation } from '../../store/api/baseApi';
+import { DEMO_ASSETS } from '../../data/demoAssets';
 import { EditorialHero } from '../components/design-system/LuxuryUI';
 import {
   businessContact,
@@ -26,7 +35,7 @@ export function ContactPage() {
     try {
       const res = await submitContact({ name, email, phone, subject, message }).unwrap();
       setSuccessMsg(
-        res?.message || 'Thank you for reaching out. Our team will contact you shortly.'
+        res?.message || 'Thank you for reaching out. Our New Delhi desk will contact you shortly.'
       );
       setName('');
       setEmail('');
@@ -34,7 +43,10 @@ export function ContactPage() {
       setSubject('');
       setMessage('');
     } catch (err: any) {
-      setErrorMsg(err?.data?.message || 'Unable to send your message. Please try again.');
+      setErrorMsg(
+        err?.data?.message ||
+          'Unable to send your message right now. Please reach us directly via WhatsApp or phone.'
+      );
     }
   };
 
@@ -42,88 +54,109 @@ export function ContactPage() {
     'Hello Krishna Enterprises, I would like to enquire about carpets and flooring.'
   );
 
+  const inputClass =
+    'w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-4 py-3 text-sm text-[#35251C] placeholder:text-[#635043]/75 focus:border-[#D6AD62] focus:bg-[#FAF5EC] focus:outline-none transition';
+
   return (
-    <div className="bg-[#F7F5EF] text-[#24231F] min-h-screen">
+    <main className="bg-[#F7F0E5] text-[#35251C] min-h-screen">
       <EditorialHero
-        eyebrow="ENQUIRY DESK · NEW DELHI"
-        title="CONTACT US"
-        description="Reach out with your product category, approximate square footage, delivery location, and expected timeline for tailored swatch and quotation support."
-        backgroundImage="/serviceImg/room2.jpeg"
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
+        eyebrow="Enquiry Desk · New Delhi"
+        title="Contact & Showroom"
+        description="Share your preferred collection, approximate square footage, city, and timeline for physical swatch coordination and a tailored quotation."
+        backgroundImage={DEMO_ASSETS.heroModernApartment.src}
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
       />
 
-      <div className="max-w-[1440px] mx-auto px-2 sm:px-3 py-4 space-y-3">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5">
-          {/* LEFT 5 cols: #434D5B Slate Contact Details Panel */}
-          <div className="lg:col-span-5 bg-[#434D5B] text-white p-8 sm:p-12 rounded-tr-[48px] md:rounded-tr-[64px] flex flex-col justify-between space-y-8">
+      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Dark Contact Panel */}
+          <div className="lg:col-span-5 showroom-surface-dark text-[#F7F0E5] p-8 sm:p-12 flex flex-col justify-between gap-10 border border-[#D6AD62]/25">
             <div className="space-y-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-white/75">
-                KRISHNA ENTERPRISES
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D6AD62]">
+                Krishna Enterprises
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                SPEAK WITH OUR TEAM
+              <h2
+                className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-tight"
+                style={{ fontFamily: 'var(--serif)' }}
+              >
+                Speak With Our Material Desk
               </h2>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Product enquiries, physical sample requests, bulk corporate supply, and project quotations.
+              <p className="text-xs sm:text-sm text-[#F7F0E5]/70 leading-[1.85] font-light">
+                Private consultations, physical swatch dispatches, commercial BOQ requests, and
+                residential showroom visits.
               </p>
             </div>
 
-            <div className="space-y-4 text-xs sm:text-sm border-t border-white/20 pt-6">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white/80" />
+            <div className="space-y-5 text-xs sm:text-sm border-t border-[#F7F0E5]/12 pt-7 font-light">
+              <a
+                href={businessContact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3.5 text-[#F7F0E5]/85 hover:text-[#D6AD62] transition"
+              >
+                <MapPin className="w-4 h-4 shrink-0 mt-1 text-[#D6AD62]" />
                 <span>{businessContact.fullAddress}</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 shrink-0 text-white/80" />
-                <a href={createPhoneHref()} className="hover:underline">
+              </a>
+              <div className="flex items-center gap-3.5">
+                <Phone className="w-4 h-4 shrink-0 text-[#D6AD62]" />
+                <a href={createPhoneHref()} className="hover:text-[#D6AD62] transition">
                   {businessContact.phoneDisplay}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 shrink-0 text-white/80" />
-                <a href={createMailtoHref()} className="hover:underline">
+              <div className="flex items-center gap-3.5">
+                <Mail className="w-4 h-4 shrink-0 text-[#D6AD62]" />
+                <a href={createMailtoHref()} className="hover:text-[#D6AD62] break-all transition">
                   {businessContact.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Clock3 className="w-4 h-4 shrink-0 text-white/80" />
+              <div className="flex items-center gap-3.5 text-[#F7F0E5]/65">
+                <Clock3 className="w-4 h-4 shrink-0 text-[#D6AD62]" />
                 <span>{businessContact.workingHours}</span>
               </div>
             </div>
 
-            {whatsappHref && (
-              <div>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#24231F] hover:bg-[#929082] hover:text-white transition"
-                >
-                  <MessageCircle className="w-4 h-4" /> WHATSAPP OUR TEAM
-                </a>
-              </div>
-            )}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="luxury-btn-light"
+              >
+                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Advisory
+              </a>
+              <a
+                href={businessContact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="luxury-btn-outline-light"
+              >
+                Directions <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
-          {/* RIGHT 7 cols: Crisp White Enquiry Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E4E0D6] p-8 sm:p-12 rounded-br-[48px] md:rounded-br-[64px] space-y-6">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#77746D]">
-                SEND AN ENQUIRY
+          {/* Enquiry Form */}
+          <div className="lg:col-span-7 bg-[#FAF5EC] border border-[#D8C5A5] p-8 sm:p-12 space-y-6">
+            <div className="space-y-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D6AD62]">
+                Direct Message
               </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em]">
-                REQUEST A QUOTE OR SAMPLE
+              <h2
+                className="text-3xl sm:text-4xl font-normal tracking-[-0.02em]"
+                style={{ fontFamily: 'var(--serif)' }}
+              >
+                Request a Quotation or Sample
               </h2>
             </div>
 
             {successMsg && (
-              <div className="border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800 flex items-center gap-2">
+              <div className="border border-emerald-700/25 bg-emerald-50 p-4 text-xs text-emerald-900 flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
             )}
             {errorMsg && (
-              <div className="border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
+              <div className="border border-[#9F2D2B]/35 bg-[#9F2D2B]/8 p-4 text-xs text-[#7C2422]">
                 {errorMsg}
               </div>
             )}
@@ -136,7 +169,7 @@ export function ContactPage() {
                   placeholder="Full Name *"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                  className={inputClass}
                 />
                 <input
                   type="tel"
@@ -144,7 +177,7 @@ export function ContactPage() {
                   placeholder="Phone / WhatsApp *"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
@@ -155,37 +188,37 @@ export function ContactPage() {
                   placeholder="Email Address *"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                  className={inputClass}
                 />
                 <input
                   type="text"
-                  placeholder="Product / Category Interest"
+                  placeholder="Collection / Material Interest"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                  className={inputClass}
                 />
               </div>
 
               <textarea
-                rows={4}
+                rows={5}
                 required
-                placeholder="Tell us about your space, approximate area (sq ft), city, and timeline *"
+                placeholder="Tell us about your project, approximate area (sq ft), delivery location, and timeline *"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full border border-[#D4D1C7] bg-[#F7F5EF] px-4 py-3 text-sm text-[#24231F] focus:border-[#434D5B] focus:outline-none"
+                className={inputClass}
               />
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="bg-[#434D5B] px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white hover:bg-[#24231F] disabled:opacity-60 transition"
+                className="luxury-btn-primary disabled:opacity-60"
               >
-                {isLoading ? 'SENDING...' : 'SUBMIT ENQUIRY'}
+                {isLoading ? 'Sending Message…' : 'Submit Private Enquiry'}
               </button>
             </form>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

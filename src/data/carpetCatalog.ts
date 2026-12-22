@@ -258,7 +258,7 @@ export const SAMPLE_ROOM_PRESETS: SampleRoomPreset[] = [
     id: 'living-room',
     label: 'Sunlit Living Room',
     roomType: 'Residential',
-    src: '/productImg/slider1.jpg',
+    src: '/demoImg/hero-luxury-living.jpg',
     suggestedQuad: [
       { x: 0.25, y: 0.64 },
       { x: 0.78, y: 0.64 },

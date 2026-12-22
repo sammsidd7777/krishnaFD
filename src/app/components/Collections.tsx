@@ -33,7 +33,7 @@ export function Collections() {
           return images.length ? (index + 1) % images.length : 0;
         }),
       );
-    }, 5000);
+    }, 5001);
 
     return () => window.clearInterval(interval);
   }, []);

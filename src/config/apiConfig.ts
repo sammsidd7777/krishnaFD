@@ -3,9 +3,7 @@ const PRODUCTION_BACKEND_ORIGIN = 'https://krishnabd.onrender.com';
 // Put import.meta.env.PROD branch statically so Rollup tree-shakes dev strings out of production builds
 const resolvedOrigin = (() => {
   const configured = (
-    import.meta.env.VITE_API_BASE_URL ||
-    import.meta.env.VITE_API_URL ||
-    ''
+    import.meta.env.VITE_API_BASE_URL || ''
   )
     .trim()
     .replace(/\/+$/, '')

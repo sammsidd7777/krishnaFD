@@ -5,7 +5,7 @@ React + Vite editorial web application for **Krishna Enterprises** (carpets, mod
 ## Architecture & Environment Separation
 
 ### Public Frontend Configuration
-- **Backend API Base URL**: Configured via `VITE_API_BASE_URL` (see `.env.example`) and centralized in `src/config/apiConfig.ts`. Localhost URLs are automatically ignored during production builds.
+- **Backend API Base URL**: Centralized in `src/config/apiConfig.ts`. Local development uses the Vite proxy to `BACKEND_PORT` (default `5001`) when `VITE_API_BASE_URL` is unset. Production builds use `VITE_API_BASE_URL` or default to `https://krishnabd.onrender.com`.
 - **Public Business Contact Details**: Centralized in `src/config/businessContact.ts`. Because phone numbers, WhatsApp links, and business email addresses are intentionally displayed on the public website, do **not** store them as secret environment variables in Netlify.
 
 ### Private Backend Credentials (Server-Only)
@@ -15,7 +15,10 @@ All confidential credentials must remain strictly on the backend server (`proces
 - `GEMINI_API_KEY`
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-- `ALLOWED_ORIGINS`
+
+`ALLOWED_ORIGINS` is a comma-separated CORS allowlist, not a secret. On Render,
+include `https://krishna-flooring.netlify.app` and any additional deployed
+frontend origins. Local development origins are allowed by the backend.
 
 ## Local Development
 
@@ -40,3 +43,7 @@ npm run build
 ```
 
 Vite outputs the static bundle to `dist/`, with SPA routing and security headers configured in `netlify.toml`.
+
+Netlify needs no API variable for the default deployment. Optionally set
+`VITE_API_BASE_URL=https://krishnabd.onrender.com` to make the production API
+origin explicit; do not add server credentials to Netlify.

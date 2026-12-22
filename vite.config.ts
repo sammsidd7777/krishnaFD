@@ -1,8 +1,11 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import path from 'path'
 import { readFile } from 'node:fs/promises'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+
+const env = loadEnv('development', process.cwd(), 'BACKEND_')
+const backendPort = Number(env.BACKEND_PORT) || 5001
 
 // Keep the source filename intact while serving the extensionless JPEG correctly in development.
 function serveExtensionlessHomeImage(): Plugin {
@@ -48,15 +51,15 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: `http://127.0.0.1:${Number(process.env.BACKEND_PORT)}`,
+        target: `http://127.0.0.1:${backendPort}`,
         changeOrigin: true,
       },
       '/uploads': {
-        target: `http://127.0.0.1:${Number(process.env.BACKEND_PORT)}`,
+        target: `http://127.0.0.1:${backendPort}`,
         changeOrigin: true,
       },
       '/socket.io': {
-        target: `http://127.0.0.1:${Number(process.env.BACKEND_PORT)}`,
+        target: `http://127.0.0.1:${backendPort}`,
         ws: true,
         changeOrigin: true,
       },

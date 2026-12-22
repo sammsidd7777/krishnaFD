@@ -64,32 +64,33 @@ export function AdminRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-white flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF37]/25 bg-[#151515] p-8 shadow-2xl">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">Krishna Carpet</p>
-        <h1 className="mt-2 text-2xl font-semibold">Initial Admin Registration</h1>
+    <div className="min-h-screen bg-[#17130F] text-[#F7F0E5] flex items-center justify-center p-6">
+      <div className="w-full max-w-md border border-[#D6AD62]/35 bg-[#FAF5EC] p-9 text-[#35251C] shadow-2xl">
+        <p className="text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#D6AD62]">
+          Krishna Enterprises
+        </p>
+        <h1 className="mt-2 text-3xl font-normal" style={{ fontFamily: 'var(--serif)' }}>
+          Initial Admin Registration
+        </h1>
 
         {checkingStatus ? (
-          <p className="mt-6 text-sm text-neutral-400">Checking registration status...</p>
+          <p className="mt-6 text-xs text-[#635043]">Checking registration status…</p>
         ) : !isOpen ? (
           <div className="mt-6 space-y-4">
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+            <div className="border border-[#D6AD62]/45 bg-[#F7F0E5] p-4 text-xs text-[#35251C] leading-relaxed">
               Initial administrator registration is closed. Please sign in or request an admin invitation.
             </div>
-            <Link
-              to="/admin/login"
-              className="block w-full rounded-lg bg-[#D4AF37] py-2.5 text-center text-sm font-semibold text-black"
-            >
+            <Link to="/admin/login" className="luxury-btn-primary w-full">
               Go to Admin Login
             </Link>
           </div>
         ) : step === 'details' ? (
           <form onSubmit={handleInitiate} className="mt-6 space-y-4">
-            <p className="text-xs text-neutral-400">
+            <p className="text-xs text-[#635043] leading-relaxed">
               Only the authorized administrator identity can complete initial registration. Email and mobile OTP verification are required.
             </p>
             {errorMsg && (
-              <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+              <div className="border border-[#9F2D2B]/35 bg-[#9F2D2B]/8 p-3 text-xs text-[#7C2422]">
                 {errorMsg}
               </div>
             )}
@@ -99,7 +100,7 @@ export function AdminRegisterPage() {
               placeholder="Full Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
             <input
               type="email"
@@ -107,7 +108,7 @@ export function AdminRegisterPage() {
               placeholder="Authorized Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
             <input
               type="tel"
@@ -115,25 +116,21 @@ export function AdminRegisterPage() {
               placeholder="Authorized Mobile Number"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
-            <button
-              type="submit"
-              disabled={initiating}
-              className="w-full rounded-lg bg-[#D4AF37] py-2.5 text-sm font-semibold text-black hover:bg-[#E5C158] disabled:opacity-60"
-            >
-              {initiating ? 'Sending OTPs...' : 'Verify Identity & Send OTPs'}
+            <button type="submit" disabled={initiating} className="luxury-btn-primary w-full disabled:opacity-60">
+              {initiating ? 'Sending OTPs…' : 'Verify Identity & Send OTPs'}
             </button>
           </form>
         ) : (
           <form onSubmit={handleComplete} className="mt-6 space-y-4">
             {infoMsg && (
-              <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+              <div className="border border-emerald-700/25 bg-emerald-50 p-3 text-xs text-emerald-900">
                 {infoMsg}
               </div>
             )}
             {errorMsg && (
-              <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+              <div className="border border-[#9F2D2B]/35 bg-[#9F2D2B]/8 p-3 text-xs text-[#7C2422]">
                 {errorMsg}
               </div>
             )}
@@ -143,7 +140,7 @@ export function AdminRegisterPage() {
               placeholder="Email OTP"
               value={emailOtp}
               onChange={(e) => setEmailOtp(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
             <input
               type="text"
@@ -151,7 +148,7 @@ export function AdminRegisterPage() {
               placeholder="Mobile OTP"
               value={mobileOtp}
               onChange={(e) => setMobileOtp(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
             <input
               type="password"
@@ -160,20 +157,16 @@ export function AdminRegisterPage() {
               placeholder="Set Password (min 8 chars)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2.5 text-sm text-white"
+              className="w-full border border-[#D8C5A5] bg-[#F7F0E5]/55 px-3.5 py-2.5 text-sm text-[#35251C]"
             />
-            <button
-              type="submit"
-              disabled={completing}
-              className="w-full rounded-lg bg-[#D4AF37] py-2.5 text-sm font-semibold text-black hover:bg-[#E5C158] disabled:opacity-60"
-            >
-              {completing ? 'Creating Admin...' : 'Complete Registration'}
+            <button type="submit" disabled={completing} className="luxury-btn-primary w-full disabled:opacity-60">
+              {completing ? 'Creating Admin…' : 'Complete Registration'}
             </button>
           </form>
         )}
 
-        <div className="mt-6 border-t border-white/10 pt-4 text-center">
-          <Link to="/admin/login" className="text-xs text-neutral-400 hover:text-white">
+        <div className="mt-6 border-t border-[#D8C5A5] pt-4 text-center">
+          <Link to="/admin/login" className="text-[10px] uppercase tracking-[0.2em] text-[#635043] hover:text-[#35251C]">
             Already registered? Sign in
           </Link>
         </div>

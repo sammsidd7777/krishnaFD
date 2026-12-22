@@ -27,29 +27,29 @@ function renderReportMarkdown(markdown: string) {
       return (
         <h4
           key={idx}
-          className="mt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-[#242424] border-b border-[#E8E6DF] pb-1.5"
+          className="mt-5 mb-2 text-xs font-semibold uppercase tracking-wider text-[#35251C] border-b border-[#D8C5A5] pb-1.5"
         >
-          <span className="inline-block rounded bg-[#F8D65C] px-2 py-0.5 mr-2">AI</span>
+          <span className="inline-block rounded bg-[#D6AD62] px-2 py-0.5 mr-2">AI</span>
           {trimmed.replace(/^##\s+/, '')}
         </h4>
       );
     }
     if (trimmed.startsWith('### ')) {
       return (
-        <h5 key={idx} className="mt-3 mb-1 text-sm font-semibold text-[#242424]">
+        <h5 key={idx} className="mt-3 mb-1 text-sm font-semibold text-[#35251C]">
           {trimmed.replace(/^###\s+/, '')}
         </h5>
       );
     }
     if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
       return (
-        <li key={idx} className="ml-4 list-disc text-xs md:text-sm text-[#4A4A4A] leading-relaxed">
+        <li key={idx} className="ml-4 list-disc text-xs md:text-sm text-[#4C3B31] leading-relaxed">
           {trimmed.slice(2).replace(/\*\*(.*?)\*\*/g, '$1')}
         </li>
       );
     }
     return (
-      <p key={idx} className="text-xs md:text-sm text-[#4A4A4A] leading-relaxed">
+      <p key={idx} className="text-xs md:text-sm text-[#4C3B31] leading-relaxed">
         {trimmed.replace(/\*\*(.*?)\*\*/g, '$1')}
       </p>
     );
@@ -129,56 +129,56 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-              <h3 className="text-sm font-semibold text-[#242424] mb-3">Most Viewed Products</h3>
+            <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+              <h3 className="text-sm font-semibold text-[#35251C] mb-3">Most Viewed Products</h3>
               {stats.mostViewedProducts?.length ? (
                 <ul className="space-y-2.5 text-xs">
                   {stats.mostViewedProducts.map((p: any) => (
                     <li
                       key={p._id}
-                      className="flex items-center justify-between border-b border-[#E8E6DF] pb-2 last:border-0 last:pb-0"
+                      className="flex items-center justify-between border-b border-[#D8C5A5] pb-2 last:border-0 last:pb-0"
                     >
-                      <span className="font-medium text-[#242424] truncate pr-2">{p.name}</span>
+                      <span className="font-medium text-[#35251C] truncate pr-2">{p.name}</span>
                       <StatusBadge label={`${p.viewCount} views`} tone="accent" />
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-[#777777]">No product view data recorded yet.</p>
+                <p className="text-xs text-[#635043]">No product view data recorded yet.</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-              <h3 className="text-sm font-semibold text-[#242424] mb-3">Popular Categories</h3>
+            <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+              <h3 className="text-sm font-semibold text-[#35251C] mb-3">Popular Categories</h3>
               {stats.mostViewedCategories?.length ? (
                 <ul className="space-y-2.5 text-xs">
                   {stats.mostViewedCategories.map((c: any) => (
                     <li
                       key={c._id}
-                      className="flex items-center justify-between border-b border-[#E8E6DF] pb-2 last:border-0 last:pb-0"
+                      className="flex items-center justify-between border-b border-[#D8C5A5] pb-2 last:border-0 last:pb-0"
                     >
-                      <span className="font-medium text-[#242424]">{c.name}</span>
+                      <span className="font-medium text-[#35251C]">{c.name}</span>
                       <StatusBadge label={`${c.viewCount} views`} tone="neutral" />
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-[#777777]">No category view data recorded yet.</p>
+                <p className="text-xs text-[#635043]">No category view data recorded yet.</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-              <h3 className="text-sm font-semibold text-[#242424] mb-3">Recent Enquiries</h3>
+            <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+              <h3 className="text-sm font-semibold text-[#35251C] mb-3">Recent Enquiries</h3>
               {leads.length > 0 ? (
                 <ul className="space-y-2.5 text-xs">
                   {leads.slice(0, 5).map((lead: any) => (
                     <li
                       key={lead._id}
-                      className="flex items-center justify-between border-b border-[#E8E6DF] pb-2 last:border-0 last:pb-0"
+                      className="flex items-center justify-between border-b border-[#D8C5A5] pb-2 last:border-0 last:pb-0"
                     >
                       <div className="min-w-0 pr-2">
-                        <p className="font-medium text-[#242424] truncate">{lead.customerName}</p>
-                        <p className="text-[11px] text-[#777777] truncate">
+                        <p className="font-medium text-[#35251C] truncate">{lead.customerName}</p>
+                        <p className="text-[11px] text-[#635043] truncate">
                           {lead.interestedProductName || lead.interestedCategory || lead.mobile}
                         </p>
                       </div>
@@ -190,7 +190,7 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-[#777777]">No customer enquiries yet.</p>
+                <p className="text-xs text-[#635043]">No customer enquiries yet.</p>
               )}
             </div>
           </div>
@@ -198,13 +198,13 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
       )}
 
       {/* Website Traffic Chart */}
-      <div className="rounded-2xl border border-[#E8E6DF] bg-white p-6 space-y-4">
+      <div className="rounded-2xl border border-[#D8C5A5] bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-[#242424]">Website Traffic &amp; Activity</h3>
-            <p className="text-xs text-[#777777]">Page views and unique visitors over time</p>
+            <h3 className="text-base font-semibold text-[#35251C]">Website Traffic &amp; Activity</h3>
+            <p className="text-xs text-[#635043]">Page views and unique visitors over time</p>
           </div>
-          <div className="flex gap-1.5 rounded-full border border-[#E8E6DF] bg-[#F8F7F2] p-1 text-xs">
+          <div className="flex gap-1.5 rounded-full border border-[#D8C5A5] bg-[#F7F0E5] p-1 text-xs">
             {(['daily', 'weekly', 'monthly'] as const).map((p) => (
               <button
                 key={p}
@@ -212,8 +212,8 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
                 onClick={() => setPeriod(p)}
                 className={`rounded-full px-3.5 py-1.5 capitalize transition ${
                   period === p
-                    ? 'bg-[#F8D65C] text-[#242424] font-semibold'
-                    : 'text-[#777777] hover:text-[#242424]'
+                    ? 'bg-[#D6AD62] text-[#35251C] font-semibold'
+                    : 'text-[#635043] hover:text-[#35251C]'
                 }`}
               >
                 {p}
@@ -223,33 +223,33 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
         </div>
 
         {analyticsLoading ? (
-          <p className="text-xs text-[#777777]">Loading analytics...</p>
+          <p className="text-xs text-[#635043]">Loading analytics...</p>
         ) : series.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[#777777]">
+          <p className="py-10 text-center text-sm text-[#635043]">
             No visitor analytics recorded for this period yet.
           </p>
         ) : (
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E8E6DF" />
-                <XAxis dataKey="label" stroke="#777777" fontSize={11} />
-                <YAxis stroke="#777777" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D8C5A5" />
+                <XAxis dataKey="label" stroke="#635043" fontSize={11} />
+                <YAxis stroke="#635043" fontSize={11} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #E8E6DF',
+                    border: '1px solid #D8C5A5',
                     borderRadius: '12px',
-                    color: '#242424',
+                    color: '#35251C',
                     fontSize: '12px',
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="views"
-                  stroke="#E9BD38"
+                  stroke="#6B5630"
                   strokeWidth={2}
-                  fill="#F8D65C"
+                  fill="#D6AD62"
                   fillOpacity={0.35}
                 />
               </AreaChart>
@@ -260,71 +260,71 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
 
       {mode === 'analytics' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-            <h4 className="text-xs font-semibold text-[#242424] mb-3">Traffic Sources</h4>
+          <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+            <h4 className="text-xs font-semibold text-[#35251C] mb-3">Traffic Sources</h4>
             {analytics.trafficSources?.length ? (
-              <ul className="space-y-2 text-xs text-[#4A4A4A]">
+              <ul className="space-y-2 text-xs text-[#4C3B31]">
                 {analytics.trafficSources.map((item: any) => (
                   <li key={item.source} className="flex justify-between">
                     <span>{item.source}</span>
-                    <span className="font-semibold text-[#242424]">{item.count}</span>
+                    <span className="font-semibold text-[#35251C]">{item.count}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-[#777777]">No data yet</p>
+              <p className="text-xs text-[#635043]">No data yet</p>
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-            <h4 className="text-xs font-semibold text-[#242424] mb-3">Device Breakdown</h4>
+          <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+            <h4 className="text-xs font-semibold text-[#35251C] mb-3">Device Breakdown</h4>
             {analytics.deviceBreakdown?.length ? (
-              <ul className="space-y-2 text-xs text-[#4A4A4A]">
+              <ul className="space-y-2 text-xs text-[#4C3B31]">
                 {analytics.deviceBreakdown.map((item: any) => (
                   <li key={item.device} className="flex justify-between capitalize">
                     <span>{item.device}</span>
-                    <span className="font-semibold text-[#242424]">{item.count}</span>
+                    <span className="font-semibold text-[#35251C]">{item.count}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-[#777777]">No data yet</p>
+              <p className="text-xs text-[#635043]">No data yet</p>
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#E8E6DF] bg-white p-5">
-            <h4 className="text-xs font-semibold text-[#242424] mb-3">Popular Pages</h4>
+          <div className="rounded-2xl border border-[#D8C5A5] bg-white p-5">
+            <h4 className="text-xs font-semibold text-[#35251C] mb-3">Popular Pages</h4>
             {analytics.mostVisitedPages?.length ? (
-              <ul className="space-y-2 text-xs text-[#4A4A4A]">
+              <ul className="space-y-2 text-xs text-[#4C3B31]">
                 {analytics.mostVisitedPages.slice(0, 6).map((item: any) => (
                   <li key={item.path} className="flex justify-between gap-2">
                     <span className="truncate">{item.path}</span>
-                    <span className="font-semibold text-[#242424] shrink-0">{item.views}</span>
+                    <span className="font-semibold text-[#35251C] shrink-0">{item.views}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-[#777777]">No page data yet</p>
+              <p className="text-xs text-[#635043]">No page data yet</p>
             )}
           </div>
         </div>
       )}
 
       {/* Gemini AI Business Intelligence Report */}
-      <div className="rounded-2xl border border-[#E8E6DF] bg-white p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8E6DF] pb-4">
+      <div className="rounded-2xl border border-[#D8C5A5] bg-white p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8C5A5] pb-4">
           <div>
-            <h3 className="text-base font-semibold text-[#242424] flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F8D65C] text-[#242424]">
+            <h3 className="text-base font-semibold text-[#35251C] flex items-center gap-2">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#D6AD62] text-[#35251C]">
                 <Sparkles className="h-3.5 w-3.5" />
               </span>
               Gemini AI Business Report
             </h3>
-            <p className="text-xs text-[#777777] mt-0.5">
+            <p className="text-xs text-[#635043] mt-0.5">
               Generated strictly from live MongoDB visitor, product, enquiry, and lead data.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#E8E6DF] bg-[#F8F7F2] p-1">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#D8C5A5] bg-[#F7F0E5] p-1">
             {(
               [
                 { id: 'today', label: 'Today' },
@@ -339,8 +339,8 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
                 onClick={() => setRangeType(opt.id)}
                 className={`rounded-full px-3 py-1.5 text-xs transition ${
                   rangeType === opt.id
-                    ? 'bg-[#F8D65C] text-[#242424] font-semibold'
-                    : 'text-[#777777] hover:text-[#242424]'
+                    ? 'bg-[#D6AD62] text-[#35251C] font-semibold'
+                    : 'text-[#635043] hover:text-[#35251C]'
                 }`}
               >
                 {opt.label}
@@ -351,22 +351,22 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
 
         {rangeType === 'custom' && (
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-2 text-[#777777]">
+            <label className="flex items-center gap-2 text-[#635043]">
               <span>From:</span>
               <input
                 type="date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="rounded-full border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-[#242424]"
+                className="rounded-full border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-[#35251C]"
               />
             </label>
-            <label className="flex items-center gap-2 text-[#777777]">
+            <label className="flex items-center gap-2 text-[#635043]">
               <span>To:</span>
               <input
                 type="date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="rounded-full border border-[#E8E6DF] bg-[#F8F7F2] px-3 py-1.5 text-[#242424]"
+                className="rounded-full border border-[#D8C5A5] bg-[#F7F0E5] px-3 py-1.5 text-[#35251C]"
               />
             </label>
           </div>
@@ -377,7 +377,7 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
             type="button"
             disabled={aiLoading}
             onClick={handleGenerateReport}
-            className="inline-flex items-center gap-2 rounded-full bg-[#F8D65C] px-5 py-2.5 text-xs font-semibold text-[#242424] hover:bg-[#E9BD38] disabled:opacity-60 transition"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D6AD62] px-5 py-2.5 text-xs font-semibold text-[#35251C] hover:bg-[#6B5630] disabled:opacity-60 transition"
           >
             {aiLoading ? (
               <>
@@ -395,8 +395,8 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
           </button>
 
           {aiReportData && !aiLoading && (
-            <span className="text-[11px] text-[#777777]">
-              Period: <strong className="text-[#242424]">{aiReportData.dateRange?.label}</strong> •{' '}
+            <span className="text-[11px] text-[#635043]">
+              Period: <strong className="text-[#35251C]">{aiReportData.dateRange?.label}</strong> •{' '}
               {aiReportData.model} • {new Date(aiReportData.generatedAt).toLocaleString()}
             </span>
           )}
@@ -410,13 +410,13 @@ export function AdminOverviewSection({ mode }: { mode: 'dashboard' | 'analytics'
         )}
 
         {aiLoading && (
-          <div className="rounded-xl border border-[#E8E6DF] bg-[#F8F7F2] p-6 text-center text-xs text-[#777777]">
+          <div className="rounded-xl border border-[#D8C5A5] bg-[#F7F0E5] p-6 text-center text-xs text-[#635043]">
             Analyzing live MongoDB statistics with Google Gemini AI...
           </div>
         )}
 
         {aiReportData?.report && !aiLoading && (
-          <div className="rounded-2xl border border-[#E8E6DF] bg-[#F8F7F2] p-6 space-y-1">
+          <div className="rounded-2xl border border-[#D8C5A5] bg-[#F7F0E5] p-6 space-y-1">
             {renderReportMarkdown(aiReportData.report)}
           </div>
         )}

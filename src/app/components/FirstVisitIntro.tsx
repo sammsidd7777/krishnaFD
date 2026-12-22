@@ -2,44 +2,35 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLocation } from 'react-router';
 import brandLogo from '../../assets/krishna-logo.png';
-import {
-  aboutHeroConfig,
-  collectionsHeroConfig,
-  homeHeroConfig,
-  projectsHeroConfig,
-  servicesHeroConfig,
-} from '../../config/heroSliderConfigs';
+import { LUXURY_EASE } from './motion/LuxuryMotion';
 
 const introStorageKey = 'krishna-enterprises:intro-seen';
 const heroImagesByPath: Record<string, string> = {
-  '/': homeHeroConfig.slides[0]?.image ?? '',
-  '/collections': collectionsHeroConfig.slides[0]?.image ?? '',
-  '/services': servicesHeroConfig.slides[0]?.image ?? '',
-  '/about': aboutHeroConfig.slides[0]?.image ?? '',
-  '/portfolio': projectsHeroConfig.slides[0]?.image ?? '',
+  '/': '/demoImg/hero-luxury-living.jpg',
+  '/collections': '/demoImg/hand-tufted-rug.jpg',
+  '/services': '/demoImg/flooring-material-samples.jpg',
+  '/about': '/demoImg/hotel-commercial-interior.jpg',
+  '/portfolio': '/demoImg/architectural-project-gallery.jpg',
 };
 
 let introSeenThisDocument = false;
 
 function hasSeenIntro() {
   if (introSeenThisDocument) return true;
-
   try {
     introSeenThisDocument = window.localStorage.getItem(introStorageKey) === 'true';
-  } catch (error) {
-    console.warn('Unable to read the intro preference from localStorage.', error);
+  } catch {
+    // Ignore storage restriction
   }
-
   return introSeenThisDocument;
 }
 
 function rememberIntro() {
   introSeenThisDocument = true;
-
   try {
     window.localStorage.setItem(introStorageKey, 'true');
-  } catch (error) {
-    console.warn('Unable to save the intro preference to localStorage.', error);
+  } catch {
+    // Ignore storage restriction
   }
 }
 
@@ -47,7 +38,7 @@ function preloadImage(source: string, registerCleanup: (cleanup: () => void) => 
   return new Promise<void>((resolve) => {
     const image = new Image();
     let settled = false;
-    const timeoutId = window.setTimeout(finish, 4000);
+    const timeoutId = window.setTimeout(finish, 3200);
 
     function finish() {
       if (settled) return;
@@ -62,7 +53,6 @@ function preloadImage(source: string, registerCleanup: (cleanup: () => void) => 
     image.onload = finish;
     image.onerror = finish;
     image.src = source;
-
     if (image.complete) finish();
   });
 }
@@ -83,14 +73,12 @@ export function FirstVisitIntro({ children }: { children: ReactNode }) {
     let assetTimeout = 0;
     const cleanups: Array<() => void> = [];
     const minimumDuration = prefersReducedMotion
-      ? (isFirstVisit ? 450 : 120)
-      : (isFirstVisit ? 2400 : 380);
-    const maximumAssetWait = isFirstVisit ? 4600 : 1400;
+      ? (isFirstVisit ? 320 : 80)
+      : (isFirstVisit ? 1850 : 320);
+    const maximumAssetWait = isFirstVisit ? 3600 : 1200;
     const sources = [
       brandLogo,
-      ...(heroImagesByPath[initialPath.current]
-        ? [heroImagesByPath[initialPath.current]]
-        : []),
+      ...(heroImagesByPath[initialPath.current] ? [heroImagesByPath[initialPath.current]] : []),
     ];
     const startedAt = performance.now();
     const imageLoads = Promise.all(
@@ -113,19 +101,20 @@ export function FirstVisitIntro({ children }: { children: ReactNode }) {
 
     progressTimer = window.setInterval(() => {
       const elapsed = performance.now() - startedAt;
-      const nextProgress = Math.min(92, Math.floor((elapsed / minimumDuration) * 92));
+      const ratio = Math.min(1, elapsed / minimumDuration);
+      const eased = 1 - Math.pow(1 - ratio, 2.2);
+      const nextProgress = Math.min(94, Math.floor(eased * 94));
       setProgress((current) => Math.max(current, nextProgress));
-    }, 80);
+    }, 50);
 
     Promise.all([assetsReady, minimumElapsed]).then(() => {
       if (isCancelled) return;
-
       window.clearInterval(progressTimer);
       setProgress(100);
       rememberIntro();
       completionTimer = window.setTimeout(
         () => setIsVisible(false),
-        prefersReducedMotion ? 30 : 300,
+        prefersReducedMotion ? 20 : 280,
       );
     });
 
@@ -139,84 +128,109 @@ export function FirstVisitIntro({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isVisible) return;
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     return () => {
       document.body.style.overflow = previousOverflow;
     };
   }, [isVisible]);
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          className={`brand-intro${isFirstVisit ? ' brand-intro--first-visit' : ' brand-intro--returning'}`}
-          role="status"
-          aria-label="Preparing your experience"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{
-            opacity: 0,
-            scale: prefersReducedMotion ? 1 : 1.015,
-            transition: { duration: prefersReducedMotion ? 0 : 0.65, ease: 'easeInOut' },
-          }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: 'easeOut' }}
-        >
-          <div className="brand-intro__pattern" aria-hidden="true" />
-          <div className="brand-intro__frame" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="brand-intro__content">
-            <motion.img
-              className="brand-intro__logo"
-              src={brandLogo}
-              alt="Krishna Enterprises"
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : isFirstVisit ? 0.8 : 0.18,
-                delay: prefersReducedMotion || !isFirstVisit ? 0 : 0.2,
-                ease: [0.2, 0.75, 0.25, 1],
-              }}
-            />
-            <motion.p
-              className="brand-intro__tagline"
-              initial={{ opacity: 0, letterSpacing: '0.34em' }}
-              animate={{ opacity: 1, letterSpacing: '0.2em' }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : isFirstVisit ? 0.9 : 0.18,
-                delay: prefersReducedMotion || !isFirstVisit ? 0 : 0.45,
-                ease: 'easeOut',
-              }}
-            >
-              CRAFTING BEAUTIFUL SPACES
-            </motion.p>
-
-            <div className="brand-intro__loading">
-              <span className="brand-intro__loading-label">Preparing your experience...</span>
-              <span className="brand-intro__progress" aria-hidden="true">
-                <motion.span
-                  className="brand-intro__progress-fill"
-                  animate={{ width: `${progress}%` }}
-                  transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: 'easeOut' }}
-                />
-              </span>
-              <span className="brand-intro__percentage" aria-hidden="true">
-                {String(progress).padStart(2, '0')}%
-              </span>
+    <>
+      <AnimatePresence>
+        {isVisible && (
+          <motion.div
+            key="luxury-intro"
+            className={`brand-intro${isFirstVisit ? ' brand-intro--first-visit' : ' brand-intro--returning'}`}
+            role="status"
+            aria-label="Opening Krishna Enterprises showroom"
+            initial={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0, transition: { duration: 0.1 } }
+                : {
+                    clipPath: 'inset(0% 0% 100% 0%)',
+                    transition: { duration: 0.85, ease: LUXURY_EASE },
+                  }
+            }
+          >
+            <div className="brand-intro__pattern" aria-hidden="true" />
+            <div className="brand-intro__frame" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
             </div>
-          </div>
-        </motion.div>
-      )}
-      <div aria-hidden={isVisible} inert={isVisible}>
-        {children}
-      </div>
-    </AnimatePresence>
+
+            <div className="brand-intro__content">
+              <motion.div
+                className="brand-intro__monogram"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: LUXURY_EASE }}
+              >
+                KE
+              </motion.div>
+              <motion.img
+                className="brand-intro__logo"
+                src={brandLogo}
+                alt="Krishna Enterprises"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : isFirstVisit ? 0.72 : 0.18,
+                  delay: prefersReducedMotion || !isFirstVisit ? 0 : 0.14,
+                  ease: LUXURY_EASE,
+                }}
+              />
+              <motion.p
+                className="brand-intro__tagline"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, letterSpacing: '0.28em' }
+                    : { opacity: 0, letterSpacing: '0.42em' }
+                }
+                animate={{ opacity: 1, letterSpacing: '0.28em' }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : isFirstVisit ? 0.85 : 0.18,
+                  delay: prefersReducedMotion || !isFirstVisit ? 0 : 0.28,
+                  ease: LUXURY_EASE,
+                }}
+              >
+                Architectural Carpets &amp; Flooring
+              </motion.p>
+              <motion.p
+                className="brand-intro__subtitle"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.6,
+                  delay: prefersReducedMotion || !isFirstVisit ? 0 : 0.45,
+                }}
+              >
+                New Delhi · Est. 2010
+              </motion.p>
+
+              <div className="brand-intro__loading">
+                <span className="brand-intro__loading-label">
+                  Curating Digital Showroom
+                </span>
+                <span className="brand-intro__progress" aria-hidden="true">
+                  <motion.span
+                    className="brand-intro__progress-fill"
+                    animate={{ width: `${progress}%` }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
+                  />
+                </span>
+                <span className="brand-intro__percentage" aria-hidden="true">
+                  {String(progress).padStart(2, '0')}%
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div aria-hidden={isVisible}>{children}</div>
+    </>
   );
 }
